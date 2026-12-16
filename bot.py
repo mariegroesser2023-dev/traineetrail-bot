@@ -1,0 +1,138 @@
+#!/usr/bin/env python3
+"""Mini Jarvis: send each video to Telegram, post to Instagram only after Approve."""
+import hashlib, json, os, subprocess, time, urllib.error, urllib.parse, urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+STATE = ROOT / "state.json"
+GRAPH = "https://graph.instagram.com"
+MAX_PER_DAY = 2
+MIN_GAP = 5 * 3600
+
+def http(url, data=None):
+    body = urllib.parse.urlencode(data).encode() if data is not None else None
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, body), timeout=60) as r:
+            return json.load(r)
+    except urllib.error.HTTPError as e:
+        # never print the URL: it contains a key
+        raise RuntimeError(f"HTTP {e.code}: {e.read().decode(errors='replace')[:300]}") from None
+
+def tg(method, **params):
+    return http(f"https://api.telegram.org/bot{os.environ['TELEGRAM_TOKEN']}/{method}", params)["result"]
+
+def ig(path, post=False, **params):
+    params["access_token"] = os.environ["IG_TOKEN"]
+    url = f"{GRAPH}/{path}"
+    return http(url, params) if post else http(url + "?" + urllib.parse.urlencode(params))
+
+def say(text):
+    tg("sendMessage", chat_id=os.environ["TELEGRAM_CHAT_ID"], text=text)
+
+def git(*args):
+    return subprocess.run(["git", *args], cwd=ROOT, check=True, capture_output=True, text=True).stdout.strip()
+
+def save(state):
+    STATE.write_text(json.dumps(state, indent=1))
+    if os.environ.get("GITHUB_ACTIONS"):
+        git("add", "state.json")
+        if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=ROOT).returncode:
+            git("commit", "-m", "update state")
+            git("pull", "--rebase")
+            git("push")
+
+def video_url(commit, name):
+    # pinned to one commit, so what you approved is exactly what gets posted
+    return f"https://cdn.jsdelivr.net/gh/{os.environ['GITHUB_REPOSITORY']}@{commit}/queue/{urllib.parse.quote(name)}"
+
+def send_new(state):
+    commit = git("rev-parse", "HEAD")
+    for video in sorted((ROOT / "queue").glob("*.mp4")):
+        digest = hashlib.sha256(video.read_bytes()).hexdigest()[:16]
+        if digest in state["videos"]:
+            continue
+        note = video.with_suffix(".txt")
+        caption = note.read_text().strip() if note.exists() else ""
+        url = video_url(commit, video.name)
+        buttons = {"inline_keyboard": [[{"text": "✅ Approve", "callback_data": "ok:" + digest},
+                                        {"text": "❌ Reject", "callback_data": "no:" + digest}]]}
+        tg("sendVideo", chat_id=os.environ["TELEGRAM_CHAT_ID"], video=url,
+           caption=f"{video.name}\n\nPost caption:\n{caption}"[:1024], reply_markup=json.dumps(buttons))
+        state["videos"][digest] = {"name": video.name, "url": url, "caption": caption, "status": "waiting"}
+        save(state)
+
+def read_taps(state):
+    for update in tg("getUpdates", offset=state["offset"], timeout=0):
+        state["offset"] = update["update_id"] + 1
+        tap = update.get("callback_query")
+        if not tap or str(tap["message"]["chat"]["id"]) != os.environ["TELEGRAM_CHAT_ID"]:
+            continue
+        answer, _, digest = tap.get("data", "").partition(":")
+        video = state["videos"].get(digest)
+        if video and video["status"] in ("waiting", "approved", "rejected") and answer in ("ok", "no"):
+            video["status"] = "approved" if answer == "ok" else "rejected"
+            video["decided"] = time.time()
+            say(f"{video['name']}: {video['status']}")
+        try:
+            tg("answerCallbackQuery", callback_query_id=tap["id"])
+        except RuntimeError:
+            pass  # old taps can't be answered any more, the decision still counts
+    save(state)
+
+def post_next(state):
+    now = time.time()
+    times = [v["posted"] for v in state["videos"].values() if "posted" in v]
+    if sum(now - t < 86400 for t in times) >= MAX_PER_DAY or (times and now - max(times) < MIN_GAP):
+        return
+    ready = sorted((v for v in state["videos"].values() if v["status"] == "approved"), key=lambda v: v["decided"])
+    if not ready:
+        return
+    video = ready[0]
+    video["status"] = "posting"  # saved first, so a crash can never post it twice
+    save(state)
+    try:
+        box = ig("me/media", post=True, media_type="REELS", video_url=video["url"], caption=video["caption"])["id"]
+        for _ in range(40):
+            status = ig(box, fields="status_code")["status_code"]
+            if status != "IN_PROGRESS":
+                break
+            time.sleep(10)
+        if status != "FINISHED":
+            raise RuntimeError("Instagram could not process the video: " + status)
+        video["media_id"] = ig("me/media_publish", post=True, creation_id=box)["id"]
+    except Exception as e:
+        video["status"] = "failed"
+        save(state)
+        say(f"{video['name']} failed. Check Instagram before trying again.\n{e}")
+        return
+    video.update(status="posted", posted=time.time())
+    save(state)
+    say(f"Posted: {video['name']}")
+
+def collect_stats(state):
+    rows = ["video,views,likes,comments,shares,saved"]
+    for v in state["videos"].values():
+        if "media_id" not in v:
+            continue
+        try:
+            data = ig(v["media_id"] + "/insights", metric="views,likes,comments,shares,saved")["data"]
+        except RuntimeError as e:
+            print("stats not available:", e)
+            continue
+        got = {m["name"]: m["values"][0]["value"] for m in data}
+        rows.append(",".join([v["name"]] + [str(got.get(k, "")) for k in rows[0].split(",")[1:]]))
+    (ROOT / "stats.csv").write_text("\n".join(rows) + "\n")
+    if os.environ.get("GITHUB_ACTIONS"):
+        git("add", "stats.csv")
+        if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=ROOT).returncode:
+            git("commit", "-m", "update stats"); git("pull", "--rebase"); git("push")
+
+def run():
+    state = json.loads(STATE.read_text()) if STATE.exists() else {"offset": 0, "videos": {}}
+    read_taps(state)
+    send_new(state)
+    post_next(state)
+    collect_stats(state)
+
+if __name__ == "__main__":
+    run()

@@ -1,0 +1,113 @@
+import sys,base64,subprocess,os,io
+import numpy as np,soundfile as sf
+from scipy import signal
+from kokoro_onnx import Kokoro
+from playwright.sync_api import sync_playwright
+FPS=30;SR=44100;rng=np.random.default_rng(7)
+import json
+BRAND=json.load(open("brand.json"));NAME=os.environ.get("BRAND_TEST") or BRAND.get("app_name")
+PITCH=(NAME if NAME else "This app")+" helps you train for moments like this."
+LEGACY=os.environ.get("LEGACY")  # only to remix the already-posted 03 video with its exact wording
+CAPS=["Her voice cracked on stage.","What would you do?","Comment your answer!","It's B. Keep going.",
+"Want to be ready for moments like this?" if LEGACY else PITCH,"Film yourself. Get feedback.","Want to audition one day? Train for that too.","Coming soon. Follow!"]
+# (scene, offset seconds, text). Options are separate clips with real gaps between them.
+k=Kokoro("/home/claude/voice/kokoro-v1.0.onnx","/home/claude/voice/voices-v1.0.bin")
+def say(text,sp=0.93):
+    a,sr=k.create(text,voice="af_heart",speed=sp,lang="en-us")
+    a=signal.resample_poly(a,SR,sr);return a/max(abs(a).max(),.01)*.9
+CLIPS={0:["Her voice cracked on stage."],1:["What would you do?","Option A. Stop and say sorry.","Option B. Keep going.","Option C. Start over."],
+ 2:["Comment your answer!"],3:["It's B. Keep going."],4:["Want to be ready for moments like this? This app trains you."] if LEGACY else [PITCH],
+ 5:["Film yourself. Get feedback on your singing, dancing or rapping."],6:["Want to audition one day? Train for that too."],7:["Coming soon. Follow!"]}
+V={s:[say(t,1.12 if (s==1 and j) else .93) for j,t in enumerate(ts)] for s,ts in CLIPS.items()}
+L=lambda a:len(a)/SR
+GAP=.28  # silence between the spoken options so each one is clear
+place={};D=[]
+D.append(3.4);place[0]=[.35]
+t=.25;pl=[];opt=[]
+for j,a in enumerate(V[1]):
+    pl.append(t)
+    if j: opt.append(t)
+    t+=L(a)+(GAP if j else .3)
+place[1]=pl;D.append(t+.1);OPT_T=opt
+D.append(3.3);place[2]=[.1]
+D.append(3.6);place[3]=[.15]
+for s in (4,5,6,7): place[s]=[.2];D.append(L(V[s][0])+.45)
+D=[round(d*FPS)/FPS for d in D];starts=list(np.cumsum([0]+D[:-1]));dur=float(sum(D));CR=1.4
+print("length",round(dur,1),"options at",[round(x,2) for x in OPT_T],flush=True)
+N=int(dur*SR)+SR;mix={n:np.zeros(N) for n in("vo","sing","fx","beat")}
+def put(track,t,a):
+    i=int(t*SR);a=a[:N-i];mix[track][i:i+len(a)]+=a
+for s in V:
+    for off,a in zip(place[s],V[s]): put("vo",starts[s]+off,a)
+# ---- sung voice: harmonic source -> vowel formants ----
+def sing(freq,amp):
+    ph=2*np.pi*np.cumsum(freq)/SR;x=np.zeros(len(freq))
+    for h in range(1,26): x+=np.where(freq*h<9000,np.sin(h*ph)/h**1.1,0)
+    y=0
+    for f,bw,g in((800,90,1),(1150,110,.55),(2900,200,.22),(3400,250,.1)):
+        sos=signal.butter(2,[f-bw,f+bw],"bandpass",fs=SR,output="sos");y=y+g*signal.sosfilt(sos,x)
+    br=signal.sosfilt(signal.butter(2,[3000,6500],"bandpass",fs=SR,output="sos"),rng.standard_normal(len(freq)))*.03
+    return (y*1.6+br)*amp
+hz=lambda m:440*2**((np.asarray(m)-69)/12)
+def melody(notes,vib=.3):
+    d=sum(n[1] for n in notes);t=np.arange(int(d*SR))/SR;m=np.zeros(len(t));p=0
+    for i,(note,dd) in enumerate(notes):
+        a,b=int(p*SR),int((p+dd)*SR);m[a:b]=note;p+=dd
+    m=signal.sosfilt(signal.butter(1,18,fs=SR,output="sos"),m)  # glide between notes
+    m=m+vib*np.sin(2*np.pi*5.6*t)*np.clip((t-.25)/.4,0,1)
+    amp=np.minimum(t*14,1)*np.minimum((d-t)*10,1)*(.75+.25*np.sin(2*np.pi*.9*t));return m,amp
+m,amp=melody([(64,.45),(67,.45),(71,.5)]);put("sing",starts[0],sing(hz(m),amp)[:int(1.4*SR)]*.55)
+# the crack: pitch flips up, wobbles, breaks into breath
+tc=np.arange(int(.55*SR))/SR;mc=np.where(tc<.09,83+rng.normal(0,.6,len(tc)),71-np.clip((tc-.09)*14,0,12)+rng.normal(0,.5,len(tc))*(tc>.09))
+ac=np.where(tc<.09,.9,np.clip(1-(tc-.09)*2.4,0,1)*(.5+.5*np.abs(np.sin(tc*70))));cr=sing(hz(mc),ac)*.55
+cr+=signal.sosfilt(signal.butter(2,[2000,6000],"bandpass",fs=SR,output="sos"),rng.standard_normal(len(tc)))*np.clip(1-tc*2,0,1)*.08
+put("sing",starts[0]+CR,cr)
+m,amp=melody([(67,.5),(71,.5),(74,1.3)],.45);put("sing",starts[3]+1.55,sing(hz(m),amp)*.55)
+# applause
+def applause(d):  # soft crowd wash, no sharp clicks
+    n=int(d*SR);imp=(rng.random(n)<.03)*rng.random(n);k=np.exp(-np.arange(400)/60.)
+    c=np.convolve(imp,k)[:n];c=signal.sosfilt(signal.butter(2,[600,4500],"bandpass",fs=SR,output="sos"),c)
+    t=np.arange(n)/SR;c=c*np.clip(t*3,0,1)*np.clip((d-t)*2.5,0,1);return c/abs(c).max()*.16
+put("fx",starts[3]+2.2,applause(1.35))
+# countdown ticks (3,2,1) and a soft low pulse while the question is shown
+tt=np.arange(int(.1*SR))/SR
+for j in range(3): put("fx",starts[2]+j,np.sin(2*np.pi*(1500 if j<2 else 2000)*tt)*np.exp(-tt*45)*.3)
+kk=np.arange(int(.35*SR))/SR;kick=np.sin(2*np.pi*(45*kk+90*(1-np.exp(-kk*28))/28))*np.exp(-kk*11)
+hat=np.diff(rng.standard_normal(1500),prepend=0)*np.exp(-np.arange(1500)/220.)
+for b_ in range(int(starts[1]/(60/66)),int(starts[2]/(60/66))): put("beat",b_*60/66,kick*.35)
+# beat under the app explanation
+for b_ in range(int(starts[4]/(60/96)),int(dur/(60/96))):
+    t_=b_*60/96
+    if t_<starts[4]:continue
+    if b_%2==0: put("beat",t_,kick*.55)
+    put("beat",t_+30/96,hat*.1)
+    if b_%2==1: put("beat",t_,np.diff(rng.standard_normal(7000),prepend=0)*np.exp(-np.arange(7000)/1400.)*.14)
+vo=mix["vo"];env=signal.sosfilt(signal.butter(1,6,fs=SR,output="sos"),np.abs(vo))
+duck=1-np.clip(env*6,0,1)*.7
+x=vo*1.0+mix["sing"]*(1-np.clip(env*6,0,1)*.45)+mix["fx"]*.9+mix["beat"]*duck*.8
+x=np.tanh(x*1.1)*.92;x=x[:int(dur*SR)];x[-SR//2:]*=np.linspace(1,0,SR//2);sf.write("mix.wav",x,SR)
+if sys.argv[1]=="audio":
+    for n_,a in mix.items(): sf.write(f"layer_{n_}.wav",a[:int(dur*SR)],SR)
+    print("starts",[round(v,2) for v in starts]);sys.exit()
+print("peak",abs(x).max().round(2),"rms",np.sqrt((x**2).mean()).round(3),flush=True)
+font=base64.b64encode(open("/usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf","rb").read()).decode()
+html="<style>@font-face{font-family:PB;src:url(data:font/ttf;base64,%s)}</style><canvas id=c width=1080 height=1920></canvas><script>%s</script>"%(font,open("scene.js").read())
+with sync_playwright() as p:
+    b=p.chromium.launch(args=["--use-gl=angle","--use-angle=swiftshader","--enable-unsafe-swiftshader"]);pg=b.new_page();errs=[];pg.on("pageerror",lambda e:errs.append(str(e)))
+    pg.set_content(html);pg.evaluate("document.fonts.load('40px PB')")
+    if errs: sys.exit(str(errs))
+    pg.evaluate("([d,c,o,r,n])=>{D=d;CAPS=c;OPT_T=o;CR=r;APPNAME=n}",[D,CAPS,OPT_T,CR,NAME])
+    if sys.argv[1]=="stills":
+        from PIL import Image
+        sheet=Image.new("RGB",(360*4,640*2))
+        for i in range(8):
+            at=starts[i]+D[i]*.8 if i!=1 else starts[1]+OPT_T[1]+.9
+            sheet.paste(Image.open(io.BytesIO(base64.b64decode(pg.evaluate(f"frame({at})")))).resize((360,640)),(i%4*360,i//4*640))
+        sheet.save("stills.png")
+    else:
+        f=subprocess.Popen(["ffmpeg","-y","-v","error","-f","image2pipe","-framerate",str(FPS),"-i","-","-i","mix.wav","-c:v","libx264","-preset","veryfast","-crf","22","-pix_fmt","yuv420p","-c:a","aac","-b:a","192k","-shortest","-movflags","+faststart","tmp.mp4"],stdin=subprocess.PIPE)
+        for n_ in range(int(round(dur*FPS))): f.stdin.write(base64.b64decode(pg.evaluate(f"frame({n_/FPS})")))
+        f.stdin.close()
+        if f.wait()==0: os.replace("tmp.mp4","voice_crack_v4.mp4")
+    if errs: print(errs)
+    b.close()
