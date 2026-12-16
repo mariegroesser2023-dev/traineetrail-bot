@@ -105,9 +105,20 @@ with sync_playwright() as p:
             sheet.paste(Image.open(io.BytesIO(base64.b64decode(pg.evaluate(f"frame({at})")))).resize((360,640)),(i%4*360,i//4*640))
         sheet.save("stills.png")
     else:
-        f=subprocess.Popen(["ffmpeg","-y","-v","error","-f","image2pipe","-framerate",str(FPS),"-i","-","-i","mix.wav","-c:v","libx264","-preset","veryfast","-crf","22","-pix_fmt","yuv420p","-c:a","aac","-b:a","192k","-shortest","-movflags","+faststart","tmp.mp4"],stdin=subprocess.PIPE)
-        for n_ in range(int(round(dur*FPS))): f.stdin.write(base64.b64decode(pg.evaluate(f"frame({n_/FPS})")))
-        f.stdin.close()
-        if f.wait()==0: os.replace("tmp.mp4","voice_crack_v4.mp4")
+        N=int(round(dur*FPS));CH=90;MAXCH=int(os.environ.get("MAXCH","2"));done=0
+        for c_ in range(0,N,CH):
+            seg=f"seg_{c_//CH:03d}.mp4"
+            if os.path.exists(seg): continue
+            if done>=MAXCH: break
+            f=subprocess.Popen(["ffmpeg","-y","-v","error","-f","image2pipe","-framerate",str(FPS),"-i","-","-c:v","libx264","-preset","veryfast","-crf","22","-pix_fmt","yuv420p","tmp_seg.mp4"],stdin=subprocess.PIPE)
+            for n_ in range(c_,min(c_+CH,N)): f.stdin.write(base64.b64decode(pg.evaluate(f"frame({n_/FPS})")))
+            f.stdin.close()
+            if f.wait()==0: os.replace("tmp_seg.mp4",seg);done+=1
+        segs=[f"seg_{k:03d}.mp4" for k in range((N+CH-1)//CH)]
+        if all(os.path.exists(x) for x in segs):
+            open("segs.txt","w").write("".join(f"file '{x}'\n" for x in segs))
+            subprocess.run(["ffmpeg","-y","-v","error","-f","concat","-i","segs.txt","-i","mix.wav","-c:v","copy","-c:a","aac","-b:a","192k","-shortest","-movflags","+faststart","tmp.mp4"],check=True)
+            os.replace("tmp.mp4","voice_crack_v5.mp4");print("FINISHED")
+        else: print("progress",sum(os.path.exists(x) for x in segs),"of",len(segs))
     if errs: print(errs)
     b.close()

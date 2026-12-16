@@ -7,7 +7,14 @@ ROOT = Path(__file__).resolve().parent
 STATE = ROOT / "state.json"
 GRAPH = "https://graph.instagram.com"
 MAX_PER_DAY = 2
-MIN_GAP = 5 * 3600
+SLOTS = (8, 17)  # Berlin hours; an approved video waits for the next slot
+
+def in_slot(now):
+    from zoneinfo import ZoneInfo
+    if os.environ.get("JARVIS_ANYTIME"):
+        return True
+    local = __import__("datetime").datetime.fromtimestamp(now, ZoneInfo("Europe/Berlin"))
+    return local.hour in SLOTS
 
 def http(url, data=None):
     body = urllib.parse.urlencode(data).encode() if data is not None else None
@@ -82,12 +89,18 @@ def read_taps(state):
 def post_next(state):
     now = time.time()
     times = [v["posted"] for v in state["videos"].values() if "posted" in v]
-    if sum(now - t < 86400 for t in times) >= MAX_PER_DAY or (times and now - max(times) < MIN_GAP):
+    if not in_slot(now) or sum(now - t < 86400 for t in times) >= MAX_PER_DAY or (times and now - max(times) < 3600 * 3):
         return
     ready = sorted((v for v in state["videos"].values() if v["status"] == "approved"), key=lambda v: v["decided"])
     if not ready:
         return
     video = ready[0]
+    if not os.environ.get("IG_TOKEN"):  # manual mode: send it to you to post by hand
+        tg("sendVideo", chat_id=os.environ["TELEGRAM_CHAT_ID"], video=video["url"],
+           caption=("⏰ Time to post! Save this video, post it as a Reel and paste the caption:\n\n" + video["caption"])[:1024])
+        video.update(status="posted", posted=time.time())
+        save(state)
+        return
     video["status"] = "posting"  # saved first, so a crash can never post it twice
     save(state)
     try:

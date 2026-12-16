@@ -5,7 +5,7 @@ import bot
 tmp = Path(tempfile.mkdtemp()); (tmp/"queue").mkdir()
 (tmp/"queue/a.mp4").write_bytes(b"one"); (tmp/"queue/b.mp4").write_bytes(b"two")
 bot.ROOT, bot.STATE = tmp, tmp/"state.json"
-os.environ.update(TELEGRAM_CHAT_ID="7", GITHUB_REPOSITORY="me/repo"); os.environ.pop("GITHUB_ACTIONS", None)
+os.environ.update(TELEGRAM_CHAT_ID="7", GITHUB_REPOSITORY="me/repo", IG_TOKEN="t"); os.environ.pop("GITHUB_ACTIONS", None)
 bot.git = lambda *a: "abc123"
 taps, sent, published = [], [], []
 def tg(method, **p):
