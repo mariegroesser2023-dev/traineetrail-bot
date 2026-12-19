@@ -12,7 +12,7 @@ DEFAULT={"id":"04_voice_crack","hook":"Her voice cracked on stage.","sting":"cra
  "look":{},"stage":{},"caption":"Her voice cracked on stage. What would you do? Comment A, B or C"}
 STORY={**DEFAULT,**(json.load(open(os.environ["STORY"])) if os.environ.get("STORY") else {})}
 TAG=STORY["id"];KDIR=os.environ.get("KOKORO_DIR","/home/claude/voice");OUTDIR=os.environ.get("OUTDIR",".")
-LET="ABC"
+LET="ABC";BPMQ=STORY.get("bpm_q",66);BPMA=STORY.get("bpm_app",96)
 LEGACY=os.environ.get("LEGACY")  # only to remix the already-posted 03 video with its exact wording
 CAPS=[STORY["hook"],STORY["question"],"Comment your answer!",STORY["reveal"],
 "Want to be ready for moments like this?" if LEGACY else PITCH,"Film yourself. Get feedback.","Want to audition one day? Train for that too.","Coming soon. Follow!"]
@@ -62,7 +62,7 @@ def melody(notes,vib=.3):
     m=signal.sosfilt(signal.butter(1,18,fs=SR,output="sos"),m)  # glide between notes
     m=m+vib*np.sin(2*np.pi*5.6*t)*np.clip((t-.25)/.4,0,1)
     amp=np.minimum(t*14,1)*np.minimum((d-t)*10,1)*(.75+.25*np.sin(2*np.pi*.9*t));return m,amp
-m,amp=melody([(64,.45),(67,.45),(71,.5)]);put("sing",starts[0],sing(hz(m),amp)[:int(1.4*SR)]*.55)
+m,amp=melody([tuple(x) for x in STORY.get("melody",[(64,.45),(67,.45),(71,.5)])]);put("sing",starts[0],sing(hz(m),amp)[:int(1.4*SR)]*.55)
 # the crack: pitch flips up, wobbles, breaks into breath
 tc=np.arange(int(.55*SR))/SR;mc=np.where(tc<.09,83+rng.normal(0,.6,len(tc)),71-np.clip((tc-.09)*14,0,12)+rng.normal(0,.5,len(tc))*(tc>.09))
 ac=np.where(tc<.09,.9,np.clip(1-(tc-.09)*2.4,0,1)*(.5+.5*np.abs(np.sin(tc*70))));cr=sing(hz(mc),ac)*.55
@@ -84,13 +84,13 @@ tt=np.arange(int(.1*SR))/SR
 for j in range(3): put("fx",starts[2]+j,np.sin(2*np.pi*(1500 if j<2 else 2000)*tt)*np.exp(-tt*45)*.3)
 kk=np.arange(int(.35*SR))/SR;kick=np.sin(2*np.pi*(45*kk+90*(1-np.exp(-kk*28))/28))*np.exp(-kk*11)
 hat=np.diff(rng.standard_normal(1500),prepend=0)*np.exp(-np.arange(1500)/220.)
-for b_ in range(int(starts[1]/(60/66)),int(starts[2]/(60/66))): put("beat",b_*60/66,kick*.35)
+for b_ in range(int(starts[1]/(60/BPMQ)),int(starts[2]/(60/BPMQ))): put("beat",b_*60/BPMQ,kick*.35)
 # beat under the app explanation
-for b_ in range(int(starts[4]/(60/96)),int(dur/(60/96))):
-    t_=b_*60/96
+for b_ in range(int(starts[4]/(60/BPMA)),int(dur/(60/BPMA))):
+    t_=b_*60/BPMA
     if t_<starts[4]:continue
     if b_%2==0: put("beat",t_,kick*.55)
-    put("beat",t_+30/96,hat*.1)
+    put("beat",t_+30/BPMA,hat*.1)
     if b_%2==1: put("beat",t_,np.diff(rng.standard_normal(7000),prepend=0)*np.exp(-np.arange(7000)/1400.)*.14)
 vo=mix["vo"];env=signal.sosfilt(signal.butter(1,6,fs=SR,output="sos"),np.abs(vo))
 duck=1-np.clip(env*6,0,1)*.7
@@ -107,6 +107,12 @@ with sync_playwright() as p:
     pg.set_content(html);pg.evaluate("document.fonts.load('40px PB')")
     if errs: sys.exit(str(errs))
     pg.evaluate("([d,c,o,r,n,st])=>{D=d;CAPS=c;OPT_T=o;CR=r;APPNAME=n;STORY=st}",[D,CAPS,OPT_T,CR,NAME,STORY])
+    if sys.argv[1]=="posesheet":
+        from PIL import Image
+        names=pg.evaluate("Object.keys(POSE)");cols=6;rows=(len(names)+cols-1)//cols;sheet=Image.new("RGB",(270*cols,480*rows))
+        for i,nm in enumerate(names):
+            sheet.paste(Image.open(io.BytesIO(base64.b64decode(pg.evaluate(f"poseFrame('{nm}')")))).resize((270,480)),(i%cols*270,i//cols*480))
+        sheet.save("posesheet.png");print(names);sys.exit()
     if sys.argv[1]=="stills":
         from PIL import Image
         sheet=Image.new("RGB",(360*4,640*2))

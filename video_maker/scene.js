@@ -47,7 +47,22 @@ const POSE={
  heart:{l:[.2,1.9,1.3],r:[.45,2.6,.9],ll:[.05,0],rl:[.2,-.2],lean:.08,tilt:.22},
  wide:{l:[2.3,.3,.2],r:[.55,2.5,1],ll:[.35,0],rl:[.35,0],lean:0,tilt:-.25},
  shock:{l:[.8,2.0,1.1],r:[.5,2.4,1],ll:[.03,0],rl:[.03,0],lean:0,tilt:.05},
+ wave:{l:[2.6,.3,.3],r:[.45,2.6,.9],ll:[.1,0],rl:[.1,0],lean:0,tilt:.2},
+ armsup:{l:[2.9,.2,.2],r:[2.9,.2,.3],ll:[.08,0],rl:[.08,0],lean:-.05,tilt:0},
+ hips:{l:[.6,1.9,.5],r:[.6,1.9,.5],ll:[.05,0],rl:[.05,0],lean:0,tilt:.1},
+ point:{l:[1.5,.2,.9],r:[.45,2.6,.9],ll:[.1,0],rl:[.2,-.1],lean:.1,tilt:-.1},
+ clap:{l:[1.0,1.9,1.4],r:[1.0,1.9,1.4],ll:[.05,0],rl:[.05,0],lean:.05,tilt:0},
+ shrug:{l:[.7,1.6,.6],r:[.7,1.6,.6],ll:[.05,0],rl:[.05,0],lean:0,tilt:.3},
+ stepL:{l:[.9,1.2,.7],r:[.45,2.6,.9],ll:[.5,-.2],rl:[-.1,0],lean:.1,tilt:.1},
+ stepR:{l:[1.4,.5,.5],r:[.45,2.6,.9],ll:[-.1,0],rl:[.5,-.2],lean:-.1,tilt:-.1},
+ crouch:{l:[.9,1.0,.8],r:[.45,2.6,.9],ll:[.7,-.9],rl:[.7,-.9],lean:.18,tilt:0},
+ bang:{l:[1.2,1.3,.8],r:[.45,2.6,.9],ll:[.15,0],rl:[.15,0],lean:.38,tilt:.1},
+ bow:{l:[.2,.3,.2],r:[.2,.3,.3],ll:[.05,0],rl:[.05,0],lean:.7,tilt:0},
+ chop:{l:[1.3,1.2,1.0],r:[.45,2.6,.9],ll:[.2,0],rl:[.2,0],lean:.1,tilt:-.05},
+ pointup:{l:[2.9,.3,.5],r:[.45,2.6,.9],ll:[.1,0],rl:[.1,0],lean:-.1,tilt:-.2},
  sit:{l:[.35,.3,.4],r:[.35,.3,.4],ll:[.1,0],rl:[.1,0],lean:0,tilt:.2}};
+const STYLES={pop:['sing','reach','heart','belt'],dance:['stepL','armsup','stepR','clap'],rap:['chop','bang','point','hips'],hype:['wave','armsup','wide','crouch'],chill:['shrug','hips','heart','sing'],mix:['wave','stepL','chop','heart','clap','reach']};
+const STYLE_BPM={pop:72,dance:108,rap:90,hype:120,chill:60,mix:84};
 const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),ease=t=>{t=cl(t);return t*t*(3-2*t)},lerp=(a,b,t)=>a+(b-a)*t;
 const mix=(a,b,t)=>{const o={};for(const k in a)o[k]=Array.isArray(a[k])?a[k].map((v,i)=>lerp(v,b[k][i],t)):lerp(a[k],b[k],t);return o};
 function person(pos,yaw,pose,o){
@@ -138,8 +153,8 @@ function wrap(str){g.font='68px PB';const w=str.split(' '),L=[''];w.forEach(x=>{
 function subt(str,t){const s=1+.08*Math.pow(1-cl(t/.25),2);g.save();g.translate(540,270);g.scale(s,s);g.translate(-540,-270);g.font='68px PB';g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';
  wrap(str).forEach((l,i)=>{g.lineWidth=16;g.strokeStyle='#0b0714';g.strokeText(l,540,215+i*86);g.fillStyle=i%2?'#ffe14d':'#fff';g.fillText(l,540,215+i*86)});g.restore()}
 function draw(T){let a=0,i=0;while(i<D.length-1&&T>=a+D[i]){a+=D[i];i++}const t=T-a;list=[];glows=[];
- room(T);const beat=T*72/60,n=Math.floor(beat),seq=['sing','reach','heart','belt'];
- let pose=mix(POSE[seq[(n>>1)%4]],POSE[seq[((n>>1)+1)%4]],ease(((beat/2)%1-.6)/.4));pose.bob=0;let mood=n%6<5?'sing':'closed',eye=[Math.sin(T*.12)*2.5,6,21],tg=[0,4.75,0],yaw=Math.sin(T*.35)*.18;
+ room(T);const sty=STORY.style||'pop',seq=STORY.moves||STYLES[sty],beat=T*(STORY.tempo||STYLE_BPM[sty])/60,n=Math.floor(beat),SL=seq.length;
+ let pose=mix(POSE[seq[(n>>1)%SL]],POSE[seq[((n>>1)+1)%SL]],ease(((beat/2)%1-.6)/.4));pose.bob=0;let mood=n%6<5?'sing':'closed',eye=[Math.sin(T*.12)*2.5,6,21],tg=[0,4.75,0],yaw=Math.sin(T*.35)*.18;
  if(i==0){if(t<CR){pose=mix(POSE.sing,POSE.belt,ease(t/CR));mood='sing'}else{const z=ease((t-CR)/.8);pose=mix(POSE.belt,POSE.shock,ease((t-CR)/.3));mood='shock';eye=[0,5.9,21-5*z];tg=[0,4.75+.35*z,0];yaw=0}}
  if(i==1||i==2){pose=POSE.shock;mood='shock'}
  if(i==3){pose=mix(POSE.shock,POSE.belt,ease(t/.8));mood=t>1.5?'sing':'smile'}
@@ -152,3 +167,5 @@ function draw(T){let a=0,i=0;while(i<D.length-1&&T>=a+D[i]){a+=D[i];i++}const t=
  if(i==7){g.fillStyle=`rgba(10,5,22,${.4*ease(t/.4)})`;g.fillRect(0,0,W,H);pill(APPNAME||'new training app',620,'#F9B8D6');T2('sing · dance · rap',540,730,56,'#fff');pill('+ follow',850,'#ffe14d')}
  subt(CAPS[i],t);T2('animated story',40,130,28,'rgba(255,255,255,.7)','left')}
 function frame(T){draw(T);return out.toDataURL('image/jpeg',.93).split(',')[1]}
+
+function poseFrame(name){list=[];glows=[];room(0);person([0,.12,0],0,POSE[name],{mic:1,mood:'sing',t:0});render([0,6,21],[0,4.75,0]);g.drawImage(gc,0,0);g.font='60px PB';g.fillStyle='#fff';g.textAlign='center';g.fillText(name,540,150);return out.toDataURL('image/jpeg',.8).split(',')[1]}
