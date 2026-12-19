@@ -1,0 +1,6 @@
+video_maker/*_seg_*
+video_maker/*_mix.wav
+video_maker/*_tmp*
+video_maker/*_segs.txt
+video_maker/*_layer_*
+__pycache__/

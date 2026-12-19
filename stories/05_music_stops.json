@@ -1,0 +1,5 @@
+{"id":"05_music_stops","hook":"The music stopped mid-song.","sting":"oops","question":"What would you do?",
+"options":["wait for the music","keep singing","walk off"],"answer":1,"reveal":"It's B. Keep singing.",
+"look":{"top":"#4fc3ff","pants":"#222244","hair":"#5a2a8a"},
+"stage":{"eq":["#0f4c5c","#127475","#1a936f","#2ec4b6","#7ae7c7"],"spot":["#7ae7c7","#ffe14d","#ffffff","#ffe14d","#7ae7c7"]},
+"caption":"The music stopped mid-song. What would you do? Comment A, B or C 🎤"}

@@ -7,22 +7,28 @@ FPS=30;SR=44100;rng=np.random.default_rng(7)
 import json
 BRAND=json.load(open("brand.json"));NAME=os.environ.get("BRAND_TEST") or BRAND.get("app_name")
 PITCH=(NAME if NAME else "This app")+" helps you train for moments like this."
+DEFAULT={"id":"04_voice_crack","hook":"Her voice cracked on stage.","sting":"crack","question":"What would you do?",
+ "options":["stop and say sorry","keep going","start over"],"answer":1,"reveal":"It's B. Keep going.",
+ "look":{},"stage":{},"caption":"Her voice cracked on stage. What would you do? Comment A, B or C"}
+STORY={**DEFAULT,**(json.load(open(os.environ["STORY"])) if os.environ.get("STORY") else {})}
+TAG=STORY["id"];KDIR=os.environ.get("KOKORO_DIR","/home/claude/voice");OUTDIR=os.environ.get("OUTDIR",".")
+LET="ABC"
 LEGACY=os.environ.get("LEGACY")  # only to remix the already-posted 03 video with its exact wording
-CAPS=["Her voice cracked on stage.","What would you do?","Comment your answer!","It's B. Keep going.",
+CAPS=[STORY["hook"],STORY["question"],"Comment your answer!",STORY["reveal"],
 "Want to be ready for moments like this?" if LEGACY else PITCH,"Film yourself. Get feedback.","Want to audition one day? Train for that too.","Coming soon. Follow!"]
 # (scene, offset seconds, text). Options are separate clips with real gaps between them.
-k=Kokoro("/home/claude/voice/kokoro-v1.0.onnx","/home/claude/voice/voices-v1.0.bin")
+k=Kokoro(KDIR+"/kokoro-v1.0.onnx",KDIR+"/voices-v1.0.bin")
 def say(text,sp=0.93):
     a,sr=k.create(text,voice="af_heart",speed=sp,lang="en-us")
     a=signal.resample_poly(a,SR,sr);return a/max(abs(a).max(),.01)*.9
-CLIPS={0:["Her voice cracked on stage."],1:["What would you do?","Option A. Stop and say sorry.","Option B. Keep going.","Option C. Start over."],
- 2:["Comment your answer!"],3:["It's B. Keep going."],4:["Want to be ready for moments like this? This app trains you."] if LEGACY else [PITCH],
+CLIPS={0:[STORY["hook"]],1:[STORY["question"]]+[f"Option {LET[i]}. {o[0].upper()+o[1:]}." for i,o in enumerate(STORY["options"])],
+ 2:["Comment your answer!"],3:[STORY["reveal"]],4:["Want to be ready for moments like this? This app trains you."] if LEGACY else [PITCH],
  5:["Film yourself. Get feedback on your singing, dancing or rapping."],6:["Want to audition one day? Train for that too."],7:["Coming soon. Follow!"]}
 V={s:[say(t,1.12 if (s==1 and j) else .93) for j,t in enumerate(ts)] for s,ts in CLIPS.items()}
 L=lambda a:len(a)/SR
 GAP=.28  # silence between the spoken options so each one is clear
 place={};D=[]
-D.append(3.4);place[0]=[.35]
+D.append(max(3.4,L(V[0][0])+.9));place[0]=[.35]
 t=.25;pl=[];opt=[]
 for j,a in enumerate(V[1]):
     pl.append(t)
@@ -30,7 +36,7 @@ for j,a in enumerate(V[1]):
     t+=L(a)+(GAP if j else .3)
 place[1]=pl;D.append(t+.1);OPT_T=opt
 D.append(3.3);place[2]=[.1]
-D.append(3.6);place[3]=[.15]
+D.append(max(3.6,L(V[3][0])+.8));place[3]=[.15]
 for s in (4,5,6,7): place[s]=[.2];D.append(L(V[s][0])+.45)
 D=[round(d*FPS)/FPS for d in D];starts=list(np.cumsum([0]+D[:-1]));dur=float(sum(D));CR=1.4
 print("length",round(dur,1),"options at",[round(x,2) for x in OPT_T],flush=True)
@@ -61,6 +67,10 @@ m,amp=melody([(64,.45),(67,.45),(71,.5)]);put("sing",starts[0],sing(hz(m),amp)[:
 tc=np.arange(int(.55*SR))/SR;mc=np.where(tc<.09,83+rng.normal(0,.6,len(tc)),71-np.clip((tc-.09)*14,0,12)+rng.normal(0,.5,len(tc))*(tc>.09))
 ac=np.where(tc<.09,.9,np.clip(1-(tc-.09)*2.4,0,1)*(.5+.5*np.abs(np.sin(tc*70))));cr=sing(hz(mc),ac)*.55
 cr+=signal.sosfilt(signal.butter(2,[2000,6000],"bandpass",fs=SR,output="sos"),rng.standard_normal(len(tc)))*np.clip(1-tc*2,0,1)*.08
+if STORY["sting"]=="oops":
+    to=np.arange(int(.5*SR))/SR;cr=np.sin(2*np.pi*np.cumsum(620-900*to)/SR)*np.exp(-to*4)*.45
+elif STORY["sting"]=="gasp":
+    to=np.arange(int(.6*SR))/SR;cr=signal.sosfilt(signal.butter(2,[800,3500],"bandpass",fs=SR,output="sos"),rng.standard_normal(len(to)))*np.sin(np.pi*np.clip(to/.6,0,1))*.35
 put("sing",starts[0]+CR,cr)
 m,amp=melody([(67,.5),(71,.5),(74,1.3)],.45);put("sing",starts[3]+1.55,sing(hz(m),amp)*.55)
 # applause
@@ -85,18 +95,18 @@ for b_ in range(int(starts[4]/(60/96)),int(dur/(60/96))):
 vo=mix["vo"];env=signal.sosfilt(signal.butter(1,6,fs=SR,output="sos"),np.abs(vo))
 duck=1-np.clip(env*6,0,1)*.7
 x=vo*1.0+mix["sing"]*(1-np.clip(env*6,0,1)*.45)+mix["fx"]*.9+mix["beat"]*duck*.8
-x=np.tanh(x*1.1)*.92;x=x[:int(dur*SR)];x[-SR//2:]*=np.linspace(1,0,SR//2);sf.write("mix.wav",x,SR)
+x=np.tanh(x*1.1)*.92;x=x[:int(dur*SR)];x[-SR//2:]*=np.linspace(1,0,SR//2);sf.write(f"{TAG}_mix.wav",x,SR)
 if sys.argv[1]=="audio":
-    for n_,a in mix.items(): sf.write(f"layer_{n_}.wav",a[:int(dur*SR)],SR)
+    for n_,a in mix.items(): sf.write(f"{TAG}_layer_{n_}.wav",a[:int(dur*SR)],SR)
     print("starts",[round(v,2) for v in starts]);sys.exit()
 print("peak",abs(x).max().round(2),"rms",np.sqrt((x**2).mean()).round(3),flush=True)
-font=base64.b64encode(open("/usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf","rb").read()).decode()
+font=base64.b64encode(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"Poppins-Bold.ttf"),"rb").read()).decode()
 html="<style>@font-face{font-family:PB;src:url(data:font/ttf;base64,%s)}</style><canvas id=c width=1080 height=1920></canvas><script>%s</script>"%(font,open("scene.js").read())
 with sync_playwright() as p:
     b=p.chromium.launch(args=["--use-gl=angle","--use-angle=swiftshader","--enable-unsafe-swiftshader"]);pg=b.new_page();errs=[];pg.on("pageerror",lambda e:errs.append(str(e)))
     pg.set_content(html);pg.evaluate("document.fonts.load('40px PB')")
     if errs: sys.exit(str(errs))
-    pg.evaluate("([d,c,o,r,n])=>{D=d;CAPS=c;OPT_T=o;CR=r;APPNAME=n}",[D,CAPS,OPT_T,CR,NAME])
+    pg.evaluate("([d,c,o,r,n,st])=>{D=d;CAPS=c;OPT_T=o;CR=r;APPNAME=n;STORY=st}",[D,CAPS,OPT_T,CR,NAME,STORY])
     if sys.argv[1]=="stills":
         from PIL import Image
         sheet=Image.new("RGB",(360*4,640*2))
@@ -107,18 +117,18 @@ with sync_playwright() as p:
     else:
         N=int(round(dur*FPS));CH=90;MAXCH=int(os.environ.get("MAXCH","2"));done=0
         for c_ in range(0,N,CH):
-            seg=f"seg_{c_//CH:03d}.mp4"
+            seg=f"{TAG}_seg_{c_//CH:03d}.mp4"
             if os.path.exists(seg): continue
             if done>=MAXCH: break
-            f=subprocess.Popen(["ffmpeg","-y","-v","error","-f","image2pipe","-framerate",str(FPS),"-i","-","-c:v","libx264","-preset","veryfast","-crf","22","-pix_fmt","yuv420p","tmp_seg.mp4"],stdin=subprocess.PIPE)
+            f=subprocess.Popen(["ffmpeg","-y","-v","error","-f","image2pipe","-framerate",str(FPS),"-i","-","-c:v","libx264","-preset","veryfast","-crf","22","-pix_fmt","yuv420p",f"{TAG}_tmp_seg.mp4"],stdin=subprocess.PIPE)
             for n_ in range(c_,min(c_+CH,N)): f.stdin.write(base64.b64decode(pg.evaluate(f"frame({n_/FPS})")))
             f.stdin.close()
-            if f.wait()==0: os.replace("tmp_seg.mp4",seg);done+=1
-        segs=[f"seg_{k:03d}.mp4" for k in range((N+CH-1)//CH)]
+            if f.wait()==0: os.replace(f"{TAG}_tmp_seg.mp4",seg);done+=1
+        segs=[f"{TAG}_seg_{k:03d}.mp4" for k in range((N+CH-1)//CH)]
         if all(os.path.exists(x) for x in segs):
-            open("segs.txt","w").write("".join(f"file '{x}'\n" for x in segs))
-            subprocess.run(["ffmpeg","-y","-v","error","-f","concat","-i","segs.txt","-i","mix.wav","-c:v","copy","-c:a","aac","-b:a","192k","-shortest","-movflags","+faststart","tmp.mp4"],check=True)
-            os.replace("tmp.mp4","voice_crack_v5.mp4");print("FINISHED")
+            open(f"{TAG}_segs.txt","w").write("".join(f"file '{x}'\n" for x in segs))
+            subprocess.run(["ffmpeg","-y","-v","error","-f","concat","-i",f"{TAG}_segs.txt","-i",f"{TAG}_mix.wav","-c:v","copy","-c:a","aac","-b:a","192k","-shortest","-movflags","+faststart",f"{TAG}_tmp.mp4"],check=True)
+            os.makedirs(OUTDIR,exist_ok=True);os.replace(f"{TAG}_tmp.mp4",f"{OUTDIR}/{TAG}.mp4");print("FINISHED")
         else: print("progress",sum(os.path.exists(x) for x in segs),"of",len(segs))
     if errs: print(errs)
     b.close()

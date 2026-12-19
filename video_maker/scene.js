@@ -88,7 +88,7 @@ function person(pos,yaw,pose,o){
 let env={};
 function room(T){env={key:[.82,.76,.7],amb:[.42,.4,.56],rim:[.25,.45,.9],fog:hex('#0b0a22')};
  box([0,-.25,0],[60,.5,60],'#17142e',{spec:.6});
- const col=['#2a1c6e','#3b2390','#1d4ea8','#7a2c9e','#b0387f'];
+ const col=(STORY.stage&&STORY.stage.eq)||['#2a1c6e','#3b2390','#1d4ea8','#7a2c9e','#b0387f'];
  box([0,5.5,-6.6],[16,14,.2],'#07061a',{em:1});
  for(let i=0;i<15;i++){const h=3+Math.round(5*Math.abs(Math.sin(i*.9+T*1.7)*Math.sin(i*.37+T*.8)));
   for(let k=0;k<22;k++){const on=k<h+3;box([-5.6+i*.8,.3+k*.46,-6.4],[.68,.34,.1],on?col[Math.min(4,Math.floor(k/3))]:'#100e2a',{em:1})}}
@@ -96,7 +96,7 @@ function room(T){env={key:[.82,.76,.7],amb:[.42,.4,.56],rim:[.25,.45,.9],fog:hex
  put(cyl,basis([3,0,0],[0,.06,0],[0,0,3],[0,.02,0]),'#55e0ff',{em:1});
  put(cyl,basis([2.86,0,0],[0,.14,0],[0,0,2.86],[0,.05,0]),'#2b2552',{spec:.9});
  capsule([-6,9.6,-3],[6,9.6,-3],.09,.09,'#8a88a8',{spec:.8});capsule([-6,10.1,-3],[6,10.1,-3],.09,.09,'#8a88a8',{spec:.8});
- [-3,-1.5,0,1.5,3].forEach((x,i)=>{const c=['#ff5fa8','#5fd0ff','#ffffff','#5fd0ff','#ff5fa8'][i],sw=Math.sin(T*.7+i*1.4)*1.6;
+ [-3,-1.5,0,1.5,3].forEach((x,i)=>{const c=((STORY.stage&&STORY.stage.spot)||['#ff5fa8','#5fd0ff','#ffffff','#5fd0ff','#ff5fa8'])[i],sw=Math.sin(T*.7+i*1.4)*1.6;
   ball([x,9.35,-3],.26,'#22202e',{spec:.8});ball([x,9.15,-2.95],.15,c,{em:1});
   glows.push({m:cone,M:basis([1.25,0,0],[-sw,9,0],[0,0,1.25],[x+sw*.5,4.7,-2.9]),c:hex(c),alpha:.055})});
  for(let i=0;i<24;i++)ball([Math.sin(i*7.3)*4.5,(i*.77+T*.18)%9,-2+Math.cos(i*3.1)*2.5],.03,'#bfe8ff',{em:1})}
@@ -132,8 +132,8 @@ function phone(t,screen){const k=ease(t/.4),y=500+(1-k)*900;g.save();
  if(screen==2){T2('Audition prep',540,y+250,50,'#2D1B4E');row(0,'Self-introduction','practise your opening','#9A84E6');row(1,'Surprise challenges','be ready for anything','#FF7A8E');row(2,'Mistake recovery','keep going like a pro','#4DBFA0');row(3,'Open auditions','links to official pages','#F28DBE')}
  g.restore()}
 /* ---------- timeline ---------- */
-let D,CAPS,OPT_T,CR,APPNAME;
-const OPTS=['A  stop and say sorry','B  keep going','C  start over'];
+let D,CAPS,OPT_T,CR,APPNAME,STORY;
+const OPTS_=()=>STORY.options.map((o,i)=>'ABC'[i]+'  '+o);
 function wrap(str){g.font='68px PB';const w=str.split(' '),L=[''];w.forEach(x=>{const n=(L.at(-1)+' '+x).trim();if(g.measureText(n).width>920&&L.at(-1))L.push(x);else L[L.length-1]=n});return L}
 function subt(str,t){const s=1+.08*Math.pow(1-cl(t/.25),2);g.save();g.translate(540,270);g.scale(s,s);g.translate(-540,-270);g.font='68px PB';g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';
  wrap(str).forEach((l,i)=>{g.lineWidth=16;g.strokeStyle='#0b0714';g.strokeText(l,540,215+i*86);g.fillStyle=i%2?'#ffe14d':'#fff';g.fillText(l,540,215+i*86)});g.restore()}
@@ -143,11 +143,11 @@ function draw(T){let a=0,i=0;while(i<D.length-1&&T>=a+D[i]){a+=D[i];i++}const t=
  if(i==0){if(t<CR){pose=mix(POSE.sing,POSE.belt,ease(t/CR));mood='sing'}else{const z=ease((t-CR)/.8);pose=mix(POSE.belt,POSE.shock,ease((t-CR)/.3));mood='shock';eye=[0,5.9,21-5*z];tg=[0,4.75+.35*z,0];yaw=0}}
  if(i==1||i==2){pose=POSE.shock;mood='shock'}
  if(i==3){pose=mix(POSE.shock,POSE.belt,ease(t/.8));mood=t>1.5?'sing':'smile'}
- person([0,.12,0],yaw,pose,{mic:1,mood,t:T});if(i<4)judges(5.4);
+ person([0,.12,0],yaw,pose,{mic:1,mood,t:T,...(STORY.look||{})});if(i<4)judges(5.4);
  render(eye,tg);g.drawImage(gc,0,0);
- if(i==1||i==2){OPTS.forEach((s,k)=>{if(i==1&&t<OPT_T[k])return;const pop=i==1?1+.12*Math.pow(1-cl((t-OPT_T[k])/.25),2):1;g.save();g.translate(540,410+k*102);g.scale(pop,pop);g.translate(-540,-410-k*102);pill(s,410+k*102,['#ff4f8b','#4fc3ff','#ffe14d'][k]);g.restore()})}
+ if(i==1||i==2){OPTS_().forEach((s,k)=>{if(i==1&&t<OPT_T[k])return;const pop=i==1?1+.12*Math.pow(1-cl((t-OPT_T[k])/.25),2):1;g.save();g.translate(540,410+k*102);g.scale(pop,pop);g.translate(-540,-410-k*102);pill(s,410+k*102,['#ff4f8b','#4fc3ff','#ffe14d'][k]);g.restore()})}
  if(i==2){const rem=cl(3-t,0,3),left=Math.ceil(rem);if(t<3.05){g.save();g.translate(540,1160);g.beginPath();g.arc(0,0,150,0,TAU);g.fillStyle='rgba(11,7,20,.85)';g.fill();g.lineWidth=20;g.strokeStyle='#ff3b4e';g.beginPath();g.arc(0,0,150,-Math.PI/2,-Math.PI/2+TAU*rem/3);g.stroke();T2(String(Math.max(left,1)),0,8,170,'#fff');g.restore()}pill('💬 comment A, B or C',1390,'#fff')}
- if(i==3)pill(OPTS[1],540,'#3ee67a');
+ if(i==3)pill(OPTS_()[STORY.answer],540,'#3ee67a');
  if(i>=4&&i<=6){g.fillStyle='rgba(10,5,22,.55)';g.fillRect(0,0,W,H);g.save();g.translate(0,20);phone(i==4?t:t+.4,i-4);g.restore()}
  if(i==7){g.fillStyle=`rgba(10,5,22,${.4*ease(t/.4)})`;g.fillRect(0,0,W,H);pill(APPNAME||'new training app',620,'#F9B8D6');T2('sing · dance · rap',540,730,56,'#fff');pill('+ follow',850,'#ffe14d')}
  subt(CAPS[i],t);T2('animated story',40,130,28,'rgba(255,255,255,.7)','left')}
