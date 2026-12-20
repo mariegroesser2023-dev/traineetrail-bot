@@ -44,6 +44,13 @@
    "caption": "Myth or fact? Great singers are born, not made. Tell us in the comments \ud83c\udfa4\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
    "status": "waiting",
    "format": "myth"
+  },
+  "26d29237a8f58d6a": {
+   "name": "08_hold_the_note.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@4a8a7976d23e6abde93706da5cceb365f3905cfa/queue/08_hold_the_note.mp4",
+   "caption": "10-second challenge: hold one note with me. How long did you last? \ud83c\udfa4\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "format": "challenge"
   }
  }
 }
