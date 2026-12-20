@@ -1,38 +1,30 @@
 {
  "id": "08_hold_the_note",
  "format": "challenge",
- "hook": "10-second challenge. Ready?",
- "sting": "gasp",
- "question": "Hold one note with me.",
- "options": [
-  "breathe in for four",
-  "hold the note",
-  "breathe out slowly"
- ],
- "labels": [
-  "1",
-  "2",
-  "3"
- ],
+ "hook": "10-second challenge: hold one note.",
+ "sting": "none",
+ "question": "Listen. This is middle C. Sing ahh on it.",
+ "options": [],
+ "labels": [],
  "speak": "Step {L}.",
- "cta": "Try it with me!",
- "timer_label": "how long did you hold it?",
- "reveal": "Nice. Do it daily.",
+ "cta": "Sing ahh. Go!",
+ "timer_label": "Sing along with me",
+ "reveal": "Nice! Try again tomorrow.",
  "answer": null,
  "style": "pop",
  "bpm_q": 70,
  "bpm_app": 92,
  "melody": [
   [
-   69,
+   60,
    0.6
   ],
   [
-   69,
+   64,
    0.6
   ],
   [
-   72,
+   67,
    0.8
   ]
  ],
@@ -57,5 +49,13 @@
    "#90e0ef"
   ]
  },
- "caption": "10-second challenge: hold one note with me. How long did you last? 🎤"
+ "caption": "10-second challenge: hold middle C with me. How long can you hold it? 🎤",
+ "tag1": {
+  "text": "♪ Middle C · ahh",
+  "color": "#4fc3ff"
+ },
+ "cam": "high",
+ "groove": "pop",
+ "key": 57,
+ "note": 60
 }

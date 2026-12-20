@@ -155,17 +155,23 @@ function subt(str,t){const s=1+.08*Math.pow(1-cl(t/.25),2);g.save();g.translate(
 function draw(T){let a=0,i=0;while(i<D.length-1&&T>=a+D[i]){a+=D[i];i++}const t=T-a;list=[];glows=[];
  room(T);const sty=STORY.style||'pop',seq=STORY.moves||STYLES[sty],beat=T*(STORY.tempo||STYLE_BPM[sty])/60,n=Math.floor(beat),SL=seq.length;
  let pose=mix(POSE[seq[(n>>1)%SL]],POSE[seq[((n>>1)+1)%SL]],ease(((beat/2)%1-.6)/.4));pose.bob=0;let mood=n%6<5?'sing':'closed',eye=[Math.sin(T*.12)*2.5,6,21],tg=[0,4.75,0],yaw=Math.sin(T*.35)*.18;
- if(i==0){if(t<CR){pose=mix(POSE.sing,POSE.belt,ease(t/CR));mood='sing'}else{const z=ease((t-CR)/.8);pose=mix(POSE.belt,POSE.shock,ease((t-CR)/.3));mood='shock';eye=[0,5.9,21-5*z];tg=[0,4.75+.35*z,0];yaw=0}}
- if(i==1||i==2){pose=POSE.shock;mood='shock'}
- if(i==3){pose=mix(POSE.shock,POSE.belt,ease(t/.8));mood=t>1.5?'sing':'smile'}
+ const ABC=(STORY.format||'abc')=='abc',cam=STORY.cam||'sway';
+ if(cam=='orbit'){eye=[Math.sin(T*.45)*8,5.6,20];yaw=-Math.sin(T*.45)*.3}else if(cam=='low'){eye=[Math.sin(T*.2)*3,2.6,18];tg=[0,5.2,0]}else if(cam=='push'){eye=[0,6,24-Math.min(T,12)*.6]}else if(cam=='high'){eye=[Math.sin(T*.3)*3,9,19];tg=[0,3.8,0]}
+ if(ABC&&i==0){if(t<CR){pose=mix(POSE.sing,POSE.belt,ease(t/CR));mood='sing'}else{const z=ease((t-CR)/.8);pose=mix(POSE.belt,POSE.shock,ease((t-CR)/.3));mood='shock';eye=[0,5.9,21-5*z];tg=[0,4.75+.35*z,0];yaw=0}}
+ if(ABC&&(i==1||i==2)){pose=POSE.shock;mood='shock'}
+ if(ABC&&i==3){pose=mix(POSE.shock,POSE.belt,ease(t/.8));mood=t>1.5?'sing':'smile'}
+ if(STORY.format=='challenge'&&i==2){pose=POSE.sing;mood='sing'}
+ if(!ABC&&i==3)mood='smile';
  person([0,.12,0],yaw,pose,{mic:1,mood,t:T,...(STORY.look||{})});if(i<4)judges(5.4);
  render(eye,tg);g.drawImage(gc,0,0);
- if(i==1||i==2){OPTS_().forEach((s,k)=>{if(i==1&&t<OPT_T[k])return;const pop=i==1?1+.12*Math.pow(1-cl((t-OPT_T[k])/.25),2):1;g.save();g.translate(540,410+k*102);g.scale(pop,pop);g.translate(-540,-410-k*102);pill(s,410+k*102,['#ff4f8b','#4fc3ff','#ffe14d'][k]);g.restore()})}
- if(i==2){const rem=cl(3-t,0,3),left=Math.ceil(rem);if(t<3.05){g.save();g.translate(540,1160);g.beginPath();g.arc(0,0,150,0,TAU);g.fillStyle='rgba(11,7,20,.85)';g.fill();g.lineWidth=20;g.strokeStyle='#ff3b4e';g.beginPath();g.arc(0,0,150,-Math.PI/2,-Math.PI/2+TAU*rem/3);g.stroke();T2(String(Math.max(left,1)),0,8,170,'#fff');g.restore()}pill('💬 '+(STORY.timer_label||'comment A, B or C'),1390,'#fff')}
+ if(i==0&&STORY.tag0)pill(STORY.tag0.text,470,STORY.tag0.color);if(i==1&&STORY.tag1)pill(STORY.tag1.text,470,STORY.tag1.color);
+ if((i==1||i==2)&&STORY.options.length&&!(STORY.format||'abc').match(/challenge|myth/)){OPTS_().forEach((s,k)=>{if(i==1&&t<OPT_T[k])return;const pop=i==1?1+.12*Math.pow(1-cl((t-OPT_T[k])/.25),2):1;g.save();g.translate(540,410+k*102);g.scale(pop,pop);g.translate(-540,-410-k*102);pill(s,410+k*102,['#ff4f8b','#4fc3ff','#ffe14d'][k]);g.restore()})}
+ if(i==2){const ch=STORY.format=='challenge',tot=ch?10:3,off=ch?1.3:0,rem=cl(tot-(t-off),0,tot),left=Math.ceil(rem);if(t>=off&&t<off+tot+.05){g.save();g.translate(540,1160);g.beginPath();g.arc(0,0,150,0,TAU);g.fillStyle='rgba(11,7,20,.85)';g.fill();g.lineWidth=20;g.strokeStyle='#ff3b4e';g.beginPath();g.arc(0,0,150,-Math.PI/2,-Math.PI/2+TAU*rem/tot);g.stroke();T2(String(Math.max(left,1)),0,8,170,'#fff');g.restore()}
+  if(ch){pill('♪ Hold middle C · "ahh"',470,'#4fc3ff')}pill((ch?'':'💬 ')+(STORY.timer_label||'comment A, B or C'),1390,'#fff')}
  if(i==3&&STORY.answer!=null)pill(OPTS_()[STORY.answer],540,'#3ee67a');
  if(i>=4&&i<=6){g.fillStyle='rgba(10,5,22,.55)';g.fillRect(0,0,W,H);g.save();g.translate(0,20);phone(i==4?t:t+.4,i-4);g.restore()}
  if(i==7){g.fillStyle=`rgba(10,5,22,${.4*ease(t/.4)})`;g.fillRect(0,0,W,H);pill(APPNAME||'new training app',620,'#F9B8D6');T2('sing · dance · rap',540,730,56,'#fff');pill('+ follow',850,'#ffe14d')}
- subt(CAPS[i],t);T2('animated story',40,130,28,'rgba(255,255,255,.7)','left')}
+ subt(CAPS[i],t);if(ABC)T2('animated story',40,130,28,'rgba(255,255,255,.7)','left')}
 function frame(T){draw(T);return out.toDataURL('image/jpeg',.93).split(',')[1]}
 
 function poseFrame(name){list=[];glows=[];room(0);person([0,.12,0],0,POSE[name],{mic:1,mood:'sing',t:0});render([0,6,21],[0,4.75,0]);g.drawImage(gc,0,0);g.font='60px PB';g.fillStyle='#fff';g.textAlign='center';g.fillText(name,540,150);return out.toDataURL('image/jpeg',.8).split(',')[1]}

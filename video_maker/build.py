@@ -13,6 +13,8 @@ DEFAULT={"id":"04_voice_crack","hook":"Her voice cracked on stage.","sting":"cra
 STORY={**DEFAULT,**(json.load(open(os.environ["STORY"])) if os.environ.get("STORY") else {})}
 TAG=STORY["id"];KDIR=os.environ.get("KOKORO_DIR","/home/claude/voice");OUTDIR=os.environ.get("OUTDIR",".")
 LET=STORY.get("labels",["A","B","C"]);BPMQ=STORY.get("bpm_q",66);BPMA=STORY.get("bpm_app",96)
+FMT=STORY.get("format","abc");HASOPT=FMT in("abc","tip");TIMER={"abc":3.3,"challenge":11.8}.get(FMT,0);NOTE=STORY.get("note",60)
+from groove import bed
 LEGACY=os.environ.get("LEGACY")  # only to remix the already-posted 03 video with its exact wording
 CAPS=[STORY["hook"],STORY["question"],STORY.get("cta","Comment your answer!"),STORY["reveal"],
 "Want to be ready for moments like this?" if LEGACY else PITCH,"Film yourself. Get feedback.","Want to audition one day? Train for that too.","Coming soon. Follow!"]
@@ -21,8 +23,8 @@ k=Kokoro(KDIR+"/kokoro-v1.0.onnx",KDIR+"/voices-v1.0.bin")
 def say(text,sp=0.93):
     a,sr=k.create(text,voice="af_heart",speed=sp,lang="en-us")
     a=signal.resample_poly(a,SR,sr);return a/max(abs(a).max(),.01)*.9
-CLIPS={0:[STORY["hook"]],1:[STORY["question"]]+[STORY.get("speak","Option {L}.").replace("{L}",LET[i])+" "+o[0].upper()+o[1:]+"." for i,o in enumerate(STORY["options"])],
- 2:[STORY.get("cta","Comment your answer!")],3:[STORY["reveal"]],4:["Want to be ready for moments like this? This app trains you."] if LEGACY else [PITCH],
+CLIPS={0:[STORY["hook"]],1:[STORY["question"]]+([STORY.get("speak","Option {L}.").replace("{L}",LET[i])+" "+o[0].upper()+o[1:]+"." for i,o in enumerate(STORY["options"])] if HASOPT else []),
+ 2:[STORY.get("cta","Comment your answer!")] if TIMER else [],3:[STORY["reveal"]],4:["Want to be ready for moments like this? This app trains you."] if LEGACY else [PITCH],
  5:["Film yourself. Get feedback on your singing, dancing or rapping."],6:["Want to audition one day? Train for that too."],7:["Coming soon. Follow!"]}
 V={s:[say(t,1.12 if (s==1 and j) else .93) for j,t in enumerate(ts)] for s,ts in CLIPS.items()}
 L=lambda a:len(a)/SR
@@ -34,8 +36,10 @@ for j,a in enumerate(V[1]):
     pl.append(t)
     if j: opt.append(t)
     t+=L(a)+(GAP if j else .3)
+NOTE_AT=t+.1
+if FMT=="challenge": t+=2.9
 place[1]=pl;D.append(t+.1);OPT_T=opt
-D.append(3.3);place[2]=[.1]
+D.append(TIMER);place[2]=[.1]
 D.append(max(3.6,L(V[3][0])+.8));place[3]=[.15]
 for s in (4,5,6,7): place[s]=[.2];D.append(L(V[s][0])+.45)
 D=[round(d*FPS)/FPS for d in D];starts=list(np.cumsum([0]+D[:-1]));dur=float(sum(D));CR=STORY.get("sting_at",1.4)
@@ -62,7 +66,8 @@ def melody(notes,vib=.3):
     m=signal.sosfilt(signal.butter(1,18,fs=SR,output="sos"),m)  # glide between notes
     m=m+vib*np.sin(2*np.pi*5.6*t)*np.clip((t-.25)/.4,0,1)
     amp=np.minimum(t*14,1)*np.minimum((d-t)*10,1)*(.75+.25*np.sin(2*np.pi*.9*t));return m,amp
-m,amp=melody([tuple(x) for x in STORY.get("melody",[(64,.45),(67,.45),(71,.5)])]);put("sing",starts[0],sing(hz(m),amp)[:int((CR+1.3 if STORY["sting"]=="music_stop" else 1.4)*SR)]*.55)
+m,amp=melody([tuple(x) for x in STORY.get("melody",[(64,.45),(67,.45),(71,.5)])])
+if STORY["sting"]!="none": put("sing",starts[0],sing(hz(m),amp)[:int((CR+1.3 if STORY["sting"]=="music_stop" else 1.4)*SR)]*.55)
 # the crack: pitch flips up, wobbles, breaks into breath
 tc=np.arange(int(.55*SR))/SR;mc=np.where(tc<.09,83+rng.normal(0,.6,len(tc)),71-np.clip((tc-.09)*14,0,12)+rng.normal(0,.5,len(tc))*(tc>.09))
 ac=np.where(tc<.09,.9,np.clip(1-(tc-.09)*2.4,0,1)*(.5+.5*np.abs(np.sin(tc*70))));cr=sing(hz(mc),ac)*.55
@@ -83,27 +88,32 @@ if STORY["sting"]=="music_stop":
     for b_ in range(int(CR/bt)+1):
         if b_*bt<CR: put("beat",b_*bt,kick*.5);put("beat",b_*bt+bt/2,hat*.12)
     put("beat",0,bk);cr=np.zeros(8)
-put("sing",starts[0]+CR,cr)
-m,amp=melody([(67,.5),(71,.5),(74,1.3)],.45);put("sing",starts[3]+1.55,sing(hz(m),amp)*.55)
+if STORY["sting"]!="none": put("sing",starts[0]+CR,cr)
+if FMT in("abc",):
+    m,amp=melody([(67,.5),(71,.5),(74,1.3)],.45);put("sing",starts[3]+1.55,sing(hz(m),amp)*.55)
 # applause
 def applause(d):  # soft crowd wash, no sharp clicks
     n=int(d*SR);imp=(rng.random(n)<.03)*rng.random(n);k=np.exp(-np.arange(400)/60.)
     c=np.convolve(imp,k)[:n];c=signal.sosfilt(signal.butter(2,[600,4500],"bandpass",fs=SR,output="sos"),c)
     t=np.arange(n)/SR;c=c*np.clip(t*3,0,1)*np.clip((d-t)*2.5,0,1);return c/abs(c).max()*.16
-put("fx",starts[3]+2.2,applause(1.35))
-# countdown ticks (3,2,1) and a soft low pulse while the question is shown
 tt=np.arange(int(.1*SR))/SR
-for j in range(3): put("fx",starts[2]+j,np.sin(2*np.pi*(1500 if j<2 else 2000)*tt)*np.exp(-tt*45)*.3)
-kk=np.arange(int(.35*SR))/SR;kick=np.sin(2*np.pi*(45*kk+90*(1-np.exp(-kk*28))/28))*np.exp(-kk*11)
-hat=np.diff(rng.standard_normal(1500),prepend=0)*np.exp(-np.arange(1500)/220.)
-for b_ in range(int(starts[1]/(60/BPMQ)),int(starts[2]/(60/BPMQ))): put("beat",b_*60/BPMQ,kick*.35)
-# beat under the app explanation
-for b_ in range(int(starts[4]/(60/BPMA)),int(dur/(60/BPMA))):
-    t_=b_*60/BPMA
-    if t_<starts[4]:continue
-    if b_%2==0: put("beat",t_,kick*.55)
-    put("beat",t_+30/BPMA,hat*.1)
-    if b_%2==1: put("beat",t_,np.diff(rng.standard_normal(7000),prepend=0)*np.exp(-np.arange(7000)/1400.)*.14)
+if FMT in("abc","challenge"): put("fx",starts[3]+(2.2 if FMT=="abc" else .6),applause(1.35))
+if FMT=="challenge":
+    # reference note (scene 1) and the long note to hold (scene 2): same pitch, steady, no big wobble
+    m,amp=melody([(NOTE,2.2)],.12);put("sing",starts[1]+NOTE_AT,sing(hz(m),amp)*.6)
+    m,amp=melody([(NOTE,10)],.12);put("sing",starts[2]+1.3,sing(hz(m),amp)*.6)
+    for j in range(10): put("fx",starts[2]+1.3+j,np.sin(2*np.pi*2400*tt)*np.exp(-tt*60)*.12)
+    put("fx",starts[2]+11.3,np.sin(2*np.pi*1568*np.arange(int(.35*SR))/SR)*np.exp(-np.arange(int(.35*SR))/SR*9)*.3)
+# countdown ticks (3,2,1)
+tt=np.arange(int(.1*SR))/SR
+for j in range(3 if FMT=="abc" else 0): put("fx",starts[2]+j,np.sin(2*np.pi*(1500 if j<2 else 2000)*tt)*np.exp(-tt*45)*.3)
+GS=STORY.get("groove",STORY.get("style","pop"));KEY=STORY.get("key",57)
+def lay(t0,t1,g,lite):
+    if t1-t0<.5: return
+    b_=bed(GS,BPMA if not lite else BPMQ,t1-t0,SR,rng,KEY,lite);b_[:SR//20]*=np.linspace(0,1,SR//20);put("beat",t0,b_*g)
+if FMT in("myth","tip"): lay(0,starts[4],.55,True)
+elif FMT=="abc": lay(starts[1],starts[4],.55,True)
+lay(starts[4],dur,.85,False)
 vo=mix["vo"];env=signal.sosfilt(signal.butter(1,6,fs=SR,output="sos"),np.abs(vo))
 duck=1-np.clip(env*6,0,1)*.7
 x=vo*1.0+mix["sing"]*(1-np.clip(env*6,0,1)*.45)+mix["fx"]*.9+mix["beat"]*duck*.8
@@ -129,7 +139,7 @@ with sync_playwright() as p:
         from PIL import Image
         sheet=Image.new("RGB",(360*4,640*2))
         for i in range(8):
-            at=starts[i]+D[i]*.8 if i!=1 else starts[1]+OPT_T[1]+.9
+            at=starts[i]+D[i]*.8 if i!=1 else starts[1]+(OPT_T[1]+.9 if len(OPT_T)>1 else D[1]*.7)
             sheet.paste(Image.open(io.BytesIO(base64.b64decode(pg.evaluate(f"frame({at})")))).resize((360,640)),(i%4*360,i//4*640))
         sheet.save("stills.png")
     else:

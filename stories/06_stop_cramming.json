@@ -1,13 +1,13 @@
 {
  "id": "06_stop_cramming",
  "format": "tip",
- "hook": "Stop doing this before an audition.",
- "sting": "gasp",
+ "hook": "Stop cramming songs the night before your audition.",
+ "sting": "none",
  "question": "Do this instead.",
  "options": [
   "warm up your voice",
   "know your first bars",
-  "sleep, don't cram"
+  "get a good sleep"
  ],
  "labels": [
   "1",
@@ -15,8 +15,8 @@
   "3"
  ],
  "speak": "Step {L}.",
- "cta": "Try it before your next audition!",
- "timer_label": "save this for later",
+ "cta": "",
+ "timer_label": "",
  "reveal": "Small steps. Every time.",
  "answer": null,
  "style": "hype",
@@ -43,5 +43,12 @@
    "#ff6b81"
   ]
  },
- "caption": "Stop doing this before an audition. 3 small steps instead 🎤"
+ "caption": "Don't cram the night before your audition. Do this instead 🎤",
+ "tag0": {
+  "text": "DON'T cram the night before",
+  "color": "#ff4f6a"
+ },
+ "cam": "orbit",
+ "groove": "hype",
+ "key": 55
 }

@@ -60,5 +60,8 @@
  ],
  "style": "pop",
  "sting_at": 2.6,
- "format": "abc"
+ "format": "abc",
+ "cam": "push",
+ "groove": "pop",
+ "key": 57
 }

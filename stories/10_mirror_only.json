@@ -2,7 +2,7 @@
  "id": "10_mirror_only",
  "format": "tip",
  "hook": "Stop practising only in the mirror.",
- "sting": "gasp",
+ "sting": "none",
  "question": "Do this instead.",
  "options": [
   "film yourself",
@@ -15,8 +15,8 @@
   "3"
  ],
  "speak": "Step {L}.",
- "cta": "Film one take today!",
- "timer_label": "save this for later",
+ "cta": "",
+ "timer_label": "",
  "reveal": "Film. Watch. Fix.",
  "answer": null,
  "style": "dance",
@@ -43,5 +43,12 @@
    "#f15bb5"
   ]
  },
- "caption": "Stop practising only in the mirror. Do this instead 🎤"
+ "caption": "Don't only practise in the mirror. Do this instead 🎤",
+ "tag0": {
+  "text": "DON'T only use the mirror",
+  "color": "#ff4f6a"
+ },
+ "cam": "push",
+ "groove": "dance",
+ "key": 59
 }

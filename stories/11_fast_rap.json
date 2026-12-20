@@ -2,21 +2,15 @@
  "id": "11_fast_rap",
  "format": "myth",
  "hook": "Myth: rap is just talking fast.",
- "sting": "oops",
- "question": "Myth or fact?",
- "options": [
-  "speed is everything",
-  "rhythm is everything"
- ],
- "labels": [
-  "Myth",
-  "Fact"
- ],
+ "sting": "none",
+ "question": "Fact: rap is about rhythm, not speed.",
+ "options": [],
+ "labels": [],
  "speak": "{L}.",
- "cta": "Comment your favourite rapper's flow!",
- "timer_label": "comment your favourite flow",
+ "cta": "",
+ "timer_label": "",
  "reveal": "Rhythm beats speed.",
- "answer": 1,
+ "answer": null,
  "style": "rap",
  "bpm_q": 92,
  "bpm_app": 100,
@@ -41,5 +35,16 @@
    "#f9c74f"
   ]
  },
- "caption": "Myth or fact? Rap is just talking fast. Tell us below 🎤"
+ "caption": "Myth: rap is just talking fast. Fact: it's about rhythm 🎤",
+ "tag0": {
+  "text": "MYTH ❌",
+  "color": "#ff4f6a"
+ },
+ "tag1": {
+  "text": "FACT ✅",
+  "color": "#3ee67a"
+ },
+ "cam": "low",
+ "groove": "rap",
+ "key": 62
 }
