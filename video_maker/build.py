@@ -28,7 +28,7 @@ V={s:[say(t,1.12 if (s==1 and j) else .93) for j,t in enumerate(ts)] for s,ts in
 L=lambda a:len(a)/SR
 GAP=.28  # silence between the spoken options so each one is clear
 place={};D=[]
-D.append(max(3.4,L(V[0][0])+.9));place[0]=[.35]
+D.append(max(3.4,L(V[0][0])+.9,STORY.get("sting_at",1.4)+1.6));place[0]=[.35]
 t=.25;pl=[];opt=[]
 for j,a in enumerate(V[1]):
     pl.append(t)
@@ -38,7 +38,7 @@ place[1]=pl;D.append(t+.1);OPT_T=opt
 D.append(3.3);place[2]=[.1]
 D.append(max(3.6,L(V[3][0])+.8));place[3]=[.15]
 for s in (4,5,6,7): place[s]=[.2];D.append(L(V[s][0])+.45)
-D=[round(d*FPS)/FPS for d in D];starts=list(np.cumsum([0]+D[:-1]));dur=float(sum(D));CR=1.4
+D=[round(d*FPS)/FPS for d in D];starts=list(np.cumsum([0]+D[:-1]));dur=float(sum(D));CR=STORY.get("sting_at",1.4)
 print("length",round(dur,1),"options at",[round(x,2) for x in OPT_T],flush=True)
 N=int(dur*SR)+SR;mix={n:np.zeros(N) for n in("vo","sing","fx","beat")}
 def put(track,t,a):
@@ -75,7 +75,7 @@ if STORY["sting"]=="music_stop":
     # backing music (pad + bass + kick/hat) that stops dead at CR with a short tape-stop
     L=int((CR+.45)*SR);tb=np.arange(L)/SR;stop=np.clip(tb-CR,0,None)
     fm=np.exp(-stop*7);ph=np.cumsum(fm)/SR;g=np.where(tb<CR,1,np.clip(1-stop/.4,0,1))
-    pad=sum(np.sin(2*np.pi*f*ph)+.4*np.sin(4*np.pi*f*ph) for f in (220,277.2,329.6))*.05
+    pad=sum(np.sin(2*np.pi*f*ph)+.4*np.sin(4*np.pi*f*ph) for f in (220,277.2,329.6))*.08
     bass=np.sin(2*np.pi*110*ph)*(.5+.5*(np.sin(2*np.pi*tb*(BPMQ/60)*.5)>0))*.16
     bk=(pad+bass)*g*np.minimum(tb*6,1)
     kk_=np.arange(int(.35*SR))/SR;kick=np.sin(2*np.pi*(45*kk_+90*(1-np.exp(-kk_*28))/28))*np.exp(-kk_*11);hat=np.diff(rng.standard_normal(1500),prepend=0)*np.exp(-np.arange(1500)/220.)
