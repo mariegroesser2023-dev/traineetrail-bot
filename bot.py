@@ -9,12 +9,18 @@ GRAPH = "https://graph.instagram.com"
 MAX_PER_DAY = 2
 SLOTS = (8, 17)  # Berlin hours; an approved video waits for the next slot
 
-def in_slot(now):
-    from zoneinfo import ZoneInfo
+def slot_open(now, times):
+    """True if a posting slot (08:00 / 17:00 Berlin) has passed and nothing was posted since it."""
     if os.environ.get("JARVIS_ANYTIME"):
         return True
-    local = __import__("datetime").datetime.fromtimestamp(now, ZoneInfo("Europe/Berlin"))
-    return local.hour in SLOTS
+    from zoneinfo import ZoneInfo
+    import datetime as dt
+    tz = ZoneInfo("Europe/Berlin")
+    local = dt.datetime.fromtimestamp(now, tz)
+    passed = [local.replace(hour=h, minute=0, second=0, microsecond=0) for h in SLOTS]
+    passed += [p - dt.timedelta(days=1) for p in passed]
+    last = max(p for p in passed if p <= local)
+    return not any(t >= last.timestamp() for t in times)
 
 def http(url, data=None):
     body = urllib.parse.urlencode(data).encode() if data is not None else None
@@ -80,6 +86,13 @@ def read_taps(state):
             video["status"] = "approved" if answer == "ok" else "rejected"
             video["decided"] = time.time()
             say(f"{video['name']}: {video['status']}")
+            note = ("✅ Approved: " + video["name"] + ". It will be sent to you at the next posting time (08:00 or 17:00)."
+                    if answer == "ok" else "❌ Rejected: " + video["name"] + ". It will not be posted.")
+            try:
+                tg("editMessageReplyMarkup", chat_id=tap["message"]["chat"]["id"], message_id=tap["message"].get("message_id", 0), reply_markup={"inline_keyboard": []})
+            except RuntimeError:
+                pass
+            tg("sendMessage", chat_id=tap["message"]["chat"]["id"], text=note)
         try:
             tg("answerCallbackQuery", callback_query_id=tap["id"])
         except RuntimeError:
@@ -89,7 +102,7 @@ def read_taps(state):
 def post_next(state):
     now = time.time()
     times = [v["posted"] for v in state["videos"].values() if "posted" in v]
-    if not in_slot(now) or sum(now - t < 86400 for t in times) >= MAX_PER_DAY or (times and now - max(times) < 3600 * 3):
+    if not slot_open(now, times) or sum(now - t < 86400 for t in times) >= MAX_PER_DAY or (os.environ.get("JARVIS_ANYTIME") and times and now - max(times) < 5 * 3600):
         return
     ready = sorted((v for v in state["videos"].values() if v["status"] == "approved"), key=lambda v: v["decided"])
     if not ready:
