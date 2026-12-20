@@ -1,0 +1,47 @@
+{
+ "id": "06_stop_cramming",
+ "format": "tip",
+ "hook": "Stop doing this before an audition.",
+ "sting": "gasp",
+ "question": "Do this instead.",
+ "options": [
+  "warm up your voice",
+  "know your first bars",
+  "sleep, don't cram"
+ ],
+ "labels": [
+  "1",
+  "2",
+  "3"
+ ],
+ "speak": "Step {L}.",
+ "cta": "Try it before your next audition!",
+ "timer_label": "save this for later",
+ "reveal": "Small steps. Every time.",
+ "answer": null,
+ "style": "hype",
+ "bpm_q": 84,
+ "bpm_app": 100,
+ "look": {
+  "top": "#ffb347",
+  "pants": "#2b2d42",
+  "hair": "#1b1b2f"
+ },
+ "stage": {
+  "eq": [
+   "#7a1f3d",
+   "#a8325e",
+   "#d6456f",
+   "#ff6b81",
+   "#ffc2cd"
+  ],
+  "spot": [
+   "#ff6b81",
+   "#ffd93d",
+   "#ffffff",
+   "#ffd93d",
+   "#ff6b81"
+  ]
+ },
+ "caption": "Stop doing this before an audition. 3 small steps instead 🎤"
+}

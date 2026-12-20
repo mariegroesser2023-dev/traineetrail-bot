@@ -71,7 +71,9 @@ def send_new(state):
                                         {"text": "❌ Reject", "callback_data": "no:" + digest}]]}
         tg("sendVideo", chat_id=os.environ["TELEGRAM_CHAT_ID"], video=url,
            caption=f"{video.name}\n\nPost caption:\n{caption}"[:1024], reply_markup=json.dumps(buttons))
-        state["videos"][digest] = {"name": video.name, "url": url, "caption": caption, "status": "waiting"}
+        fmt_file = video.with_suffix(".fmt")
+        state["videos"][digest] = {"name": video.name, "url": url, "caption": caption, "status": "waiting",
+                                   "format": fmt_file.read_text().strip() if fmt_file.exists() else "abc"}
         save(state)
 
 def read_taps(state):
@@ -107,7 +109,10 @@ def post_next(state):
     ready = sorted((v for v in state["videos"].values() if v["status"] == "approved"), key=lambda v: v["decided"])
     if not ready:
         return
-    video = ready[0]
+    last = max((v for v in state["videos"].values() if "posted" in v), key=lambda v: v["posted"], default=None)
+    # never two videos of the same format in a row, if another format is waiting
+    different = [v for v in ready if not last or v.get("format", "abc") != last.get("format", "abc")]
+    video = (different or ready)[0]
     if not os.environ.get("IG_TOKEN"):  # manual mode: send it to you to post by hand
         tg("sendVideo", chat_id=os.environ["TELEGRAM_CHAT_ID"], video=video["url"],
            caption=("⏰ Time to post! Save this video, post it as a Reel and paste the caption:\n\n" + video["caption"])[:1024])

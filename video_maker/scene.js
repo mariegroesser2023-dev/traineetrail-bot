@@ -148,7 +148,7 @@ function phone(t,screen){const k=ease(t/.4),y=500+(1-k)*900;g.save();
  g.restore()}
 /* ---------- timeline ---------- */
 let D,CAPS,OPT_T,CR,APPNAME,STORY;
-const OPTS_=()=>STORY.options.map((o,i)=>'ABC'[i]+'  '+o);
+const OPTS_=()=>STORY.options.map((o,i)=>(STORY.labels||['A','B','C'])[i]+'  '+o);
 function wrap(str){g.font='68px PB';const w=str.split(' '),L=[''];w.forEach(x=>{const n=(L.at(-1)+' '+x).trim();if(g.measureText(n).width>920&&L.at(-1))L.push(x);else L[L.length-1]=n});return L}
 function subt(str,t){const s=1+.08*Math.pow(1-cl(t/.25),2);g.save();g.translate(540,270);g.scale(s,s);g.translate(-540,-270);g.font='68px PB';g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';
  wrap(str).forEach((l,i)=>{g.lineWidth=16;g.strokeStyle='#0b0714';g.strokeText(l,540,215+i*86);g.fillStyle=i%2?'#ffe14d':'#fff';g.fillText(l,540,215+i*86)});g.restore()}
@@ -161,8 +161,8 @@ function draw(T){let a=0,i=0;while(i<D.length-1&&T>=a+D[i]){a+=D[i];i++}const t=
  person([0,.12,0],yaw,pose,{mic:1,mood,t:T,...(STORY.look||{})});if(i<4)judges(5.4);
  render(eye,tg);g.drawImage(gc,0,0);
  if(i==1||i==2){OPTS_().forEach((s,k)=>{if(i==1&&t<OPT_T[k])return;const pop=i==1?1+.12*Math.pow(1-cl((t-OPT_T[k])/.25),2):1;g.save();g.translate(540,410+k*102);g.scale(pop,pop);g.translate(-540,-410-k*102);pill(s,410+k*102,['#ff4f8b','#4fc3ff','#ffe14d'][k]);g.restore()})}
- if(i==2){const rem=cl(3-t,0,3),left=Math.ceil(rem);if(t<3.05){g.save();g.translate(540,1160);g.beginPath();g.arc(0,0,150,0,TAU);g.fillStyle='rgba(11,7,20,.85)';g.fill();g.lineWidth=20;g.strokeStyle='#ff3b4e';g.beginPath();g.arc(0,0,150,-Math.PI/2,-Math.PI/2+TAU*rem/3);g.stroke();T2(String(Math.max(left,1)),0,8,170,'#fff');g.restore()}pill('💬 comment A, B or C',1390,'#fff')}
- if(i==3)pill(OPTS_()[STORY.answer],540,'#3ee67a');
+ if(i==2){const rem=cl(3-t,0,3),left=Math.ceil(rem);if(t<3.05){g.save();g.translate(540,1160);g.beginPath();g.arc(0,0,150,0,TAU);g.fillStyle='rgba(11,7,20,.85)';g.fill();g.lineWidth=20;g.strokeStyle='#ff3b4e';g.beginPath();g.arc(0,0,150,-Math.PI/2,-Math.PI/2+TAU*rem/3);g.stroke();T2(String(Math.max(left,1)),0,8,170,'#fff');g.restore()}pill('💬 '+(STORY.timer_label||'comment A, B or C'),1390,'#fff')}
+ if(i==3&&STORY.answer!=null)pill(OPTS_()[STORY.answer],540,'#3ee67a');
  if(i>=4&&i<=6){g.fillStyle='rgba(10,5,22,.55)';g.fillRect(0,0,W,H);g.save();g.translate(0,20);phone(i==4?t:t+.4,i-4);g.restore()}
  if(i==7){g.fillStyle=`rgba(10,5,22,${.4*ease(t/.4)})`;g.fillRect(0,0,W,H);pill(APPNAME||'new training app',620,'#F9B8D6');T2('sing · dance · rap',540,730,56,'#fff');pill('+ follow',850,'#ffe14d')}
  subt(CAPS[i],t);T2('animated story',40,130,28,'rgba(255,255,255,.7)','left')}

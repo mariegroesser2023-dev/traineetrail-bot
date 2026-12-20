@@ -1,0 +1,39 @@
+{
+ "id": "09_lost_the_words",
+ "format": "abc",
+ "hook": "Your song ran out of words.",
+ "sting": "oops",
+ "question": "What would you do?",
+ "options": [
+  "laugh and keep going",
+  "stop the song",
+  "make up new words"
+ ],
+ "answer": 2,
+ "reveal": "It's C. Make it yours.",
+ "style": "rap",
+ "bpm_q": 90,
+ "bpm_app": 102,
+ "look": {
+  "top": "#e63946",
+  "pants": "#1d3557",
+  "hair": "#2d2d2d"
+ },
+ "stage": {
+  "eq": [
+   "#1d3557",
+   "#264b7a",
+   "#2f6099",
+   "#457b9d",
+   "#a8dadc"
+  ],
+  "spot": [
+   "#e63946",
+   "#ffffff",
+   "#a8dadc",
+   "#ffffff",
+   "#e63946"
+  ]
+ },
+ "caption": "Your song ran out of words on stage. What would you do? Comment A, B or C 🎤"
+}

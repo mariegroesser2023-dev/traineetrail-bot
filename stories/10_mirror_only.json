@@ -1,0 +1,47 @@
+{
+ "id": "10_mirror_only",
+ "format": "tip",
+ "hook": "Stop practising only in the mirror.",
+ "sting": "gasp",
+ "question": "Do this instead.",
+ "options": [
+  "film yourself",
+  "watch it back",
+  "fix one thing"
+ ],
+ "labels": [
+  "1",
+  "2",
+  "3"
+ ],
+ "speak": "Step {L}.",
+ "cta": "Film one take today!",
+ "timer_label": "save this for later",
+ "reveal": "Film. Watch. Fix.",
+ "answer": null,
+ "style": "dance",
+ "bpm_q": 78,
+ "bpm_app": 108,
+ "look": {
+  "top": "#9b5de5",
+  "pants": "#240046",
+  "hair": "#f15bb5"
+ },
+ "stage": {
+  "eq": [
+   "#240046",
+   "#3c096c",
+   "#5a189a",
+   "#7b2cbf",
+   "#c77dff"
+  ],
+  "spot": [
+   "#f15bb5",
+   "#fee440",
+   "#ffffff",
+   "#fee440",
+   "#f15bb5"
+  ]
+ },
+ "caption": "Stop practising only in the mirror. Do this instead 🎤"
+}

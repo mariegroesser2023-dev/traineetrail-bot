@@ -1,0 +1,61 @@
+{
+ "id": "08_hold_the_note",
+ "format": "challenge",
+ "hook": "10-second challenge. Ready?",
+ "sting": "gasp",
+ "question": "Hold one note with me.",
+ "options": [
+  "breathe in for four",
+  "hold the note",
+  "breathe out slowly"
+ ],
+ "labels": [
+  "1",
+  "2",
+  "3"
+ ],
+ "speak": "Step {L}.",
+ "cta": "Try it with me!",
+ "timer_label": "how long did you hold it?",
+ "reveal": "Nice. Do it daily.",
+ "answer": null,
+ "style": "pop",
+ "bpm_q": 70,
+ "bpm_app": 92,
+ "melody": [
+  [
+   69,
+   0.6
+  ],
+  [
+   69,
+   0.6
+  ],
+  [
+   72,
+   0.8
+  ]
+ ],
+ "look": {
+  "top": "#4cc9f0",
+  "pants": "#3a0ca3",
+  "hair": "#f72585"
+ },
+ "stage": {
+  "eq": [
+   "#03045e",
+   "#0077b6",
+   "#00b4d8",
+   "#48cae4",
+   "#90e0ef"
+  ],
+  "spot": [
+   "#90e0ef",
+   "#ffffff",
+   "#f72585",
+   "#ffffff",
+   "#90e0ef"
+  ]
+ },
+ "caption": "10-second challenge: hold one note with me. How long did you last? 🎤"
+}

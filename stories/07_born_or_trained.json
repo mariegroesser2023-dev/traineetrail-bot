@@ -1,0 +1,45 @@
+{
+ "id": "07_born_or_trained",
+ "format": "myth",
+ "hook": "Myth: great singers are born.",
+ "sting": "oops",
+ "question": "Myth or fact?",
+ "options": [
+  "born, not made",
+  "skill is trained"
+ ],
+ "labels": [
+  "Myth",
+  "Fact"
+ ],
+ "speak": "{L}.",
+ "cta": "Comment your favourite warm-up!",
+ "timer_label": "comment your favourite warm-up",
+ "reveal": "It's trained. Every day.",
+ "answer": 1,
+ "style": "chill",
+ "bpm_q": 60,
+ "bpm_app": 88,
+ "look": {
+  "top": "#7bd389",
+  "pants": "#33415c",
+  "hair": "#c77dff"
+ },
+ "stage": {
+  "eq": [
+   "#10451d",
+   "#155d27",
+   "#1a7431",
+   "#208b3a",
+   "#25a244"
+  ],
+  "spot": [
+   "#80ed99",
+   "#ffffff",
+   "#ffd6ff",
+   "#ffffff",
+   "#80ed99"
+  ]
+ },
+ "caption": "Myth or fact? Great singers are born, not made. Tell us in the comments 🎤"
+}

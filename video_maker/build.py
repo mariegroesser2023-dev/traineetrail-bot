@@ -12,17 +12,17 @@ DEFAULT={"id":"04_voice_crack","hook":"Her voice cracked on stage.","sting":"cra
  "look":{},"stage":{},"caption":"Her voice cracked on stage. What would you do? Comment A, B or C"}
 STORY={**DEFAULT,**(json.load(open(os.environ["STORY"])) if os.environ.get("STORY") else {})}
 TAG=STORY["id"];KDIR=os.environ.get("KOKORO_DIR","/home/claude/voice");OUTDIR=os.environ.get("OUTDIR",".")
-LET="ABC";BPMQ=STORY.get("bpm_q",66);BPMA=STORY.get("bpm_app",96)
+LET=STORY.get("labels",["A","B","C"]);BPMQ=STORY.get("bpm_q",66);BPMA=STORY.get("bpm_app",96)
 LEGACY=os.environ.get("LEGACY")  # only to remix the already-posted 03 video with its exact wording
-CAPS=[STORY["hook"],STORY["question"],"Comment your answer!",STORY["reveal"],
+CAPS=[STORY["hook"],STORY["question"],STORY.get("cta","Comment your answer!"),STORY["reveal"],
 "Want to be ready for moments like this?" if LEGACY else PITCH,"Film yourself. Get feedback.","Want to audition one day? Train for that too.","Coming soon. Follow!"]
 # (scene, offset seconds, text). Options are separate clips with real gaps between them.
 k=Kokoro(KDIR+"/kokoro-v1.0.onnx",KDIR+"/voices-v1.0.bin")
 def say(text,sp=0.93):
     a,sr=k.create(text,voice="af_heart",speed=sp,lang="en-us")
     a=signal.resample_poly(a,SR,sr);return a/max(abs(a).max(),.01)*.9
-CLIPS={0:[STORY["hook"]],1:[STORY["question"]]+[f"Option {LET[i]}. {o[0].upper()+o[1:]}." for i,o in enumerate(STORY["options"])],
- 2:["Comment your answer!"],3:[STORY["reveal"]],4:["Want to be ready for moments like this? This app trains you."] if LEGACY else [PITCH],
+CLIPS={0:[STORY["hook"]],1:[STORY["question"]]+[STORY.get("speak","Option {L}.").replace("{L}",LET[i])+" "+o[0].upper()+o[1:]+"." for i,o in enumerate(STORY["options"])],
+ 2:[STORY.get("cta","Comment your answer!")],3:[STORY["reveal"]],4:["Want to be ready for moments like this? This app trains you."] if LEGACY else [PITCH],
  5:["Film yourself. Get feedback on your singing, dancing or rapping."],6:["Want to audition one day? Train for that too."],7:["Coming soon. Follow!"]}
 V={s:[say(t,1.12 if (s==1 and j) else .93) for j,t in enumerate(ts)] for s,ts in CLIPS.items()}
 L=lambda a:len(a)/SR
