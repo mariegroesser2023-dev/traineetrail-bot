@@ -62,7 +62,7 @@ def melody(notes,vib=.3):
     m=signal.sosfilt(signal.butter(1,18,fs=SR,output="sos"),m)  # glide between notes
     m=m+vib*np.sin(2*np.pi*5.6*t)*np.clip((t-.25)/.4,0,1)
     amp=np.minimum(t*14,1)*np.minimum((d-t)*10,1)*(.75+.25*np.sin(2*np.pi*.9*t));return m,amp
-m,amp=melody([tuple(x) for x in STORY.get("melody",[(64,.45),(67,.45),(71,.5)])]);put("sing",starts[0],sing(hz(m),amp)[:int(1.4*SR)]*.55)
+m,amp=melody([tuple(x) for x in STORY.get("melody",[(64,.45),(67,.45),(71,.5)])]);put("sing",starts[0],sing(hz(m),amp)[:int((CR+1.3 if STORY["sting"]=="music_stop" else 1.4)*SR)]*.55)
 # the crack: pitch flips up, wobbles, breaks into breath
 tc=np.arange(int(.55*SR))/SR;mc=np.where(tc<.09,83+rng.normal(0,.6,len(tc)),71-np.clip((tc-.09)*14,0,12)+rng.normal(0,.5,len(tc))*(tc>.09))
 ac=np.where(tc<.09,.9,np.clip(1-(tc-.09)*2.4,0,1)*(.5+.5*np.abs(np.sin(tc*70))));cr=sing(hz(mc),ac)*.55
@@ -71,6 +71,18 @@ if STORY["sting"]=="oops":
     to=np.arange(int(.5*SR))/SR;cr=np.sin(2*np.pi*np.cumsum(620-900*to)/SR)*np.exp(-to*4)*.45
 elif STORY["sting"]=="gasp":
     to=np.arange(int(.6*SR))/SR;cr=signal.sosfilt(signal.butter(2,[800,3500],"bandpass",fs=SR,output="sos"),rng.standard_normal(len(to)))*np.sin(np.pi*np.clip(to/.6,0,1))*.35
+if STORY["sting"]=="music_stop":
+    # backing music (pad + bass + kick/hat) that stops dead at CR with a short tape-stop
+    L=int((CR+.45)*SR);tb=np.arange(L)/SR;stop=np.clip(tb-CR,0,None)
+    fm=np.exp(-stop*7);ph=np.cumsum(fm)/SR;g=np.where(tb<CR,1,np.clip(1-stop/.4,0,1))
+    pad=sum(np.sin(2*np.pi*f*ph)+.4*np.sin(4*np.pi*f*ph) for f in (220,277.2,329.6))*.05
+    bass=np.sin(2*np.pi*110*ph)*(.5+.5*(np.sin(2*np.pi*tb*(BPMQ/60)*.5)>0))*.16
+    bk=(pad+bass)*g*np.minimum(tb*6,1)
+    kk_=np.arange(int(.35*SR))/SR;kick=np.sin(2*np.pi*(45*kk_+90*(1-np.exp(-kk_*28))/28))*np.exp(-kk_*11);hat=np.diff(rng.standard_normal(1500),prepend=0)*np.exp(-np.arange(1500)/220.)
+    bt=60/104
+    for b_ in range(int(CR/bt)+1):
+        if b_*bt<CR: put("beat",b_*bt,kick*.5);put("beat",b_*bt+bt/2,hat*.12)
+    put("beat",0,bk);cr=np.zeros(8)
 put("sing",starts[0]+CR,cr)
 m,amp=melody([(67,.5),(71,.5),(74,1.3)],.45);put("sing",starts[3]+1.55,sing(hz(m),amp)*.55)
 # applause
