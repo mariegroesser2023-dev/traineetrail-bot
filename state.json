@@ -30,6 +30,13 @@
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@847be32e5bccdfd96ffdb707b302d60f5e482157/queue/05_music_stops.mp4",
    "caption": "The music stopped mid-song. What would you do? Comment A, B or C \ud83c\udfa4\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
    "status": "waiting"
+  },
+  "b67574bfb5ca9879": {
+   "name": "06_stop_cramming.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@4a8a7976d23e6abde93706da5cceb365f3905cfa/queue/06_stop_cramming.mp4",
+   "caption": "Stop doing this before an audition. 3 small steps instead \ud83c\udfa4\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "format": "tip"
   }
  }
 }
