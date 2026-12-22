@@ -1,0 +1,53 @@
+{
+ "id": "15_slow_choreo",
+ "sting": "none",
+ "cta": "",
+ "timer_label": "",
+ "answer": null,
+ "bpm_q": 76,
+ "bpm_app": 96,
+ "melody": [
+  [
+   64,
+   0.45
+  ],
+  [
+   67,
+   0.45
+  ],
+  [
+   71,
+   0.5
+  ]
+ ],
+ "caption": "Don't learn choreo at full speed. Do this instead 🎤",
+ "format": "tip",
+ "set": "studio",
+ "hook": "Stop learning choreo at full speed.",
+ "tag0": {
+  "text": "DON'T start at full speed",
+  "color": "#ff4f6a"
+ },
+ "question": "Do this instead.",
+ "options": [
+  "slow it down",
+  "learn 8 counts",
+  "then add the music"
+ ],
+ "speak": "Step {L}.",
+ "labels": [
+  "1",
+  "2",
+  "3"
+ ],
+ "reveal": "Slow first. Fast later.",
+ "style": "hype",
+ "groove": "hype",
+ "key": 55,
+ "cam": "push",
+ "look": {
+  "top": "#ef476f",
+  "pants": "#2b2d42",
+  "hair": "#7b2cbf"
+ }
+}

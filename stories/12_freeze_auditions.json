@@ -1,0 +1,49 @@
+{
+ "id": "12_freeze_auditions",
+ "sting": "none",
+ "cta": "",
+ "timer_label": "",
+ "answer": null,
+ "bpm_q": 76,
+ "bpm_app": 96,
+ "melody": [
+  [
+   64,
+   0.45
+  ],
+  [
+   67,
+   0.45
+  ],
+  [
+   71,
+   0.5
+  ]
+ ],
+ "caption": "Freeze at auditions? TraineeTrail is made for you 🎤 Coming soon, follow!",
+ "format": "callout",
+ "speak": "",
+ "labels": [
+  "•",
+  "•",
+  "•"
+ ],
+ "question": "This is for you if you:",
+ "reveal": "TraineeTrail is made for you.",
+ "set": "bedroom",
+ "hook": "Do you freeze at auditions?",
+ "options": [
+  "freeze when people watch",
+  "never get real feedback",
+  "don't know what to practise"
+ ],
+ "style": "chill",
+ "groove": "chill",
+ "key": 52,
+ "cam": "sway",
+ "look": {
+  "top": "#ff8fab",
+  "pants": "#3d2c6b",
+  "hair": "#2b1b17"
+ }
+}

@@ -1,0 +1,49 @@
+{
+ "id": "14_no_teacher",
+ "sting": "none",
+ "cta": "",
+ "timer_label": "",
+ "answer": null,
+ "bpm_q": 76,
+ "bpm_app": 96,
+ "melody": [
+  [
+   64,
+   0.45
+  ],
+  [
+   67,
+   0.45
+  ],
+  [
+   71,
+   0.5
+  ]
+ ],
+ "caption": "No teacher nearby? TraineeTrail is made for you 🎤 Coming soon, follow!",
+ "format": "callout",
+ "speak": "",
+ "labels": [
+  "•",
+  "•",
+  "•"
+ ],
+ "question": "This is for you if you:",
+ "reveal": "TraineeTrail is made for you.",
+ "set": "street",
+ "hook": "No teacher nearby?",
+ "options": [
+  "practise alone at home",
+  "have no coach",
+  "want a clear plan"
+ ],
+ "style": "rap",
+ "groove": "rap",
+ "key": 62,
+ "cam": "low",
+ "look": {
+  "top": "#06d6a0",
+  "pants": "#22223b",
+  "hair": "#111111"
+ }
+}

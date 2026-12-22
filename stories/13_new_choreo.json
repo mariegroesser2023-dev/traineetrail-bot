@@ -1,0 +1,43 @@
+{
+ "id": "13_new_choreo",
+ "sting": "gasp",
+ "cta": "Comment A, B or C!",
+ "timer_label": "comment A, B or C",
+ "answer": 0,
+ "bpm_q": 76,
+ "bpm_app": 96,
+ "melody": [
+  [
+   64,
+   0.45
+  ],
+  [
+   67,
+   0.45
+  ],
+  [
+   71,
+   0.5
+  ]
+ ],
+ "caption": "Everyone knows the choreo. You don't. What would you do? Comment A, B or C 🎤",
+ "format": "abc",
+ "set": "studio",
+ "hook": "Everyone knows the choreo. You don't.",
+ "question": "What would you do?",
+ "options": [
+  "ask for a slower run",
+  "copy the person next to you",
+  "walk out"
+ ],
+ "reveal": "It's A. Ask. Everyone starts somewhere.",
+ "style": "dance",
+ "groove": "dance",
+ "key": 59,
+ "cam": "orbit",
+ "look": {
+  "top": "#ffd166",
+  "pants": "#1b1b3a",
+  "hair": "#3a2a20"
+ }
+}

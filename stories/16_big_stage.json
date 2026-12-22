@@ -1,0 +1,48 @@
+{
+ "id": "16_big_stage",
+ "sting": "none",
+ "cta": "",
+ "timer_label": "",
+ "answer": null,
+ "bpm_q": 76,
+ "bpm_app": 96,
+ "melody": [
+  [
+   64,
+   0.45
+  ],
+  [
+   67,
+   0.45
+  ],
+  [
+   71,
+   0.5
+  ]
+ ],
+ "caption": "Myth: you need a big stage. Fact: your room is enough 🎤",
+ "format": "myth",
+ "set": "bedroom",
+ "hook": "Myth: you need a big stage to improve.",
+ "tag0": {
+  "text": "MYTH ❌",
+  "color": "#ff4f6a"
+ },
+ "question": "Fact: you can train anywhere. Your room is enough.",
+ "tag1": {
+  "text": "FACT ✅",
+  "color": "#3ee67a"
+ },
+ "options": [],
+ "labels": [],
+ "reveal": "Start where you are.",
+ "style": "pop",
+ "groove": "pop",
+ "key": 60,
+ "cam": "high",
+ "look": {
+  "top": "#8ecae6",
+  "pants": "#023047",
+  "hair": "#e5989b"
+ }
+}

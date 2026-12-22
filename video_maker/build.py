@@ -13,7 +13,7 @@ DEFAULT={"id":"04_voice_crack","hook":"Her voice cracked on stage.","sting":"cra
 STORY={**DEFAULT,**(json.load(open(os.environ["STORY"])) if os.environ.get("STORY") else {})}
 TAG=STORY["id"];KDIR=os.environ.get("KOKORO_DIR","/home/claude/voice");OUTDIR=os.environ.get("OUTDIR",".")
 LET=STORY.get("labels",["A","B","C"]);BPMQ=STORY.get("bpm_q",66);BPMA=STORY.get("bpm_app",96)
-FMT=STORY.get("format","abc");HASOPT=FMT in("abc","tip");TIMER={"abc":3.3,"challenge":11.8}.get(FMT,0);NOTE=STORY.get("note",60)
+FMT=STORY.get("format","abc");HASOPT=FMT in("abc","tip","callout");TIMER={"abc":3.3,"challenge":11.8}.get(FMT,0);NOTE=STORY.get("note",60)
 from groove import bed
 LEGACY=os.environ.get("LEGACY")  # only to remix the already-posted 03 video with its exact wording
 CAPS=[STORY["hook"],STORY["question"],STORY.get("cta","Comment your answer!"),STORY["reveal"],
@@ -111,7 +111,7 @@ GS=STORY.get("groove",STORY.get("style","pop"));KEY=STORY.get("key",57)
 def lay(t0,t1,g,lite):
     if t1-t0<.5: return
     b_=bed(GS,BPMA if not lite else BPMQ,t1-t0,SR,rng,KEY,lite);b_[:SR//20]*=np.linspace(0,1,SR//20);put("beat",t0,b_*g)
-if FMT in("myth","tip"): lay(0,starts[4],.55,True)
+if FMT in("myth","tip","callout"): lay(0,starts[4],.55,True)
 elif FMT=="abc": lay(starts[1],starts[4],.55,True)
 lay(starts[4],dur,.85,False)
 vo=mix["vo"];env=signal.sosfilt(signal.butter(1,6,fs=SR,output="sos"),np.abs(vo))
