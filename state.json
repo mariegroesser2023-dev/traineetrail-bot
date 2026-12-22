@@ -5,7 +5,7 @@
    "name": "04_voice_crack.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@9d91c8dc49101b05056ed0ca74654ef44026a44a/queue/04_voice_crack.mp4",
    "caption": "Her voice cracked on stage. What would you do? Comment A, B or C \ud83c\udfa4\nA new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting"
+   "status": "rejected"
   },
   "af788b44e21e3583": {
    "name": "04_voice_crack.mp4",
@@ -17,13 +17,13 @@
    "name": "05_music_stops.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@647461a4701fa0e186444d3209fbdf43cca63a98/queue/05_music_stops.mp4",
    "caption": "The music stopped mid-song. What would you do? Comment A, B or C \ud83c\udfa4\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting"
+   "status": "rejected"
   },
   "ceb354c8f12b2ee7": {
    "name": "05_music_stops.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@588d7c21cbd7ba38e9a787e891fd854ac4bb5eff/queue/05_music_stops.mp4",
    "caption": "The music stopped mid-song. What would you do? Comment A, B or C \ud83c\udfa4\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting"
+   "status": "rejected"
   },
   "2f047d4ca0ab3283": {
    "name": "05_music_stops.mp4",
@@ -35,21 +35,21 @@
    "name": "06_stop_cramming.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@4a8a7976d23e6abde93706da5cceb365f3905cfa/queue/06_stop_cramming.mp4",
    "caption": "Stop doing this before an audition. 3 small steps instead \ud83c\udfa4\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "rejected",
    "format": "tip"
   },
   "2196e71b6cc102f1": {
    "name": "07_born_or_trained.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@4a8a7976d23e6abde93706da5cceb365f3905cfa/queue/07_born_or_trained.mp4",
    "caption": "Myth or fact? Great singers are born, not made. Tell us in the comments \ud83c\udfa4\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "rejected",
    "format": "myth"
   },
   "26d29237a8f58d6a": {
    "name": "08_hold_the_note.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@4a8a7976d23e6abde93706da5cceb365f3905cfa/queue/08_hold_the_note.mp4",
    "caption": "10-second challenge: hold one note with me. How long did you last? \ud83c\udfa4\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "rejected",
    "format": "challenge"
   },
   "42eb1e0b9b6db788": {

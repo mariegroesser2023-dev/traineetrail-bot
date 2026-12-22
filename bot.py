@@ -59,6 +59,7 @@ def video_url(commit, name):
     return f"https://cdn.jsdelivr.net/gh/{os.environ['GITHUB_REPOSITORY']}@{commit}/queue/{urllib.parse.quote(name)}"
 
 def send_new(state):
+    manual = not os.environ.get("IG_TOKEN")
     commit = git("rev-parse", "HEAD")
     for video in sorted((ROOT / "queue").glob("*.mp4")):
         digest = hashlib.sha256(video.read_bytes()).hexdigest()[:16]
@@ -67,6 +68,12 @@ def send_new(state):
         note = video.with_suffix(".txt")
         caption = note.read_text().strip() if note.exists() else ""
         url = video_url(commit, video.name)
+        if manual:  # no approval step: the video is simply queued and sent at the next 08:00 / 17:00 slot
+            fmt_file = video.with_suffix(".fmt")
+            state["videos"][digest] = {"name": video.name, "url": url, "caption": caption, "status": "waiting", "decided": time.time(),
+                                       "format": fmt_file.read_text().strip() if fmt_file.exists() else "abc"}
+            save(state)
+            continue
         buttons = {"inline_keyboard": [[{"text": "✅ Approve", "callback_data": "ok:" + digest},
                                         {"text": "❌ Reject", "callback_data": "no:" + digest}]]}
         tg("sendVideo", chat_id=os.environ["TELEGRAM_CHAT_ID"], video=url,
@@ -106,7 +113,8 @@ def post_next(state):
     times = [v["posted"] for v in state["videos"].values() if "posted" in v]
     if not slot_open(now, times) or sum(now - t < 86400 for t in times) >= MAX_PER_DAY or (os.environ.get("JARVIS_ANYTIME") and times and now - max(times) < 5 * 3600):
         return
-    ready = sorted((v for v in state["videos"].values() if v["status"] == "approved"), key=lambda v: v["decided"])
+    ok_status = ("approved", "waiting") if not os.environ.get("IG_TOKEN") else ("approved",)
+    ready = sorted((v for v in state["videos"].values() if v["status"] in ok_status), key=lambda v: (v.get("decided", 0), v["name"]))
     if not ready:
         return
     last = max((v for v in state["videos"].values() if "posted" in v), key=lambda v: v["posted"], default=None)
@@ -118,6 +126,8 @@ def post_next(state):
            caption=("⏰ Time to post! Save this video, post it as a Reel and paste the caption:\n\n" + video["caption"])[:1024])
         video.update(status="posted", posted=time.time())
         save(state)
+        if len(ready) <= 5:
+            say(f"⚠️ Only {len(ready) - 1} videos left in the queue. Message Claude: 'make a new batch'.")
         return
     video["status"] = "posting"  # saved first, so a crash can never post it twice
     save(state)
