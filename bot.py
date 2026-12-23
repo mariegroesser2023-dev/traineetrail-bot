@@ -84,19 +84,35 @@ def send_new(state):
         save(state)
 
 def read_taps(state):
+    chat = os.environ["TELEGRAM_CHAT_ID"]
     for update in tg("getUpdates", offset=state["offset"], timeout=0):
         state["offset"] = update["update_id"] + 1
+        msg = update.get("message")
+        if msg and str(msg["chat"]["id"]) == chat:
+            text = (msg.get("text") or "").strip().lower()
+            if text.startswith("skip"):  # "skip 07": I already posted / don't want this one
+                nums = [w for w in text.split()[1:]]
+                hit = [v for v in state["videos"].values() if v["status"] in ("waiting", "approved") and any(v["name"].startswith(n.zfill(2)) for n in nums)]
+                for v in hit:
+                    v["status"] = "skipped"
+                say("Skipped: " + (", ".join(v["name"] for v in hit) or "nothing matched. Send for example: skip 07"))
+            elif text in ("queue", "list"):
+                names = sorted(v["name"] for v in state["videos"].values() if v["status"] in ("waiting", "approved"))
+                say("Waiting:\n" + "\n".join(names) + "\n\nTo remove one: skip 07")
+            continue
         tap = update.get("callback_query")
-        if not tap or str(tap["message"]["chat"]["id"]) != os.environ["TELEGRAM_CHAT_ID"]:
+        if not tap or str(tap["message"]["chat"]["id"]) != chat:
             continue
         answer, _, digest = tap.get("data", "").partition(":")
         video = state["videos"].get(digest)
-        if video and video["status"] in ("waiting", "approved", "rejected") and answer in ("ok", "no"):
-            video["status"] = "approved" if answer == "ok" else "rejected"
-            video["decided"] = time.time()
-            say(f"{video['name']}: {video['status']}")
-            note = ("✅ Approved: " + video["name"] + ". It will be sent to you at the next posting time (08:00 or 17:00)."
-                    if answer == "ok" else "❌ Rejected: " + video["name"] + ". It will not be posted.")
+        if video and answer in ("ok", "no"):
+            if video["status"] == "posted":  # already sent to you: this is just feedback, nothing is deleted
+                video["liked"] = answer == "ok"
+                note = "👍 Noted, thanks!" if answer == "ok" else "👎 Noted. I'll make fewer videos like this one."
+            else:
+                video["status"] = "approved" if answer == "ok" else "skipped"
+                video["decided"] = time.time()
+                note = ("👍 Kept: " if answer == "ok" else "⏭ Skipped, I won't send it: ") + video["name"]
             try:
                 tg("editMessageReplyMarkup", chat_id=tap["message"]["chat"]["id"], message_id=tap["message"].get("message_id", 0), reply_markup={"inline_keyboard": []})
             except RuntimeError:
@@ -122,8 +138,10 @@ def post_next(state):
     different = [v for v in ready if not last or v.get("format", "abc") != last.get("format", "abc")]
     video = (different or ready)[0]
     if not os.environ.get("IG_TOKEN"):  # manual mode: send it to you to post by hand
+        digest = next(d for d, v in state["videos"].items() if v is video)
         tg("sendVideo", chat_id=os.environ["TELEGRAM_CHAT_ID"], video=video["url"],
-           caption=("⏰ Time to post! Save this video, post it as a Reel and paste the caption:\n\n" + video["caption"])[:1024])
+           caption=("⏰ Time to post! (" + video["name"][:2] + ")\n\n" + video["caption"])[:1024],
+           reply_markup=json.dumps({"inline_keyboard": [[{"text": "👍 Good video", "callback_data": "ok:" + digest}, {"text": "👎 Bad video", "callback_data": "no:" + digest}]]}))
         video.update(status="posted", posted=time.time())
         save(state)
         if len(ready) <= 5:
