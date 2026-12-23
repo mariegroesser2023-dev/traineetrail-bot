@@ -94,9 +94,10 @@
    "name": "11_fast_rap.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@76bd61f9697e6c07122cc76c59abc8c1bf5335c7/queue/11_fast_rap.mp4",
    "caption": "Myth: rap is just talking fast. Fact: it's about rhythm \ud83c\udfa4\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "posted",
    "decided": 1797973455.867024,
-   "format": "myth"
+   "format": "myth",
+   "posted": 1798059920.8483472
   },
   "3d35adae3492aff0": {
    "name": "12_freeze_auditions.mp4",
