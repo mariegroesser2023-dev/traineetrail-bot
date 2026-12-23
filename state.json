@@ -1,5 +1,5 @@
 {
- "offset": 303885683,
+ "offset": 303885688,
  "videos": {
   "1bf266b43ddfdef5": {
    "name": "04_voice_crack.mp4",
@@ -86,8 +86,9 @@
    "name": "10_mirror_only.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@d363f44ded22bd134c6b31ab29e1ad93e9d79338/queue/10_mirror_only.mp4",
    "caption": "Don't only practise in the mirror. Do this instead \ud83c\udfa4\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
-   "format": "tip"
+   "status": "approved",
+   "format": "tip",
+   "decided": 1798025112.9974022
   },
   "43a69d876d2fa3f9": {
    "name": "11_fast_rap.mp4",
