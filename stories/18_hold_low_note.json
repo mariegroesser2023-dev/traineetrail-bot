@@ -1,0 +1,44 @@
+{
+ "id": "18_hold_low_note",
+ "format": "challenge",
+ "sting": "none",
+ "options": [],
+ "labels": [],
+ "answer": null,
+ "bpm_q": 76,
+ "bpm_app": 96,
+ "melody": [
+  [
+   60,
+   0.6
+  ],
+  [
+   64,
+   0.6
+  ],
+  [
+   67,
+   0.8
+  ]
+ ],
+ "tag1": {
+  "text": "♪ Low A · ahh",
+  "color": "#4fc3ff"
+ },
+ "cta": "Sing ahh. Go!",
+ "timer_label": "Hold A with me",
+ "reveal": "Nice! Try again tomorrow.",
+ "set": "bedroom",
+ "hook": "10-second challenge: a low note.",
+ "question": "Listen. This is a low A. Sing ahh on it.",
+ "note": 57,
+ "cam": "low",
+ "groove": "pop",
+ "key": 57,
+ "look": {
+  "top": "#8ecae6",
+  "pants": "#023047",
+  "hair": "#e5989b"
+ },
+ "caption": "10-second challenge: hold a low A. Can you? 🎤"
+}

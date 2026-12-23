@@ -1,0 +1,44 @@
+{
+ "id": "17_hold_the_g",
+ "format": "challenge",
+ "sting": "none",
+ "options": [],
+ "labels": [],
+ "answer": null,
+ "bpm_q": 76,
+ "bpm_app": 96,
+ "melody": [
+  [
+   60,
+   0.6
+  ],
+  [
+   64,
+   0.6
+  ],
+  [
+   67,
+   0.8
+  ]
+ ],
+ "tag1": {
+  "text": "♪ Note G · ahh",
+  "color": "#4fc3ff"
+ },
+ "cta": "Sing ahh. Go!",
+ "timer_label": "Hold G with me",
+ "reveal": "Nice! Try again tomorrow.",
+ "set": "studio",
+ "hook": "10-second challenge: hold the note G.",
+ "question": "Listen. This is G. Sing ahh on it.",
+ "note": 67,
+ "cam": "orbit",
+ "groove": "chill",
+ "key": 55,
+ "look": {
+  "top": "#ffd166",
+  "pants": "#1b1b3a",
+  "hair": "#3a2a20"
+ },
+ "caption": "10-second challenge: hold the note G with me. How long can you hold it? 🎤"
+}
