@@ -57,8 +57,9 @@
    "name": "06_stop_cramming.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@a4e365fde23b6e273ef0e47589c5ce81227a7075/queue/06_stop_cramming.mp4",
    "caption": "Don't cram the night before your audition. Do this instead \ud83c\udfa4\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
-   "format": "tip"
+   "status": "posted",
+   "format": "tip",
+   "posted": 1798024806.4664695
   },
   "f873a6b4619908f5": {
    "name": "07_born_or_trained.mp4",
