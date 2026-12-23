@@ -1,21 +1,24 @@
 name: Jarvis
 on:
   schedule:
-    - cron: "7,27,47 6-9,15-18 * * *"
+    - cron: "17 * * * *"   # backup: restarts the chain if it ever breaks
   workflow_dispatch:
 concurrency:
   group: jarvis
+  cancel-in-progress: false
 permissions:
   contents: write
+  actions: write
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 14
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
       - run: git config user.name jarvis && git config user.email jarvis@users.noreply.github.com
-      - run: python3 bot.py
+      - run: python3 jarvis_loop.py
         env:
+          GH_TOKEN: ${{ github.token }}
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
