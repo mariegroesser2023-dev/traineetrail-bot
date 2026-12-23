@@ -58,7 +58,18 @@ def video_url(commit, name):
     # pinned to one commit, so what you approved is exactly what gets posted
     return f"https://cdn.jsdelivr.net/gh/{os.environ['GITHUB_REPOSITORY']}@{commit}/queue/{urllib.parse.quote(name)}"
 
+def vset(v):
+    f = ROOT / "stories" / (v["name"][:-4] + ".json")
+    try:
+        return json.loads(f.read_text()).get("set", "stage")
+    except Exception:
+        return "stage"
+
 def send_new(state):
+    current = {hashlib.sha256(p.read_bytes()).hexdigest()[:16] for p in (ROOT / "queue").glob("*.mp4")}
+    for d, v in state["videos"].items():  # a video that was made again replaces the old version
+        if d not in current and v["status"] in ("waiting", "approved"):
+            v["status"] = "skipped"
     manual = not os.environ.get("IG_TOKEN")
     commit = git("rev-parse", "HEAD")
     for video in sorted((ROOT / "queue").glob("*.mp4")):
@@ -135,8 +146,10 @@ def post_next(state):
         return
     last = max((v for v in state["videos"].values() if "posted" in v), key=lambda v: v["posted"], default=None)
     # never two videos of the same format in a row, if another format is waiting
+    fresh = [v for v in ready if not last or (v.get("format", "abc") != last.get("format", "abc") and vset(v) != vset(last))]
     different = [v for v in ready if not last or v.get("format", "abc") != last.get("format", "abc")]
-    video = (different or ready)[0]
+    other_place = [v for v in ready if not last or vset(v) != vset(last)]
+    video = (fresh or different or other_place or ready)[0]
     if not os.environ.get("IG_TOKEN"):  # manual mode: send it to you to post by hand
         digest = next(d for d, v in state["videos"].items() if v is video)
         tg("sendVideo", chat_id=os.environ["TELEGRAM_CHAT_ID"], video=video["url"],
