@@ -153,7 +153,7 @@ def post_next(state):
     if not os.environ.get("IG_TOKEN"):  # manual mode: send it to you to post by hand
         digest = next(d for d, v in state["videos"].items() if v is video)
         tg("sendVideo", chat_id=os.environ["TELEGRAM_CHAT_ID"], video=video["url"],
-           caption=("⏰ Time to post! (" + video["name"][:2] + ")\n\n" + video["caption"])[:1024],
+           caption=("🎬 VIDEO " + video["name"][:2] + "  ⏰ Time to post!\n\n" + video["caption"])[:1024],
            reply_markup=json.dumps({"inline_keyboard": [[{"text": "👍 Good video", "callback_data": "ok:" + digest}, {"text": "👎 Bad video", "callback_data": "no:" + digest}]]}))
         video.update(status="posted", posted=time.time())
         save(state)
