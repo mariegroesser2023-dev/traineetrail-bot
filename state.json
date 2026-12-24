@@ -135,7 +135,7 @@
    "name": "09_lost_the_words.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@2a73003ccfcc51b2123d022676b7ded74b10f2c5/queue/09_lost_the_words.mp4",
    "caption": "Your song ran out of words on stage. What would you do? Comment A, B or C \ud83c\udfa4\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "skipped",
    "decided": 1798041122.2172945,
    "format": "abc"
   },
@@ -202,6 +202,14 @@
    "status": "waiting",
    "decided": 1798076845.7772255,
    "format": "myth"
+  },
+  "d8f1a57ef414f6cb": {
+   "name": "09_lost_the_words.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@cc6e7b8163c7a71189c79e709609f7e5222ea27a/queue/09_lost_the_words.mp4",
+   "caption": "Your song ran out of words on stage. What would you do? Comment A, B or C \ud83c\udfa4\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798077152.0673637,
+   "format": "abc"
   }
  }
 }
