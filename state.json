@@ -194,6 +194,14 @@
    "status": "waiting",
    "decided": 1798076356.4301822,
    "format": "myth"
+  },
+  "53c0409945cdbc44": {
+   "name": "28_perfect_pitch.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@db2df2a274c770530b64dd0058cad1f1662faedb/queue/28_perfect_pitch.mp4",
+   "caption": "Myth: you need perfect pitch. Fact: it's a skill you can train \ud83c\udfa4\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798076845.7772255,
+   "format": "myth"
   }
  }
 }
