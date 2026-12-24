@@ -329,7 +329,7 @@
    "name": "39_rhyme_fire.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@4ac0d11367b3e7dfe8932e8d85e63f79d2fef572/queue/39_rhyme_fire.mp4",
    "caption": "Rhyme challenge: fire, stage, mind, dream. Your turn on the beat \ud83c\udfa4 Comment your rhymes \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "skipped",
    "decided": 1798113841.8060656,
    "format": "rhyme"
   },
@@ -347,6 +347,14 @@
    "caption": "Rap rhyme challenge: rhyme every word on the beat. One rhyme or five, anything works \ud83d\ude0e Comment your best one \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
    "status": "waiting",
    "decided": 1798142473.3549674,
+   "format": "rhyme"
+  },
+  "c2b47581d1611308": {
+   "name": "39_rhyme_fire.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@d4dd558b2bc36d4f87e3dd3347840d2de81b28b2/queue/39_rhyme_fire.mp4",
+   "caption": "Rap rhyme challenge: rhyme every word on the beat. One rhyme or five, anything works \ud83d\ude0e Comment your best one \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798143162.6326895,
    "format": "rhyme"
   }
  }
