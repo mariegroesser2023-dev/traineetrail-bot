@@ -7,20 +7,37 @@ ROOT = Path(__file__).resolve().parent
 STATE = ROOT / "state.json"
 GRAPH = "https://graph.instagram.com"
 MAX_PER_DAY = 2
-SLOTS = (8, 17)  # Berlin hours; an approved video waits for the next slot
+import datetime as dt
+from zoneinfo import ZoneInfo
+TZ = ZoneInfo("Europe/Berlin")
+# Public holidays (Germany, nationwide) and school vacations (approximate, they differ by state): people sleep in and are online later
+HOLIDAYS = {dt.date.fromisoformat(d) for d in (
+    "2026-12-24", "2026-12-25", "2026-12-26", "2026-12-31", "2027-01-01", "2027-01-06", "2027-03-26", "2027-03-28", "2027-03-29",
+    "2027-05-01", "2027-05-06", "2027-05-16", "2027-05-17", "2027-10-03", "2027-12-24", "2027-12-25", "2027-12-26", "2027-12-31")}
+VACATIONS = [(dt.date(2026, 12, 21), dt.date(2027, 1, 8)), (dt.date(2027, 3, 29), dt.date(2027, 4, 9)),
+             (dt.date(2027, 7, 1), dt.date(2027, 8, 31)), (dt.date(2027, 10, 18), dt.date(2027, 10, 29)), (dt.date(2027, 12, 22), dt.date(2028, 1, 7))]
+
+def slot_hours(day):
+    """Berlin posting hours for a date: 08:00 and 17:00 on school days, 10:00 and 18:00 on weekends, holidays and vacations."""
+    if day.weekday() >= 5 or day in HOLIDAYS or any(a <= day <= b for a, b in VACATIONS):
+        return (10, 18)
+    return (8, 17)
 
 def slot_open(now, times):
-    """True if a posting slot (08:00 / 17:00 Berlin) has passed and nothing was posted since it."""
+    """True if a posting slot has passed and nothing was posted since it."""
     if os.environ.get("JARVIS_ANYTIME"):
         return True
-    from zoneinfo import ZoneInfo
-    import datetime as dt
-    tz = ZoneInfo("Europe/Berlin")
-    local = dt.datetime.fromtimestamp(now, tz)
-    passed = [local.replace(hour=h, minute=0, second=0, microsecond=0) for h in SLOTS]
-    passed += [p - dt.timedelta(days=1) for p in passed]
+    local = dt.datetime.fromtimestamp(now, TZ)
+    passed = []
+    for back in (0, 1):
+        day = local.date() - dt.timedelta(days=back)
+        passed += [dt.datetime(day.year, day.month, day.day, h, tzinfo=TZ) for h in slot_hours(day)]
     last = max(p for p in passed if p <= local)
     return not any(t >= last.timestamp() for t in times)
+
+def posted_today(now, times):
+    midnight = dt.datetime.fromtimestamp(now, TZ).replace(hour=0, minute=0, second=0, microsecond=0).timestamp()
+    return sum(t >= midnight for t in times)
 
 def http(url, data=None):
     body = urllib.parse.urlencode(data).encode() if data is not None else None
@@ -138,7 +155,7 @@ def read_taps(state):
 def post_next(state):
     now = time.time()
     times = [v["posted"] for v in state["videos"].values() if "posted" in v]
-    if not slot_open(now, times) or sum(now - t < 86400 for t in times) >= MAX_PER_DAY or (os.environ.get("JARVIS_ANYTIME") and times and now - max(times) < 5 * 3600):
+    if not slot_open(now, times) or posted_today(now, times) >= MAX_PER_DAY or (os.environ.get("JARVIS_ANYTIME") and times and now - max(times) < 5 * 3600):
         return
     ok_status = ("approved", "waiting") if not os.environ.get("IG_TOKEN") else ("approved",)
     ready = sorted((v for v in state["videos"].values() if v["status"] in ok_status), key=lambda v: (v.get("decided", 0), v["name"]))
