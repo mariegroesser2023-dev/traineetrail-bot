@@ -146,6 +146,14 @@
    "status": "waiting",
    "decided": 1798073523.7342527,
    "format": "challenge"
+  },
+  "2856a7b74c47207a": {
+   "name": "21_rap_challenge_leather.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@95e26d5639fd0d462c0e6608873f9052cd60eb8b/queue/21_rap_challenge_leather.mp4",
+   "caption": "10-second rap challenge: red leather, yellow leather. How fast can you go? \ud83c\udfa4\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798074195.401388,
+   "format": "challenge"
   }
  }
 }
