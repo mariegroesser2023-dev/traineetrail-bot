@@ -119,7 +119,7 @@
    "name": "14_no_teacher.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@9c683e78eb2f0aee4398ef96be3ff1de0913f547/queue/14_no_teacher.mp4",
    "caption": "No teacher nearby? TraineeTrail is made for you \ud83c\udfa4 Coming soon, follow!\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "skipped",
    "decided": 1798024804.7425973,
    "format": "callout"
   },
@@ -234,6 +234,14 @@
    "status": "waiting",
    "decided": 1798078497.9583073,
    "format": "abc"
+  },
+  "db3595f5b4867f18": {
+   "name": "14_no_teacher.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@171f23b88c430ab0d28941c4a97134a015bbe7aa/queue/14_no_teacher.mp4",
+   "caption": "No teacher nearby? TraineeTrail is made for you \ud83c\udfa4 Coming soon, follow!\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798078743.1305223,
+   "format": "callout"
   }
  }
 }
