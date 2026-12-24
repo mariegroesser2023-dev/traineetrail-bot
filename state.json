@@ -321,7 +321,7 @@
    "name": "21_rhyme_cat.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@195029a096fcd7dc59faeffdc2cce038c01a4721/queue/21_rhyme_cat.mp4",
    "caption": "Rhyme challenge: cat, day, mic, beat. Rhyme them on the beat \ud83c\udfa4 Comment your rhymes \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "skipped",
    "decided": 1798113412.706458,
    "format": "rhyme"
   },
@@ -339,6 +339,14 @@
    "caption": "Rap rhyme challenge: rhyme every word on the beat. One rhyme or five, anything works \ud83d\ude0e Comment your best one \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
    "status": "waiting",
    "decided": 1798141731.7514718,
+   "format": "rhyme"
+  },
+  "5f619414112db041": {
+   "name": "21_rhyme_cat.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@0487ef49e51a29160c2919d55f50cafa8ffced04/queue/21_rhyme_cat.mp4",
+   "caption": "Rap rhyme challenge: rhyme every word on the beat. One rhyme or five, anything works \ud83d\ude0e Comment your best one \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798142473.3549674,
    "format": "rhyme"
   }
  }
