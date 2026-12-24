@@ -32,7 +32,13 @@ CLIPS={0:[STORY["hook"]],1:[STORY["question"]]+([STORY.get("speak","Option {L}."
  5:["Film yourself. Get feedback on your singing, dancing or rapping."],6:["Want to audition one day? Train for that too."],7:["Coming soon. Follow!"]}
 if STORY.get("pitch","short")=="short":  # short pitch: people scroll away from long ads
     CLIPS[4]=[PITCH_LINE];CLIPS[5]=[];CLIPS[6]=["Want to audition one day? Train for that too."];CLIPS[7]=["Follow!"]
-V={s:[say(t,1.12 if (s==1 and j) else .93) for j,t in enumerate(ts)] for s,ts in CLIPS.items()}
+if FMT=="rhyme":  # each word is its own clip, placed on the beat
+    CLIPS[1]=[x for r in STORY["rows"] for x in (r["w"],r["r"])];CLIPS[2]=["Your turn!"]
+V={s:[say(t,1.15 if (s==1 and FMT=="rhyme") else (1.12 if (s==1 and j) else .93)) for j,t in enumerate(ts)] for s,ts in CLIPS.items()}
+if FMT=="rhyme":
+    def trim(a):
+        i=int(np.argmax(np.abs(a)>.04));return a[max(i-int(.02*SR),0):]
+    V[1]=[trim(a) for a in V[1]]
 L=lambda a:len(a)/SR
 GAP=.28  # silence between the spoken options so each one is clear
 place={};D=[]
@@ -46,6 +52,8 @@ NOTE_AT=t+.1
 if FMT=="challenge": t+=2.9
 place[1]=pl;D.append(t+.1);OPT_T=opt
 D.append(TIMER if TIMER else (L(V[2][0])+.7 if V[2] else 0));place[2]=[.1]
+if FMT=="rhyme":
+    BEAT=60/STORY.get("bpm_game",88);NR=len(STORY["rows"]);place[1]=[(1+k)*BEAT for k in range(2*NR)];D[1]=D[2]=(2*NR+2)*BEAT
 D.append(max(3.6,L(V[3][0])+.8));place[3]=[.15]
 for s in (4,5,6,7): place[s]=[.2];D.append(L(V[s][0])+.45 if V[s] else 0)
 D=[round(d*FPS)/FPS for d in D];starts=list(np.cumsum([0]+D[:-1]));dur=float(sum(D));CR=STORY.get("sting_at",1.4)
@@ -116,11 +124,12 @@ if FMT=="challenge":
 tt=np.arange(int(.1*SR))/SR
 for j in range(3 if FMT=="abc" else 0): put("fx",starts[2]+j,np.sin(2*np.pi*(1500 if j<2 else 2000)*tt)*np.exp(-tt*45)*.3)
 GS=STORY.get("groove",STORY.get("style","pop"));KEY=STORY.get("key",57)
-def lay(t0,t1,g,lite):
+def lay(t0,t1,g,lite,bpm=None):
     if t1-t0<.5: return
-    b_=bed(GS,BPMA if not lite else BPMQ,t1-t0,SR,rng,KEY,lite);b_[:SR//20]*=np.linspace(0,1,SR//20);put("beat",t0,b_*g)
+    b_=bed(GS,bpm or (BPMA if not lite else BPMQ),t1-t0,SR,rng,KEY,lite);b_[:SR//20]*=np.linspace(0,1,SR//20);put("beat",t0,b_*g)
 if FMT in("myth","tip","callout","learn"): lay(0,starts[4],.55,True)
 elif FMT=="abc": lay(starts[1],starts[4],.55,True)
+if FMT=="rhyme": lay(0,starts[1],.5,True); lay(starts[1],starts[3],.85,False,STORY.get("bpm_game",88))
 if BEATCH: lay(starts[2]+1.3,starts[2]+11.4,.8,False)
 lay(starts[4],dur,.85,False)
 vo=mix["vo"];env=signal.sosfilt(signal.butter(1,6,fs=SR,output="sos"),np.abs(vo))

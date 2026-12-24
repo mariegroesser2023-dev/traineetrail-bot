@@ -1,0 +1,60 @@
+{
+ "id": "39_rhyme_fire",
+ "format": "rhyme",
+ "sting": "none",
+ "options": [],
+ "labels": [],
+ "answer": null,
+ "cta": "",
+ "timer_label": "",
+ "melody": [
+  [
+   64,
+   0.45
+  ],
+  [
+   67,
+   0.45
+  ],
+  [
+   71,
+   0.5
+  ]
+ ],
+ "bpm_q": 76,
+ "bpm_app": 96,
+ "pitch_line": "TraineeTrail has rap flow practice on a beat. Coming soon.",
+ "style": "rap",
+ "set": "bedroom",
+ "hook": "Rhyme challenge. Four words. Four rhymes.",
+ "question": "Rhyme every word. On the beat.",
+ "rows": [
+  {
+   "w": "fire",
+   "r": "higher"
+  },
+  {
+   "w": "stage",
+   "r": "page"
+  },
+  {
+   "w": "mind",
+   "r": "find"
+  },
+  {
+   "w": "dream",
+   "r": "team"
+  }
+ ],
+ "reveal": "Nice! Write your own tomorrow.",
+ "groove": "pop",
+ "bpm_game": 84,
+ "key": 60,
+ "cam": "high",
+ "look": {
+  "top": "#ef476f",
+  "pants": "#2b2d42",
+  "hair": "#7b2cbf"
+ },
+ "caption": "Rhyme challenge: fire, stage, mind, dream. Your turn on the beat 🎤 Comment your rhymes 👇"
+}

@@ -1,0 +1,60 @@
+{
+ "id": "21_rhyme_cat",
+ "format": "rhyme",
+ "sting": "none",
+ "options": [],
+ "labels": [],
+ "answer": null,
+ "cta": "",
+ "timer_label": "",
+ "melody": [
+  [
+   64,
+   0.45
+  ],
+  [
+   67,
+   0.45
+  ],
+  [
+   71,
+   0.5
+  ]
+ ],
+ "bpm_q": 76,
+ "bpm_app": 96,
+ "pitch_line": "TraineeTrail has rap flow practice on a beat. Coming soon.",
+ "style": "rap",
+ "set": "studio",
+ "hook": "Can you rhyme on the beat?",
+ "question": "Rhyme every word. On the beat.",
+ "rows": [
+  {
+   "w": "cat",
+   "r": "hat"
+  },
+  {
+   "w": "day",
+   "r": "play"
+  },
+  {
+   "w": "mic",
+   "r": "like"
+  },
+  {
+   "w": "beat",
+   "r": "feet"
+  }
+ ],
+ "reveal": "Nice! Now go faster.",
+ "groove": "hype",
+ "bpm_game": 92,
+ "key": 55,
+ "cam": "orbit",
+ "look": {
+  "top": "#ffd166",
+  "pants": "#1b1b3a",
+  "hair": "#3a2a20"
+ },
+ "caption": "Rhyme challenge: cat, day, mic, beat. Rhyme them on the beat 🎤 Comment your rhymes 👇"
+}
