@@ -274,6 +274,14 @@
    "status": "waiting",
    "decided": 1798080699.478502,
    "format": "abc"
+  },
+  "8f5e83fd3bd39520": {
+   "name": "27_skip_warmup.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@5d9fe7f79107b03c0e50f537f476e26472e7cc5b/queue/27_skip_warmup.mp4",
+   "caption": "Don't skip your warm-up. Do this instead \ud83c\udfa4\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798081310.5373645,
+   "format": "tip"
   }
  }
 }
