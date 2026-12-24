@@ -17,7 +17,7 @@ FMT=STORY.get("format","abc");HASOPT=FMT in("abc","tip","callout");TIMER={"abc":
 from groove import bed
 LEGACY=os.environ.get("LEGACY")  # only to remix the already-posted 03 video with its exact wording
 CAPS=[STORY["hook"],STORY["question"],STORY.get("cta","Comment your answer!"),STORY["reveal"],
-"Want to be ready for moments like this?" if LEGACY else PITCH,"Film yourself. Get feedback.","Want to audition one day? Train for that too.","Coming soon. Follow!"]
+"Want to be ready for moments like this?" if LEGACY else (NAME+". Train your singing, dancing and rapping. Coming soon." if STORY.get("pitch","short")=="short" else PITCH),"Film yourself. Get feedback.","Want to audition one day? Train for that too.","Follow!" if STORY.get("pitch","short")=="short" else "Coming soon. Follow!"]
 # (scene, offset seconds, text). Options are separate clips with real gaps between them.
 k=Kokoro(KDIR+"/kokoro-v1.0.onnx",KDIR+"/voices-v1.0.bin")
 def say(text,sp=0.93):
@@ -26,6 +26,8 @@ def say(text,sp=0.93):
 CLIPS={0:[STORY["hook"]],1:[STORY["question"]]+([STORY.get("speak","Option {L}.").replace("{L}",LET[i])+" "+o[0].upper()+o[1:]+"." for i,o in enumerate(STORY["options"])] if HASOPT else []),
  2:[STORY.get("cta","Comment your answer!")] if TIMER else [],3:[STORY["reveal"]],4:["Want to be ready for moments like this? This app trains you."] if LEGACY else [PITCH],
  5:["Film yourself. Get feedback on your singing, dancing or rapping."],6:["Want to audition one day? Train for that too."],7:["Coming soon. Follow!"]}
+if STORY.get("pitch","short")=="short":  # short pitch: people scroll away from long ads
+    CLIPS[4]=[NAME+". Train your singing, dancing and rapping. Coming soon."];CLIPS[5]=[];CLIPS[6]=[];CLIPS[7]=["Follow!"]
 V={s:[say(t,1.12 if (s==1 and j) else .93) for j,t in enumerate(ts)] for s,ts in CLIPS.items()}
 L=lambda a:len(a)/SR
 GAP=.28  # silence between the spoken options so each one is clear
@@ -41,7 +43,7 @@ if FMT=="challenge": t+=2.9
 place[1]=pl;D.append(t+.1);OPT_T=opt
 D.append(TIMER);place[2]=[.1]
 D.append(max(3.6,L(V[3][0])+.8));place[3]=[.15]
-for s in (4,5,6,7): place[s]=[.2];D.append(L(V[s][0])+.45)
+for s in (4,5,6,7): place[s]=[.2];D.append(L(V[s][0])+.45 if V[s] else 0)
 D=[round(d*FPS)/FPS for d in D];starts=list(np.cumsum([0]+D[:-1]));dur=float(sum(D));CR=STORY.get("sting_at",1.4)
 print("length",round(dur,1),"options at",[round(x,2) for x in OPT_T],flush=True)
 N=int(dur*SR)+SR;mix={n:np.zeros(N) for n in("vo","sing","fx","beat")}
