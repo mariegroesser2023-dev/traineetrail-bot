@@ -26,24 +26,37 @@
  "pitch_line": "TraineeTrail has rap flow practice on a beat. Coming soon.",
  "style": "rap",
  "set": "street",
- "hook": "Rap rhyme challenge. Rhyme every word on the beat.",
- "question": "Rhyme every word. On the beat.",
+ "hook": "Rap rhyme challenge. Any rhyme works: one word, or five.",
+ "question": "Rhyme every word. Any rhyme works.",
  "rows": [
   {
    "w": "win",
-   "r": "spin"
+   "r": [
+    "spin",
+    "thin",
+    "skin"
+   ]
   },
   {
    "w": "deed",
-   "r": "speed"
+   "r": [
+    "speed"
+   ]
   },
   {
    "w": "flow",
-   "r": "go"
+   "r": [
+    "go",
+    "show"
+   ]
   },
   {
    "w": "light",
-   "r": "night"
+   "r": [
+    "night",
+    "fight",
+    "bright"
+   ]
   }
  ],
  "reveal": "Nice! New rhymes tomorrow.",
@@ -56,5 +69,5 @@
   "pants": "#22223b",
   "hair": "#111111"
  },
- "caption": "Rap rhyme challenge: rhyme every word on the beat. Comment your best rhyme 👇"
+ "caption": "Rap rhyme challenge: rhyme every word on the beat. One rhyme or five, anything works \ud83d\ude0e Comment your best one \ud83d\udc47"
 }

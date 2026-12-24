@@ -180,13 +180,14 @@ function subt(str,t){const s=1+.08*Math.pow(1-cl(t/.25),2);g.save();g.translate(
 
 const backE=x=>{x=cl(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
 function rhymeBoard(i,t){const rows=STORY.rows,n=rows.length,beat=60/(STORY.bpm_game||88),cols=['#f28b30','#4da3e8','#3ecf8e','#ffc928','#ff7ab6'];
+ const RS=[];let c=1;rows.forEach(r=>{RS.push(c);c+=1+(Array.isArray(r.r)?r.r.length:1)});
  g.save();g.fillStyle='rgba(20,8,60,.66)';g.fillRect(0,650,W,170+n*190);
- pill(i==1?'👂 Listen':'🎤 Your turn: rhyme every word',595,i==1?'#ffd166':'#3ee67a');
- const bt=t/beat,act=cl(Math.floor((bt-1)/2),0,n-1);
- rows.forEach((r,k)=>{const y=720+k*190,on=bt>=1&&act==k;g.fillStyle=on?'rgba(255,255,255,.28)':'rgba(255,255,255,.11)';g.beginPath();g.roundRect(70,y,660,150,28);g.fill();
-  const rt=(2+2*k)*beat;if(i==1&&t>=rt){const s=backE((t-rt)/.18);g.save();g.translate(400,y+75);g.scale(s,s);T2(r.r,0,0,84,'#fff');g.restore()}
-  if(i==2&&on)T2('?',400,y+75,90,'rgba(255,255,255,.55)');
-  const wt=(1+2*k)*beat,pop=(i==1&&t>=wt&&t<wt+.3)?1+.12*(1-(t-wt)/.3):1;
+ pill(i==1?'👂 Listen':'🎤 Your turn: any rhyme works',595,i==1?'#ffd166':'#3ee67a');
+ const bt=t/beat;let act=0;RS.forEach((x,k)=>{if(bt>=x)act=k});
+ rows.forEach((r,k)=>{const y=720+k*190,on=bt>=1&&act==k,rl=Array.isArray(r.r)?r.r:[r.r];g.fillStyle=on?'rgba(255,255,255,.28)':'rgba(255,255,255,.11)';g.beginPath();g.roundRect(70,y,660,150,28);g.fill();
+  if(i==1){const shown=rl.filter((x,m)=>t>=(RS[k]+1+m)*beat);if(shown.length){const lt=(RS[k]+shown.length)*beat,s=backE((t-lt)/.18),txt=shown.join('  ·  '),fs=shown.length>2?52:shown.length>1?64:84;g.save();g.translate(400,y+75);g.scale(s,s);T2(txt,0,0,fs,'#fff');g.restore()}}
+  if(i==2&&on)T2('? ? ?',400,y+75,80,'rgba(255,255,255,.55)');
+  const wt=RS[k]*beat,pop=(i==1&&t>=wt&&t<wt+.3)?1+.12*(1-(t-wt)/.3):1;
   g.save();g.translate(885,y+75);g.scale(pop,pop);g.fillStyle='rgba(0,0,0,.28)';g.beginPath();g.roundRect(-125,-67,250,150,30);g.fill();g.fillStyle=cols[k%cols.length];g.beginPath();g.roundRect(-125,-75,250,150,30);g.fill();T2(r.w,0,0,76,'#1b1035');g.restore()});
  const by=720+act*190+110-Math.abs(Math.sin(Math.PI*(bt%1)))*60;g.fillStyle='#ff9f1c';g.beginPath();g.arc(1045,by,26,0,TAU);g.fill();g.fillStyle='rgba(255,255,255,.55)';g.beginPath();g.arc(1037,by-8,8,0,TAU);g.fill();g.restore()}
 function draw(T){let a=0,i=0;while(i<D.length-1&&T>=a+D[i]){a+=D[i];i++}const t=T-a;list=[];glows=[];

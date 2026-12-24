@@ -26,24 +26,36 @@
  "pitch_line": "TraineeTrail has rap flow practice on a beat. Coming soon.",
  "style": "rap",
  "set": "studio",
- "hook": "Can you rhyme on the beat?",
- "question": "Rhyme every word. On the beat.",
+ "hook": "Rap rhyme challenge. Any rhyme works: one word, or five.",
+ "question": "Rhyme every word. Any rhyme works.",
  "rows": [
   {
    "w": "cat",
-   "r": "hat"
+   "r": [
+    "hat",
+    "bat"
+   ]
   },
   {
    "w": "day",
-   "r": "play"
+   "r": [
+    "play",
+    "say",
+    "way"
+   ]
   },
   {
    "w": "mic",
-   "r": "like"
+   "r": [
+    "like"
+   ]
   },
   {
    "w": "beat",
-   "r": "feet"
+   "r": [
+    "feet",
+    "street"
+   ]
   }
  ],
  "reveal": "Nice! Now go faster.",
@@ -56,5 +68,5 @@
   "pants": "#1b1b3a",
   "hair": "#3a2a20"
  },
- "caption": "Rhyme challenge: cat, day, mic, beat. Rhyme them on the beat 🎤 Comment your rhymes 👇"
+ "caption": "Rap rhyme challenge: rhyme every word on the beat. One rhyme or five, anything works \ud83d\ude0e Comment your best one \ud83d\udc47"
 }

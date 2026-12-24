@@ -26,24 +26,36 @@
  "pitch_line": "TraineeTrail has rap flow practice on a beat. Coming soon.",
  "style": "rap",
  "set": "bedroom",
- "hook": "Rhyme challenge. Four words. Four rhymes.",
- "question": "Rhyme every word. On the beat.",
+ "hook": "Rap rhyme challenge. Any rhyme works: one word, or five.",
+ "question": "Rhyme every word. Any rhyme works.",
  "rows": [
   {
    "w": "fire",
-   "r": "higher"
+   "r": [
+    "higher",
+    "wire"
+   ]
   },
   {
    "w": "stage",
-   "r": "page"
+   "r": [
+    "page"
+   ]
   },
   {
    "w": "mind",
-   "r": "find"
+   "r": [
+    "find",
+    "kind",
+    "behind"
+   ]
   },
   {
    "w": "dream",
-   "r": "team"
+   "r": [
+    "team",
+    "beam"
+   ]
   }
  ],
  "reveal": "Nice! Write your own tomorrow.",
@@ -56,5 +68,5 @@
   "pants": "#2b2d42",
   "hair": "#7b2cbf"
  },
- "caption": "Rhyme challenge: fire, stage, mind, dream. Your turn on the beat 🎤 Comment your rhymes 👇"
+ "caption": "Rap rhyme challenge: rhyme every word on the beat. One rhyme or five, anything works \ud83d\ude0e Comment your best one \ud83d\udc47"
 }
