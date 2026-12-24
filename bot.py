@@ -118,12 +118,22 @@ def read_taps(state):
         msg = update.get("message")
         if msg and str(msg["chat"]["id"]) == chat:
             text = (msg.get("text") or "").strip().lower()
-            if text.startswith("skip"):  # "skip 07": I already posted / don't want this one
+            if text.startswith("skip"):  # "skip" = the last video I sent; "skip 07" = that number. A skipped sent video gets replaced right away.
                 nums = [w for w in text.split()[1:]]
-                hit = [v for v in state["videos"].values() if v["status"] in ("waiting", "approved") and any(v["name"].startswith(n.zfill(2)) for n in nums)]
+                vids = list(state["videos"].values())
+                if nums:
+                    hit = [v for v in vids if v["status"] in ("waiting", "approved", "posted") and any(v["name"].startswith(n.zfill(2)) for n in nums)]
+                else:
+                    sent = [v for v in vids if v["status"] == "posted" and v.get("posted")]
+                    hit = [max(sent, key=lambda v: v["posted"])] if sent else []
+                replace = False
                 for v in hit:
+                    replace = replace or v["status"] == "posted"
                     v["status"] = "skipped"
-                say("Skipped: " + (", ".join(v["name"] for v in hit) or "nothing matched. Send for example: skip 07"))
+                    v.pop("posted", None)
+                if replace:
+                    state["force_send"] = True
+                say("Skipped: " + (", ".join(v["name"] for v in hit) or "nothing matched. Send for example: skip 07") + (". A new video is coming in a minute." if replace else ""))
             elif text in ("queue", "list"):
                 names = sorted(v["name"] for v in state["videos"].values() if v["status"] in ("waiting", "approved"))
                 say("Waiting:\n" + "\n".join(names) + "\n\nTo remove one: skip 07")
@@ -155,7 +165,8 @@ def read_taps(state):
 def post_next(state):
     now = time.time()
     times = [v["posted"] for v in state["videos"].values() if "posted" in v]
-    if not slot_open(now, times) or posted_today(now, times) >= MAX_PER_DAY or (os.environ.get("JARVIS_ANYTIME") and times and now - max(times) < 5 * 3600):
+    force = state.pop("force_send", False)
+    if not force and (not slot_open(now, times) or posted_today(now, times) >= MAX_PER_DAY) or (os.environ.get("JARVIS_ANYTIME") and times and now - max(times) < 5 * 3600):
         return
     ok_status = ("approved", "waiting") if not os.environ.get("IG_TOKEN") else ("approved",)
     ready = sorted((v for v in state["videos"].values() if v["status"] in ok_status), key=lambda v: (v.get("decided", 0), v["name"]))
