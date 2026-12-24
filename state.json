@@ -103,7 +103,7 @@
    "name": "12_freeze_auditions.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@9c683e78eb2f0aee4398ef96be3ff1de0913f547/queue/12_freeze_auditions.mp4",
    "caption": "Freeze at auditions? TraineeTrail is made for you \ud83c\udfa4 Coming soon, follow!\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "skipped",
    "decided": 1798024802.097075,
    "format": "callout"
   },
@@ -218,6 +218,14 @@
    "status": "waiting",
    "decided": 1798077641.2234635,
    "format": "tip"
+  },
+  "ae5704a26951e106": {
+   "name": "12_freeze_auditions.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@44b6237247421be4f478ac76372e18a7fb89efe9/queue/12_freeze_auditions.mp4",
+   "caption": "Freeze at auditions? TraineeTrail is made for you \ud83c\udfa4 Coming soon, follow!\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798078008.7302082,
+   "format": "callout"
   }
  }
 }
