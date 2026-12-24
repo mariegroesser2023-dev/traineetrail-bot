@@ -143,9 +143,10 @@
    "name": "20_rap_challenge_shells.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@782e09c67f4f7851e3c53a40545b601a39c54dd8/queue/20_rap_challenge_shells.mp4",
    "caption": "10-second rap challenge: she sells sea shells by the sea shore. Can you do it on the beat? \ud83c\udfa4\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "posted",
    "decided": 1798073523.7342527,
-   "format": "challenge"
+   "format": "challenge",
+   "posted": 1798112131.3291106
   },
   "2856a7b74c47207a": {
    "name": "21_rap_challenge_leather.mp4",
@@ -307,6 +308,5 @@
    "decided": 1798110664.0589018,
    "format": "challenge"
   }
- },
- "force_send": true
+ }
 }
