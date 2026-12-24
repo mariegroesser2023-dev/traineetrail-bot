@@ -178,6 +178,14 @@
    "status": "waiting",
    "decided": 1798075561.2812536,
    "format": "myth"
+  },
+  "08fe2978279aa480": {
+   "name": "16_big_stage.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@bb76f324975cef05f0a875f2de1c81c85674e4be/queue/16_big_stage.mp4",
+   "caption": "Myth: you need a big stage. Fact: your room is enough \ud83c\udfa4\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798076050.1975517,
+   "format": "myth"
   }
  }
 }
