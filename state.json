@@ -282,6 +282,14 @@
    "status": "waiting",
    "decided": 1798081310.5373645,
    "format": "tip"
+  },
+  "82ac94d4a0a1f7c9": {
+   "name": "29_freestyle_now.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@08377a3a4854c03ddd812842b468eb009a1477ff/queue/29_freestyle_now.mp4",
+   "caption": "Your friend says: freestyle right now. What do you do? Comment A, B or C \ud83c\udfa4\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798081677.8811345,
+   "format": "abc"
   }
  }
 }
