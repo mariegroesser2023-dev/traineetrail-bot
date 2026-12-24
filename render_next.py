@@ -19,7 +19,7 @@ def pick(count):
         nxt = next((p for p in left if fmt(p) != last), left[0])
         chosen.append(nxt); left.remove(nxt); last = fmt(nxt)
     return chosen
-todo = [ROOT / "stories" / (only + ".json")] if only else pick(count)
+todo = [ROOT / "stories" / (o.strip() + ".json") for o in only.split(",")] if only else pick(count)
 for p in todo:
     story = json.loads(p.read_text())
     env = dict(os.environ, STORY=str(p), OUTDIR=str(ROOT / "queue"), MAXCH=os.environ.get("MAXCH", "999"), KOKORO_DIR=os.environ.get("KOKORO_DIR", "/tmp/kokoro"))
