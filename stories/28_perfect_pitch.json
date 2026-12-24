@@ -27,14 +27,14 @@
   "text": "MYTH ❌",
   "color": "#ff4f6a"
  },
- "question": "Fact: most singers train their ear. It's a skill.",
+ "question": "Fact: you can train your ear.",
  "tag1": {
   "text": "FACT ✅",
   "color": "#3ee67a"
  },
  "options": [],
  "labels": [],
- "reveal": "Train your ear every day.",
+ "reveal": "Try this today: play one note on a piano app, then hum it back.",
  "style": "chill",
  "groove": "chill",
  "key": 60,
@@ -44,5 +44,14 @@
   "pants": "#364fc7",
   "hair": "#222222"
  },
- "caption": "Myth: you need perfect pitch. Fact: it's a skill you can train 🎤"
+ "caption": "Myth: you need perfect pitch. Fact: it's a skill you can train 🎤",
+ "explain": "Most singers learn to match notes by listening. Your ear gets better with practice.",
+ "tag2": {
+  "text": "💡 Why",
+  "color": "#ffd166"
+ },
+ "tag3": {
+  "text": "🎯 Try this",
+  "color": "#3ee67a"
+ }
 }

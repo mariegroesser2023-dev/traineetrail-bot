@@ -27,14 +27,14 @@
   "text": "MYTH ❌",
   "color": "#ff4f6a"
  },
- "question": "Fact: control matters more than volume.",
+ "question": "Fact: control beats volume.",
  "tag1": {
   "text": "FACT ✅",
   "color": "#3ee67a"
  },
  "options": [],
  "labels": [],
- "reveal": "Control first. Volume later.",
+ "reveal": "Try this today: sing your chorus at half volume, and keep the pitch clean.",
  "style": "pop",
  "groove": "pop",
  "key": 60,
@@ -44,5 +44,14 @@
   "pants": "#2b2d42",
   "hair": "#3b2a20"
  },
- "caption": "Myth: louder is better. Fact: control matters more 🎤"
+ "caption": "Myth: louder is better. Fact: control matters more 🎤",
+ "explain": "Shouting tires your voice and hurts your pitch. A steady, relaxed sound carries further.",
+ "tag2": {
+  "text": "💡 Why",
+  "color": "#ffd166"
+ },
+ "tag3": {
+  "text": "🎯 Try this",
+  "color": "#3ee67a"
+ }
 }

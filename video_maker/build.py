@@ -20,7 +20,7 @@ PL={"abc":NAME+" helps you practise for moments like this. Coming soon.","callou
 PITCH_LINE=STORY.get("pitch_line",PL.get(FMT,NAME+". Train your singing, dancing and rapping. Coming soon."))
 from groove import bed
 LEGACY=os.environ.get("LEGACY")  # only to remix the already-posted 03 video with its exact wording
-CAPS=[STORY["hook"],STORY["question"],STORY.get("cta","Comment your answer!"),STORY["reveal"],
+CAPS=[STORY["hook"],STORY["question"],(STORY.get("explain") if FMT=="myth" and STORY.get("explain") else STORY.get("cta","Comment your answer!")),STORY["reveal"],
 "Want to be ready for moments like this?" if LEGACY else (PITCH_LINE if STORY.get("pitch","short")=="short" else PITCH),"Film yourself. Get feedback.","Want to audition one day? Train for that too.","Follow!" if STORY.get("pitch","short")=="short" else "Coming soon. Follow!"]
 # (scene, offset seconds, text). Options are separate clips with real gaps between them.
 k=Kokoro(KDIR+"/kokoro-v1.0.onnx",KDIR+"/voices-v1.0.bin")
@@ -28,7 +28,7 @@ def say(text,sp=0.93):
     a,sr=k.create(text,voice="af_heart",speed=sp,lang="en-us")
     a=signal.resample_poly(a,SR,sr);return a/max(abs(a).max(),.01)*.9
 CLIPS={0:[STORY["hook"]],1:[STORY["question"]]+([STORY.get("speak","Option {L}.").replace("{L}",LET[i])+" "+o[0].upper()+o[1:]+"." for i,o in enumerate(STORY["options"])] if HASOPT else []),
- 2:[STORY.get("cta","Comment your answer!")] if TIMER else [],3:[STORY["reveal"]],4:["Want to be ready for moments like this? This app trains you."] if LEGACY else [PITCH],
+ 2:[STORY.get("cta","Comment your answer!")] if TIMER else ([STORY["explain"]] if FMT=="myth" and STORY.get("explain") else []),3:[STORY["reveal"]],4:["Want to be ready for moments like this? This app trains you."] if LEGACY else [PITCH],
  5:["Film yourself. Get feedback on your singing, dancing or rapping."],6:["Want to audition one day? Train for that too."],7:["Coming soon. Follow!"]}
 if STORY.get("pitch","short")=="short":  # short pitch: people scroll away from long ads
     CLIPS[4]=[PITCH_LINE];CLIPS[5]=[];CLIPS[6]=["Want to audition one day? Train for that too."];CLIPS[7]=["Follow!"]
@@ -45,7 +45,7 @@ for j,a in enumerate(V[1]):
 NOTE_AT=t+.1
 if FMT=="challenge": t+=2.9
 place[1]=pl;D.append(t+.1);OPT_T=opt
-D.append(TIMER);place[2]=[.1]
+D.append(TIMER if TIMER else (L(V[2][0])+.7 if V[2] else 0));place[2]=[.1]
 D.append(max(3.6,L(V[3][0])+.8));place[3]=[.15]
 for s in (4,5,6,7): place[s]=[.2];D.append(L(V[s][0])+.45 if V[s] else 0)
 D=[round(d*FPS)/FPS for d in D];starts=list(np.cumsum([0]+D[:-1]));dur=float(sum(D));CR=STORY.get("sting_at",1.4)

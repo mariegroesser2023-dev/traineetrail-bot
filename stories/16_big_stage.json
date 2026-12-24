@@ -28,14 +28,14 @@
   "text": "MYTH ❌",
   "color": "#ff4f6a"
  },
- "question": "Fact: you can train anywhere. Your room is enough.",
+ "question": "Fact: your room is enough.",
  "tag1": {
   "text": "FACT ✅",
   "color": "#3ee67a"
  },
  "options": [],
  "labels": [],
- "reveal": "Start where you are.",
+ "reveal": "Try this today: film one chorus on your phone.",
  "style": "pop",
  "groove": "pop",
  "key": 60,
@@ -44,5 +44,14 @@
   "top": "#8ecae6",
   "pants": "#023047",
   "hair": "#e5989b"
+ },
+ "explain": "Progress comes from repeating small things, not from an audience. Watching yourself back helps most.",
+ "tag2": {
+  "text": "💡 Why",
+  "color": "#ffd166"
+ },
+ "tag3": {
+  "text": "🎯 Try this",
+  "color": "#3ee67a"
  }
 }

@@ -3,13 +3,13 @@
  "format": "myth",
  "hook": "Myth: great singers are born.",
  "sting": "none",
- "question": "Fact: singing is a skill. You can train it.",
+ "question": "Fact: even top singers train for years.",
  "options": [],
  "labels": [],
  "speak": "{L}.",
  "cta": "",
  "timer_label": "",
- "reveal": "Train a little every day.",
+ "reveal": "Try this today: hum one song, slowly, for two minutes.",
  "answer": null,
  "style": "chill",
  "bpm_q": 60,
@@ -47,5 +47,14 @@
  "cam": "low",
  "groove": "chill",
  "key": 60,
- "set": "bedroom"
+ "set": "bedroom",
+ "explain": "Your voice is a skill. Breath, pitch and control all get better with practice.",
+ "tag2": {
+  "text": "💡 Why",
+  "color": "#ffd166"
+ },
+ "tag3": {
+  "text": "🎯 Try this",
+  "color": "#3ee67a"
+ }
 }

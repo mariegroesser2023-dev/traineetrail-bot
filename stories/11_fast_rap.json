@@ -3,13 +3,13 @@
  "format": "myth",
  "hook": "Myth: rap is just talking fast.",
  "sting": "none",
- "question": "Fact: rap is about rhythm, not speed.",
+ "question": "Fact: rap is rhythm, not speed.",
  "options": [],
  "labels": [],
  "speak": "{L}.",
  "cta": "",
  "timer_label": "",
- "reveal": "Rhythm beats speed.",
+ "reveal": "Try this today: say one sentence on a beat, at half speed.",
  "answer": null,
  "style": "rap",
  "bpm_q": 92,
@@ -47,5 +47,14 @@
  "cam": "low",
  "groove": "rap",
  "key": 62,
- "set": "bedroom"
+ "set": "bedroom",
+ "explain": "Rappers land every word on the beat. Slow and clean sounds better than fast and messy.",
+ "tag2": {
+  "text": "💡 Why",
+  "color": "#ffd166"
+ },
+ "tag3": {
+  "text": "🎯 Try this",
+  "color": "#3ee67a"
+ }
 }
