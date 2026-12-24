@@ -170,6 +170,14 @@
    "status": "waiting",
    "decided": 1798075194.0801253,
    "format": "myth"
+  },
+  "e4859c3fd83bca17": {
+   "name": "11_fast_rap.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@40d46795948afd5fc2dac98e1ee26ec8172323f0/queue/11_fast_rap.mp4",
+   "caption": "Myth: rap is just talking fast. Fact: it's about rhythm \ud83c\udfa4\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798075561.2812536,
+   "format": "myth"
   }
  }
 }
