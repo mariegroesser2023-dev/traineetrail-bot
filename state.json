@@ -154,6 +154,14 @@
    "status": "waiting",
    "decided": 1798074195.401388,
    "format": "challenge"
+  },
+  "4b38f8b074233fd5": {
+   "name": "22_dance_challenge.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@ad3c87567dfaf80bbbc43451c22b98f92d0b8a9c/queue/22_dance_challenge.mp4",
+   "caption": "10-second dance challenge: dance to the beat without stopping. Can you do it? \ud83d\udc83\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798074887.9437847,
+   "format": "challenge"
   }
  }
 }
