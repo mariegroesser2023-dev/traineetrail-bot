@@ -316,6 +316,14 @@
    "status": "waiting",
    "decided": 1798112925.1136694,
    "format": "rhyme"
+  },
+  "c2c59ac28c618141": {
+   "name": "21_rhyme_cat.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@195029a096fcd7dc59faeffdc2cce038c01a4721/queue/21_rhyme_cat.mp4",
+   "caption": "Rhyme challenge: cat, day, mic, beat. Rhyme them on the beat \ud83c\udfa4 Comment your rhymes \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798113412.706458,
+   "format": "rhyme"
   }
  }
 }
