@@ -186,6 +186,14 @@
    "status": "waiting",
    "decided": 1798076050.1975517,
    "format": "myth"
+  },
+  "4c1d15b0f88288f2": {
+   "name": "24_louder_is_better.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@1f65552d3e2b745784f0c079b9fd3fc5e6b77a28/queue/24_louder_is_better.mp4",
+   "caption": "Myth: louder is better. Fact: control matters more \ud83c\udfa4\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798076356.4301822,
+   "format": "myth"
   }
  }
 }
