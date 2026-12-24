@@ -20,8 +20,13 @@ def pick(count):
         chosen.append(nxt); left.remove(nxt); last = fmt(nxt)
     return chosen
 todo = [ROOT / "stories" / (o.strip() + ".json") for o in only.split(",")] if only else pick(count)
+sys.path.insert(0, str(ROOT))
+from team.agents import FactChecker, QualityChecker
+ctx = {}
 for p in todo:
     story = json.loads(p.read_text())
+    if not FactChecker().run(story, ctx).ok:
+        print("SKIPPED by fact-checker:", story["id"], flush=True); continue
     env = dict(os.environ, STORY=str(p), OUTDIR=str(ROOT / "queue"), MAXCH=os.environ.get("MAXCH", "999"), KOKORO_DIR=os.environ.get("KOKORO_DIR", "/tmp/kokoro"))
     subprocess.run([sys.executable, "build.py", "all"], cwd=ROOT / "video_maker", env=env, check=True)
     cap = story.get("caption", story["hook"]).strip()
@@ -32,6 +37,12 @@ for p in todo:
     if p.stem in done: done.remove(p.stem)
     done.append(p.stem)
     done_file.write_text(json.dumps(done, indent=1))
+    q = QualityChecker().run(ROOT / "queue" / f"{story['id']}.mp4", {})
+    for n in q.notes: print("[quality-checker]", "OK" if q.ok else "FAIL", n, flush=True)
+    if not q.ok:
+        for f in glob.glob(str(ROOT / "queue" / f"{story['id']}.*")): os.remove(f)
+        done.remove(p.stem) if p.stem in done else None
+        done_file.write_text(json.dumps(done, indent=1)); print("REMOVED (failed quality check):", story["id"], flush=True); continue
     print("rendered", story["id"], flush=True)
     if os.environ.get("GITHUB_ACTIONS"):  # save each video as soon as it is ready
         for c in (["git", "config", "user.name", "jarvis"], ["git", "config", "user.email", "jarvis@users.noreply.github.com"], ["git", "add", "queue", "rendered.json"],
