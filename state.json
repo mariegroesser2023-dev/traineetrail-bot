@@ -324,6 +324,14 @@
    "status": "waiting",
    "decided": 1798113412.706458,
    "format": "rhyme"
+  },
+  "114228cfd7e96f3e": {
+   "name": "39_rhyme_fire.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@4ac0d11367b3e7dfe8932e8d85e63f79d2fef572/queue/39_rhyme_fire.mp4",
+   "caption": "Rhyme challenge: fire, stage, mind, dream. Your turn on the beat \ud83c\udfa4 Comment your rhymes \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798113841.8060656,
+   "format": "rhyme"
   }
  }
 }
