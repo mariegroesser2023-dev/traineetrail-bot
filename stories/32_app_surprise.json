@@ -1,0 +1,50 @@
+{
+ "id": "32_app_surprise",
+ "sting": "none",
+ "bpm_q": 76,
+ "bpm_app": 104,
+ "melody": [
+  [
+   64,
+   0.45
+  ],
+  [
+   67,
+   0.45
+  ],
+  [
+   71,
+   0.5
+  ]
+ ],
+ "cta": "Ready? Go!",
+ "timer_label": "Sing the alphabet",
+ "answer": null,
+ "format": "challenge",
+ "options": [],
+ "labels": [],
+ "beat": true,
+ "set": "bedroom",
+ "hook": "A real exercise from TraineeTrail: the surprise challenge.",
+ "question": "Sing the alphabet like a pop star. Go big.",
+ "tag1": {
+  "text": "📱 From the app",
+  "color": "#ff8fab"
+ },
+ "tag2": {
+  "text": "📱 Surprise challenge",
+  "color": "#ff8fab"
+ },
+ "reveal": "Nice! Auditions love a brave surprise.",
+ "pitch_line": "Surprise challenges are part of the audition prep in TraineeTrail. Coming soon.",
+ "style": "hype",
+ "groove": "hype",
+ "key": 59,
+ "cam": "high",
+ "look": {
+  "top": "#ffd166",
+  "pants": "#1b1b3a",
+  "hair": "#3a2a20"
+ },
+ "caption": "A real exercise from the app: sing the alphabet like a pop star for 10 seconds 🎤 Do it and comment how it went 👇"
+}

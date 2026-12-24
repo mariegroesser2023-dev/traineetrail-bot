@@ -1,0 +1,54 @@
+{
+ "id": "34_genre_rnb",
+ "sting": "none",
+ "bpm_q": 76,
+ "bpm_app": 96,
+ "melody": [
+  [
+   64,
+   0.45
+  ],
+  [
+   67,
+   0.45
+  ],
+  [
+   71,
+   0.5
+  ]
+ ],
+ "cta": "",
+ "timer_label": "",
+ "answer": null,
+ "format": "learn",
+ "options": [],
+ "labels": [],
+ "tag2": {
+  "text": "💡 Why",
+  "color": "#ffd166"
+ },
+ "tag3": {
+  "text": "🎯 Try this",
+  "color": "#3ee67a"
+ },
+ "set": "bedroom",
+ "hook": "Genre of the week: R&B.",
+ "tag0": {
+  "text": "🎵 GENRE",
+  "color": "#4fc3ff"
+ },
+ "question": "Smooth vocals, a slow groove and lots of feeling.",
+ "explain": "R&B singers glide between notes and hold back their power. It's about control, not volume.",
+ "reveal": "Try this today: sing one line slowly and let each note slide.",
+ "pitch_line": "TraineeTrail has a genre of the week to explore. Coming soon.",
+ "style": "chill",
+ "groove": "chill",
+ "key": 52,
+ "cam": "sway",
+ "look": {
+  "top": "#8ecae6",
+  "pants": "#023047",
+  "hair": "#e5989b"
+ },
+ "caption": "Genre of the week: R&B. Try the tip and tell me how it felt 🎤"
+}

@@ -1,0 +1,54 @@
+{
+ "id": "38_judges_five_seconds",
+ "sting": "none",
+ "bpm_q": 76,
+ "bpm_app": 96,
+ "melody": [
+  [
+   64,
+   0.45
+  ],
+  [
+   67,
+   0.45
+  ],
+  [
+   71,
+   0.5
+  ]
+ ],
+ "cta": "",
+ "timer_label": "",
+ "answer": null,
+ "format": "learn",
+ "options": [],
+ "labels": [],
+ "tag2": {
+  "text": "💡 Why",
+  "color": "#ffd166"
+ },
+ "tag3": {
+  "text": "🎯 Try this",
+  "color": "#3ee67a"
+ },
+ "set": "stage",
+ "hook": "What judges notice in the first five seconds.",
+ "tag0": {
+  "text": "👀 AUDITION",
+  "color": "#4fc3ff"
+ },
+ "question": "Posture, eye contact and energy.",
+ "explain": "Judges decide a lot before you sing a note. Standing tall and looking up shows confidence.",
+ "reveal": "Try this today: film a five second intro, then watch it with the sound off.",
+ "pitch_line": "TraineeTrail's video feedback helps you see what judges see. Coming soon.",
+ "style": "hype",
+ "groove": "hype",
+ "key": 55,
+ "cam": "push",
+ "look": {
+  "top": "#69db7c",
+  "pants": "#343a40",
+  "hair": "#c92a2a"
+ },
+ "caption": "What judges notice in 5 seconds. Try the sound-off test 👀"
+}

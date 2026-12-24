@@ -1,0 +1,50 @@
+{
+ "id": "33_app_lyrics",
+ "sting": "none",
+ "bpm_q": 76,
+ "bpm_app": 88,
+ "melody": [
+  [
+   64,
+   0.45
+  ],
+  [
+   67,
+   0.45
+  ],
+  [
+   71,
+   0.5
+  ]
+ ],
+ "cta": "Ready? Go!",
+ "timer_label": "Write one line",
+ "answer": null,
+ "format": "challenge",
+ "options": [],
+ "labels": [],
+ "beat": true,
+ "set": "street",
+ "hook": "A real exercise from TraineeTrail: write your own lyrics.",
+ "question": "Write one line about your day. You only have ten seconds.",
+ "tag1": {
+  "text": "📱 From the app",
+  "color": "#ff8fab"
+ },
+ "tag2": {
+  "text": "✍️ Write one line",
+  "color": "#ff8fab"
+ },
+ "reveal": "Nice! Now make it rhyme tomorrow.",
+ "pitch_line": "Writing sessions are part of the weekly plan in TraineeTrail. Coming soon.",
+ "style": "rap",
+ "groove": "rap",
+ "key": 62,
+ "cam": "low",
+ "look": {
+  "top": "#06d6a0",
+  "pants": "#22223b",
+  "hair": "#111111"
+ },
+ "caption": "A real exercise from the app: write one lyric line about your day in 10 seconds ✍️ Drop it in the comments 👇"
+}

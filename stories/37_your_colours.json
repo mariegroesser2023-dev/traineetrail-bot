@@ -1,0 +1,54 @@
+{
+ "id": "37_your_colours",
+ "sting": "none",
+ "bpm_q": 76,
+ "bpm_app": 96,
+ "melody": [
+  [
+   64,
+   0.45
+  ],
+  [
+   67,
+   0.45
+  ],
+  [
+   71,
+   0.5
+  ]
+ ],
+ "cta": "",
+ "timer_label": "",
+ "answer": null,
+ "format": "learn",
+ "options": [],
+ "labels": [],
+ "tag2": {
+  "text": "💡 Why",
+  "color": "#ffd166"
+ },
+ "tag3": {
+  "text": "🎯 Try this",
+  "color": "#3ee67a"
+ },
+ "set": "studio",
+ "hook": "The right colours make you stand out on camera.",
+ "tag0": {
+  "text": "👗 VISUALS",
+  "color": "#4fc3ff"
+ },
+ "question": "Colours near your face matter.",
+ "explain": "The right colour lights up your skin on camera. The wrong one makes you look tired.",
+ "reveal": "Try this today: hold a gold item and a silver item near your face, in daylight. Which looks better?",
+ "pitch_line": "TraineeTrail has a visual analysis for outfit, colours and stage presence. Coming soon.",
+ "style": "pop",
+ "groove": "pop",
+ "key": 60,
+ "cam": "high",
+ "look": {
+  "top": "#ffd43b",
+  "pants": "#364fc7",
+  "hair": "#222222"
+ },
+ "caption": "Colours matter on camera. Try the gold and silver test 👗"
+}

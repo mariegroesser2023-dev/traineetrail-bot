@@ -1,0 +1,50 @@
+{
+ "id": "31_app_mistake",
+ "sting": "none",
+ "bpm_q": 76,
+ "bpm_app": 96,
+ "melody": [
+  [
+   64,
+   0.45
+  ],
+  [
+   67,
+   0.45
+  ],
+  [
+   71,
+   0.5
+  ]
+ ],
+ "cta": "Ready? Go!",
+ "timer_label": "Mess up, keep going",
+ "answer": null,
+ "format": "challenge",
+ "options": [],
+ "labels": [],
+ "beat": true,
+ "set": "stage",
+ "hook": "A real exercise from TraineeTrail: recover from a mistake.",
+ "question": "Sing any line. Mess it up on purpose, then keep going like nothing happened.",
+ "tag1": {
+  "text": "📱 From the app",
+  "color": "#ff8fab"
+ },
+ "tag2": {
+  "text": "📱 Mistake recovery",
+  "color": "#ff8fab"
+ },
+ "reveal": "Nice! Judges watch how you recover.",
+ "pitch_line": "Mistake recovery is one of the audition exercises in TraineeTrail. Coming soon.",
+ "style": "pop",
+ "groove": "pop",
+ "key": 57,
+ "cam": "orbit",
+ "look": {
+  "top": "#ff6b6b",
+  "pants": "#2b2d42",
+  "hair": "#3b2a20"
+ },
+ "caption": "A real exercise from the app: make a mistake on purpose and keep going. Can you stay calm? 🎤"
+}

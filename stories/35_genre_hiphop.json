@@ -1,0 +1,54 @@
+{
+ "id": "35_genre_hiphop",
+ "sting": "none",
+ "bpm_q": 76,
+ "bpm_app": 96,
+ "melody": [
+  [
+   64,
+   0.45
+  ],
+  [
+   67,
+   0.45
+  ],
+  [
+   71,
+   0.5
+  ]
+ ],
+ "cta": "",
+ "timer_label": "",
+ "answer": null,
+ "format": "learn",
+ "options": [],
+ "labels": [],
+ "tag2": {
+  "text": "💡 Why",
+  "color": "#ffd166"
+ },
+ "tag3": {
+  "text": "🎯 Try this",
+  "color": "#3ee67a"
+ },
+ "set": "street",
+ "hook": "Genre of the week: hip hop.",
+ "tag0": {
+  "text": "🎵 GENRE",
+  "color": "#4fc3ff"
+ },
+ "question": "Rhythm first. The beat is your boss.",
+ "explain": "Rappers choose where every word lands on the beat. Flow means your words ride the rhythm.",
+ "reveal": "Try this today: say your name on every second beat, four times in a row.",
+ "pitch_line": "TraineeTrail has a genre of the week to explore. Coming soon.",
+ "style": "rap",
+ "groove": "rap",
+ "key": 62,
+ "cam": "low",
+ "look": {
+  "top": "#06d6a0",
+  "pants": "#22223b",
+  "hair": "#111111"
+ },
+ "caption": "Genre of the week: hip hop. Flow means riding the beat 🎤"
+}

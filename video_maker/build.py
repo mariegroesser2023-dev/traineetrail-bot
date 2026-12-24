@@ -16,11 +16,11 @@ LET=STORY.get("labels",["A","B","C"]);BPMQ=STORY.get("bpm_q",66);BPMA=STORY.get(
 FMT=STORY.get("format","abc");HASOPT=FMT in("abc","tip","callout");TIMER={"abc":3.3,"challenge":11.8}.get(FMT,0);NOTE=STORY.get("note",60)
 PL={"abc":NAME+" helps you practise for moments like this. Coming soon.","callout":NAME+" is made for you. Coming soon.",
     "tip":NAME+" gives you a weekly plan, so you practise the right way. Coming soon.","myth":NAME+". Train your voice, the smart way. Coming soon.",
-    "challenge":NAME+" gives you a weekly plan to train your voice. Coming soon."}  # always fits what the video just said
+    "challenge":NAME+" gives you a weekly plan to train your voice. Coming soon.","learn":NAME+". Train your voice, the smart way. Coming soon."}  # always fits what the video just said
 PITCH_LINE=STORY.get("pitch_line",PL.get(FMT,NAME+". Train your singing, dancing and rapping. Coming soon."))
 from groove import bed
 LEGACY=os.environ.get("LEGACY")  # only to remix the already-posted 03 video with its exact wording
-CAPS=[STORY["hook"],STORY["question"],(STORY.get("explain") if FMT=="myth" and STORY.get("explain") else STORY.get("cta","Comment your answer!")),STORY["reveal"],
+CAPS=[STORY["hook"],STORY["question"],(STORY.get("explain") if FMT in("myth","learn") and STORY.get("explain") else STORY.get("cta","Comment your answer!")),STORY["reveal"],
 "Want to be ready for moments like this?" if LEGACY else (PITCH_LINE if STORY.get("pitch","short")=="short" else PITCH),"Film yourself. Get feedback.","Want to audition one day? Train for that too.","Follow!" if STORY.get("pitch","short")=="short" else "Coming soon. Follow!"]
 # (scene, offset seconds, text). Options are separate clips with real gaps between them.
 k=Kokoro(KDIR+"/kokoro-v1.0.onnx",KDIR+"/voices-v1.0.bin")
@@ -28,7 +28,7 @@ def say(text,sp=0.93):
     a,sr=k.create(text,voice="af_heart",speed=sp,lang="en-us")
     a=signal.resample_poly(a,SR,sr);return a/max(abs(a).max(),.01)*.9
 CLIPS={0:[STORY["hook"]],1:[STORY["question"]]+([STORY.get("speak","Option {L}.").replace("{L}",LET[i])+" "+o[0].upper()+o[1:]+"." for i,o in enumerate(STORY["options"])] if HASOPT else []),
- 2:[STORY.get("cta","Comment your answer!")] if TIMER else ([STORY["explain"]] if FMT=="myth" and STORY.get("explain") else []),3:[STORY["reveal"]],4:["Want to be ready for moments like this? This app trains you."] if LEGACY else [PITCH],
+ 2:[STORY.get("cta","Comment your answer!")] if TIMER else ([STORY["explain"]] if FMT in("myth","learn") and STORY.get("explain") else []),3:[STORY["reveal"]],4:["Want to be ready for moments like this? This app trains you."] if LEGACY else [PITCH],
  5:["Film yourself. Get feedback on your singing, dancing or rapping."],6:["Want to audition one day? Train for that too."],7:["Coming soon. Follow!"]}
 if STORY.get("pitch","short")=="short":  # short pitch: people scroll away from long ads
     CLIPS[4]=[PITCH_LINE];CLIPS[5]=[];CLIPS[6]=["Want to audition one day? Train for that too."];CLIPS[7]=["Follow!"]
@@ -119,7 +119,7 @@ GS=STORY.get("groove",STORY.get("style","pop"));KEY=STORY.get("key",57)
 def lay(t0,t1,g,lite):
     if t1-t0<.5: return
     b_=bed(GS,BPMA if not lite else BPMQ,t1-t0,SR,rng,KEY,lite);b_[:SR//20]*=np.linspace(0,1,SR//20);put("beat",t0,b_*g)
-if FMT in("myth","tip","callout"): lay(0,starts[4],.55,True)
+if FMT in("myth","tip","callout","learn"): lay(0,starts[4],.55,True)
 elif FMT=="abc": lay(starts[1],starts[4],.55,True)
 if BEATCH: lay(starts[2]+1.3,starts[2]+11.4,.8,False)
 lay(starts[4],dur,.85,False)

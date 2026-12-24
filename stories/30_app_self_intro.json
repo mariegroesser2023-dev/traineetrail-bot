@@ -1,0 +1,50 @@
+{
+ "id": "30_app_self_intro",
+ "sting": "none",
+ "bpm_q": 76,
+ "bpm_app": 84,
+ "melody": [
+  [
+   64,
+   0.45
+  ],
+  [
+   67,
+   0.45
+  ],
+  [
+   71,
+   0.5
+  ]
+ ],
+ "cta": "Ready? Go!",
+ "timer_label": "Introduce yourself",
+ "answer": null,
+ "format": "challenge",
+ "options": [],
+ "labels": [],
+ "beat": true,
+ "set": "studio",
+ "hook": "A real exercise from TraineeTrail: the audition intro.",
+ "question": "Say your name and one fun fact. Smile like it's the real audition.",
+ "tag1": {
+  "text": "📱 From the app",
+  "color": "#ff8fab"
+ },
+ "tag2": {
+  "text": "📱 Audition intro",
+  "color": "#ff8fab"
+ },
+ "reveal": "Nice! Judges remember a smile.",
+ "pitch_line": "This is one of the audition exercises in TraineeTrail. Coming soon.",
+ "style": "pop",
+ "groove": "chill",
+ "key": 55,
+ "cam": "push",
+ "look": {
+  "top": "#b197fc",
+  "pants": "#495057",
+  "hair": "#1b1b1b"
+ },
+ "caption": "A real exercise from the app: introduce yourself in 10 seconds, like at an audition. Try it and tell me your fun fact 👇"
+}
