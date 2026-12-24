@@ -33,4 +33,8 @@ for p in todo:
     done.append(p.stem)
     done_file.write_text(json.dumps(done, indent=1))
     print("rendered", story["id"], flush=True)
+    if os.environ.get("GITHUB_ACTIONS"):  # save each video as soon as it is ready
+        for c in (["git", "config", "user.name", "jarvis"], ["git", "config", "user.email", "jarvis@users.noreply.github.com"], ["git", "add", "queue", "rendered.json"],
+                  ["git", "commit", "-m", "render " + story["id"]], ["git", "pull", "--rebase", "--autostash"], ["git", "push"]):
+            subprocess.run(c, cwd=ROOT)
 print("left in stories:", len([q for q in (ROOT / "stories").glob("*.json") if q.stem not in done]))

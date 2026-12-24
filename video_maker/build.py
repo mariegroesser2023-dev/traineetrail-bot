@@ -31,7 +31,7 @@ CLIPS={0:[STORY["hook"]],1:[STORY["question"]]+([STORY.get("speak","Option {L}."
  2:[STORY.get("cta","Comment your answer!")] if TIMER else [],3:[STORY["reveal"]],4:["Want to be ready for moments like this? This app trains you."] if LEGACY else [PITCH],
  5:["Film yourself. Get feedback on your singing, dancing or rapping."],6:["Want to audition one day? Train for that too."],7:["Coming soon. Follow!"]}
 if STORY.get("pitch","short")=="short":  # short pitch: people scroll away from long ads
-    CLIPS[4]=[PITCH_LINE];CLIPS[5]=[];CLIPS[6]=[];CLIPS[7]=["Follow!"]
+    CLIPS[4]=[PITCH_LINE];CLIPS[5]=[];CLIPS[6]=["Want to audition one day? Train for that too."];CLIPS[7]=["Follow!"]
 V={s:[say(t,1.12 if (s==1 and j) else .93) for j,t in enumerate(ts)] for s,ts in CLIPS.items()}
 L=lambda a:len(a)/SR
 GAP=.28  # silence between the spoken options so each one is clear
@@ -104,10 +104,12 @@ def applause(d):  # soft crowd wash, no sharp clicks
     t=np.arange(n)/SR;c=c*np.clip(t*3,0,1)*np.clip((d-t)*2.5,0,1);return c/abs(c).max()*.16
 tt=np.arange(int(.1*SR))/SR
 if FMT in("abc","challenge"): put("fx",starts[3]+(2.2 if FMT=="abc" else .6),applause(1.35))
-if FMT=="challenge":
+BEATCH=FMT=="challenge" and STORY.get("beat")
+if FMT=="challenge" and not BEATCH:
     # reference note (scene 1) and the long note to hold (scene 2): same pitch, steady, no big wobble
     m,amp=melody([(NOTE,2.2)],.12);put("sing",starts[1]+NOTE_AT,sing(hz(m),amp)*.6)
     m,amp=melody([(NOTE,10)],.12);put("sing",starts[2]+1.3,sing(hz(m),amp)*.6)
+if FMT=="challenge":
     for j in range(10): put("fx",starts[2]+1.3+j,np.sin(2*np.pi*2400*tt)*np.exp(-tt*60)*.12)
     put("fx",starts[2]+11.3,np.sin(2*np.pi*1568*np.arange(int(.35*SR))/SR)*np.exp(-np.arange(int(.35*SR))/SR*9)*.3)
 # countdown ticks (3,2,1)
@@ -119,6 +121,7 @@ def lay(t0,t1,g,lite):
     b_=bed(GS,BPMA if not lite else BPMQ,t1-t0,SR,rng,KEY,lite);b_[:SR//20]*=np.linspace(0,1,SR//20);put("beat",t0,b_*g)
 if FMT in("myth","tip","callout"): lay(0,starts[4],.55,True)
 elif FMT=="abc": lay(starts[1],starts[4],.55,True)
+if BEATCH: lay(starts[2]+1.3,starts[2]+11.4,.8,False)
 lay(starts[4],dur,.85,False)
 vo=mix["vo"];env=signal.sosfilt(signal.butter(1,6,fs=SR,output="sos"),np.abs(vo))
 duck=1-np.clip(env*6,0,1)*.7

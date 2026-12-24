@@ -1,0 +1,53 @@
+{
+ "id": "23_belly_breathing",
+ "sting": "none",
+ "bpm_q": 76,
+ "bpm_app": 96,
+ "melody": [
+  [
+   64,
+   0.45
+  ],
+  [
+   67,
+   0.45
+  ],
+  [
+   71,
+   0.5
+  ]
+ ],
+ "cta": "",
+ "timer_label": "",
+ "answer": null,
+ "format": "tip",
+ "set": "bedroom",
+ "hook": "Stop breathing from your chest when you sing.",
+ "tag0": {
+  "text": "DON'T breathe high",
+  "color": "#ff4f6a"
+ },
+ "question": "Do this instead.",
+ "options": [
+  "put a hand on your belly",
+  "breathe in for four counts",
+  "sing out slowly"
+ ],
+ "speak": "Step {L}.",
+ "labels": [
+  "1",
+  "2",
+  "3"
+ ],
+ "reveal": "Low breath. Strong voice.",
+ "style": "chill",
+ "groove": "chill",
+ "key": 52,
+ "cam": "sway",
+ "look": {
+  "top": "#8ecae6",
+  "pants": "#023047",
+  "hair": "#e5989b"
+ },
+ "caption": "Don't breathe from your chest when you sing. Do this instead 🎤"
+}

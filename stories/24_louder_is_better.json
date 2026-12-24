@@ -1,0 +1,48 @@
+{
+ "id": "24_louder_is_better",
+ "sting": "none",
+ "bpm_q": 76,
+ "bpm_app": 96,
+ "melody": [
+  [
+   64,
+   0.45
+  ],
+  [
+   67,
+   0.45
+  ],
+  [
+   71,
+   0.5
+  ]
+ ],
+ "cta": "",
+ "timer_label": "",
+ "answer": null,
+ "format": "myth",
+ "set": "street",
+ "hook": "Myth: singing louder is singing better.",
+ "tag0": {
+  "text": "MYTH ❌",
+  "color": "#ff4f6a"
+ },
+ "question": "Fact: control matters more than volume.",
+ "tag1": {
+  "text": "FACT ✅",
+  "color": "#3ee67a"
+ },
+ "options": [],
+ "labels": [],
+ "reveal": "Control first. Volume later.",
+ "style": "pop",
+ "groove": "pop",
+ "key": 60,
+ "cam": "low",
+ "look": {
+  "top": "#ff6b6b",
+  "pants": "#2b2d42",
+  "hair": "#3b2a20"
+ },
+ "caption": "Myth: louder is better. Fact: control matters more 🎤"
+}

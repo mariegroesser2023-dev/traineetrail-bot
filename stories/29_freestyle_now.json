@@ -1,0 +1,43 @@
+{
+ "id": "29_freestyle_now",
+ "sting": "oops",
+ "bpm_q": 76,
+ "bpm_app": 96,
+ "melody": [
+  [
+   64,
+   0.45
+  ],
+  [
+   67,
+   0.45
+  ],
+  [
+   71,
+   0.5
+  ]
+ ],
+ "cta": "Comment A, B or C!",
+ "timer_label": "comment A, B or C",
+ "answer": 1,
+ "format": "abc",
+ "set": "street",
+ "hook": "Your friend says: freestyle right now.",
+ "question": "What do you do?",
+ "options": [
+  "say no",
+  "start with your name",
+  "wait for a beat"
+ ],
+ "reveal": "It's B. Start with your name. Everyone starts somewhere.",
+ "style": "rap",
+ "groove": "rap",
+ "key": 62,
+ "cam": "low",
+ "look": {
+  "top": "#06d6a0",
+  "pants": "#22223b",
+  "hair": "#111111"
+ },
+ "caption": "Your friend says: freestyle right now. What do you do? Comment A, B or C 🎤"
+}

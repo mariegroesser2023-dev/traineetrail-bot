@@ -1,0 +1,43 @@
+{
+ "id": "26_missed_note",
+ "sting": "gasp",
+ "bpm_q": 76,
+ "bpm_app": 96,
+ "melody": [
+  [
+   64,
+   0.45
+  ],
+  [
+   67,
+   0.45
+  ],
+  [
+   71,
+   0.5
+  ]
+ ],
+ "cta": "Comment A, B or C!",
+ "timer_label": "comment A, B or C",
+ "answer": 1,
+ "format": "abc",
+ "set": "bedroom",
+ "hook": "You missed the high note. Everyone heard.",
+ "question": "What do you do?",
+ "options": [
+  "stop and laugh it off",
+  "keep going",
+  "walk off the stage"
+ ],
+ "reveal": "It's B. Everyone misses notes. Keep going.",
+ "style": "pop",
+ "groove": "hype",
+ "key": 59,
+ "cam": "orbit",
+ "look": {
+  "top": "#74c0fc",
+  "pants": "#343a40",
+  "hair": "#6b4423"
+ },
+ "caption": "You missed the high note. Everyone heard. What do you do? Comment A, B or C 🎤"
+}

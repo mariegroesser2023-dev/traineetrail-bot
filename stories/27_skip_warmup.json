@@ -1,0 +1,53 @@
+{
+ "id": "27_skip_warmup",
+ "sting": "none",
+ "bpm_q": 76,
+ "bpm_app": 96,
+ "melody": [
+  [
+   64,
+   0.45
+  ],
+  [
+   67,
+   0.45
+  ],
+  [
+   71,
+   0.5
+  ]
+ ],
+ "cta": "",
+ "timer_label": "",
+ "answer": null,
+ "format": "tip",
+ "set": "stage",
+ "hook": "Stop skipping your warm-up.",
+ "tag0": {
+  "text": "DON'T skip the warm-up",
+  "color": "#ff4f6a"
+ },
+ "question": "Do this instead.",
+ "options": [
+  "hum for one minute",
+  "do lip trills",
+  "sip some water"
+ ],
+ "speak": "Step {L}.",
+ "labels": [
+  "1",
+  "2",
+  "3"
+ ],
+ "reveal": "Warm voice. Safe voice.",
+ "style": "hype",
+ "groove": "dance",
+ "key": 55,
+ "cam": "push",
+ "look": {
+  "top": "#69db7c",
+  "pants": "#343a40",
+  "hair": "#c92a2a"
+ },
+ "caption": "Don't skip your warm-up. Do this instead 🎤"
+}

@@ -1,0 +1,49 @@
+{
+ "id": "21_rap_challenge_leather",
+ "sting": "none",
+ "bpm_q": 76,
+ "bpm_app": 100,
+ "melody": [
+  [
+   64,
+   0.45
+  ],
+  [
+   67,
+   0.45
+  ],
+  [
+   71,
+   0.5
+  ]
+ ],
+ "cta": "Ready? Go!",
+ "timer_label": "Rap it on the beat",
+ "answer": null,
+ "format": "challenge",
+ "options": [],
+ "labels": [],
+ "beat": true,
+ "set": "studio",
+ "hook": "Can you rap this in ten seconds?",
+ "question": "Say this on the beat: red leather, yellow leather.",
+ "tag1": {
+  "text": "🎤 Rap challenge",
+  "color": "#4fc3ff"
+ },
+ "tag2": {
+  "text": "🎤 Red leather, yellow leather",
+  "color": "#4fc3ff"
+ },
+ "reveal": "Nice! Now say it faster.",
+ "style": "rap",
+ "groove": "hype",
+ "key": 55,
+ "cam": "orbit",
+ "look": {
+  "top": "#ffd166",
+  "pants": "#1b1b3a",
+  "hair": "#3a2a20"
+ },
+ "caption": "10-second rap challenge: red leather, yellow leather. How fast can you go? 🎤"
+}

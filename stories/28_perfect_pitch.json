@@ -1,0 +1,48 @@
+{
+ "id": "28_perfect_pitch",
+ "sting": "none",
+ "bpm_q": 76,
+ "bpm_app": 96,
+ "melody": [
+  [
+   64,
+   0.45
+  ],
+  [
+   67,
+   0.45
+  ],
+  [
+   71,
+   0.5
+  ]
+ ],
+ "cta": "",
+ "timer_label": "",
+ "answer": null,
+ "format": "myth",
+ "set": "studio",
+ "hook": "Myth: you need perfect pitch to sing.",
+ "tag0": {
+  "text": "MYTH ❌",
+  "color": "#ff4f6a"
+ },
+ "question": "Fact: most singers train their ear. It's a skill.",
+ "tag1": {
+  "text": "FACT ✅",
+  "color": "#3ee67a"
+ },
+ "options": [],
+ "labels": [],
+ "reveal": "Train your ear every day.",
+ "style": "chill",
+ "groove": "chill",
+ "key": 60,
+ "cam": "high",
+ "look": {
+  "top": "#ffd43b",
+  "pants": "#364fc7",
+  "hair": "#222222"
+ },
+ "caption": "Myth: you need perfect pitch. Fact: it's a skill you can train 🎤"
+}

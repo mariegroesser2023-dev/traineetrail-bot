@@ -1,0 +1,49 @@
+{
+ "id": "22_dance_challenge",
+ "sting": "none",
+ "bpm_q": 76,
+ "bpm_app": 108,
+ "melody": [
+  [
+   64,
+   0.45
+  ],
+  [
+   67,
+   0.45
+  ],
+  [
+   71,
+   0.5
+  ]
+ ],
+ "cta": "Ready? Go!",
+ "timer_label": "Keep dancing",
+ "answer": null,
+ "format": "challenge",
+ "options": [],
+ "labels": [],
+ "beat": true,
+ "set": "bedroom",
+ "hook": "10-second dance challenge.",
+ "question": "Dance to this beat for ten seconds. No stopping.",
+ "tag1": {
+  "text": "💃 Dance challenge",
+  "color": "#4fc3ff"
+ },
+ "tag2": {
+  "text": "💃 Dance to the beat",
+  "color": "#4fc3ff"
+ },
+ "reveal": "Nice! Did you stop? Be honest.",
+ "style": "dance",
+ "groove": "dance",
+ "key": 59,
+ "cam": "high",
+ "look": {
+  "top": "#ef476f",
+  "pants": "#2b2d42",
+  "hair": "#7b2cbf"
+ },
+ "caption": "10-second dance challenge: dance to the beat without stopping. Can you do it? 💃"
+}

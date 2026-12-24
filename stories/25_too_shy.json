@@ -1,0 +1,49 @@
+{
+ "id": "25_too_shy",
+ "sting": "none",
+ "bpm_q": 76,
+ "bpm_app": 96,
+ "melody": [
+  [
+   64,
+   0.45
+  ],
+  [
+   67,
+   0.45
+  ],
+  [
+   71,
+   0.5
+  ]
+ ],
+ "cta": "",
+ "timer_label": "",
+ "answer": null,
+ "format": "callout",
+ "set": "studio",
+ "speak": "",
+ "labels": [
+  "•",
+  "•",
+  "•"
+ ],
+ "hook": "Too shy to sing in front of people?",
+ "question": "This is for you if you:",
+ "options": [
+  "only sing alone at home",
+  "hate how you sound on video",
+  "don't know where to start"
+ ],
+ "reveal": "TraineeTrail is made for you.",
+ "style": "chill",
+ "groove": "chill",
+ "key": 57,
+ "cam": "push",
+ "look": {
+  "top": "#b197fc",
+  "pants": "#495057",
+  "hair": "#1b1b1b"
+ },
+ "caption": "Too shy to sing in front of people? TraineeTrail is made for you 🎤"
+}
