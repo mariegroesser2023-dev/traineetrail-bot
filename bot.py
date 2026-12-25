@@ -51,6 +51,21 @@ def http(url, data=None):
 def tg(method, **params):
     return http(f"https://api.telegram.org/bot{os.environ['TELEGRAM_TOKEN']}/{method}", params)["result"]
 
+def tg_upload_video(path, caption, markup):
+    """Fallback: send the file itself (no CDN needed)."""
+    import uuid
+    b = uuid.uuid4().hex; parts = []
+    for k, v in (("chat_id", os.environ["TELEGRAM_CHAT_ID"]), ("caption", caption), ("reply_markup", markup), ("supports_streaming", "true")):
+        parts.append(f'--{b}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode())
+    parts.append(f'--{b}\r\nContent-Disposition: form-data; name="video"; filename="v.mp4"\r\nContent-Type: video/mp4\r\n\r\n'.encode())
+    parts += [Path(path).read_bytes(), f"\r\n--{b}--\r\n".encode()]
+    req = urllib.request.Request(f"https://api.telegram.org/bot{os.environ['TELEGRAM_TOKEN']}/sendVideo", b"".join(parts), {"Content-Type": "multipart/form-data; boundary=" + b})
+    try:
+        with urllib.request.urlopen(req, timeout=180) as r:
+            return json.load(r)["result"]
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(f"HTTP {e.code}: {e.read().decode(errors='replace')[:300]}") from None
+
 def ig(path, post=False, **params):
     params["access_token"] = os.environ["IG_TOKEN"]
     url = f"{GRAPH}/{path}"
@@ -180,9 +195,13 @@ def post_next(state):
     video = (fresh or different or other_place or ready)[0]
     if not os.environ.get("IG_TOKEN"):  # manual mode: send it to you to post by hand
         digest = next(d for d, v in state["videos"].items() if v is video)
-        tg("sendVideo", chat_id=os.environ["TELEGRAM_CHAT_ID"], video=video["url"],
-           caption=("🎬 VIDEO " + video["name"][:2] + "  ⏰ Time to post!\n\n" + video["caption"])[:1024],
-           reply_markup=json.dumps({"inline_keyboard": [[{"text": "👍 Good video", "callback_data": "ok:" + digest}, {"text": "👎 Bad video", "callback_data": "no:" + digest}]]}))
+        cap = ("🎬 VIDEO " + video["name"][:2] + "  ⏰ Time to post!\n\n" + video["caption"])[:1024]
+        mk = json.dumps({"inline_keyboard": [[{"text": "👍 Good video", "callback_data": "ok:" + digest}, {"text": "👎 Bad video", "callback_data": "no:" + digest}]]})
+        try:
+            tg("sendVideo", chat_id=os.environ["TELEGRAM_CHAT_ID"], video=video["url"], caption=cap, reply_markup=mk)
+        except Exception as e:
+            print("link send failed, uploading the file:", e, flush=True)
+            tg_upload_video(ROOT / "queue" / video["name"], cap, mk)
         video.update(status="posted", posted=time.time())
         save(state)
         if len(ready) <= 5:
