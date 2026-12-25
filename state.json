@@ -461,6 +461,14 @@
    "status": "waiting",
    "decided": 1798196540.570181,
    "format": "callout"
+  },
+  "cdbc230e6ac242a8": {
+   "name": "26_missed_note.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@e431afa0d435053a885d5272a11a45caf6d80bfe/queue/26_missed_note.mp4",
+   "caption": "You missed the high note. Everyone heard. What do you do? Comment A, B or C \ud83c\udfa4\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798196541.92475,
+   "format": "abc"
   }
  }
 }
