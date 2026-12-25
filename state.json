@@ -373,6 +373,14 @@
    "status": "waiting",
    "decided": 1798196525.493368,
    "format": "abc"
+  },
+  "cd06ef8ea54f01f5": {
+   "name": "08_hold_the_note.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@e431afa0d435053a885d5272a11a45caf6d80bfe/queue/08_hold_the_note.mp4",
+   "caption": "10-second challenge: hold middle C with me. How long can you hold it? \ud83c\udfa4\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798196526.807502,
+   "format": "challenge"
   }
  }
 }
