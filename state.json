@@ -534,6 +534,14 @@
    "status": "waiting",
    "decided": 1798241898.5163252,
    "format": "learn"
+  },
+  "c42da914c6fe440e": {
+   "name": "35_genre_hiphop.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@e53b37fdaa3613d93ef4f0ad76ccf568db91102b/queue/35_genre_hiphop.mp4",
+   "caption": "Genre of the week: hip hop. Flow means riding the beat \ud83c\udfa4\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798242205.1770663,
+   "format": "learn"
   }
  },
  "pick": "40",
