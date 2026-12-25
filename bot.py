@@ -152,6 +152,15 @@ def read_taps(state):
                 if replace:
                     state["force_send"] = True
                 say("Skipped: " + (", ".join(v["name"] for v in hit) or "nothing matched. Send for example: skip 07") + (". A new video is coming in a minute." if replace else ""))
+            elif text.startswith(("send ", "next ")):  # "send 40" = send that video now; "next 40" = send it at the next slot
+                nn = text.split()[1][:2]
+                hit = [v for v in state["videos"].values() if v["name"].startswith(nn) and v["status"] in ("waiting", "approved")]
+                if hit:
+                    state["pick"] = nn
+                    if text.startswith("send"): state["force_send"] = True
+                    say(("Sending video " if text.startswith("send") else "Video ") + nn + (" in a minute." if text.startswith("send") else " is next at the next slot."))
+                else:
+                    say("No waiting video with number " + nn + ". Send 'queue' to see the list.")
             elif text in ("queue", "list"):
                 names = sorted(v["name"] for v in state["videos"].values() if v["status"] in ("waiting", "approved"))
                 say("Waiting:\n" + "\n".join(names) + "\n\nTo remove one: skip 07")
@@ -188,7 +197,7 @@ def post_next(state):
         return
     ok_status = ("approved", "waiting") if not os.environ.get("IG_TOKEN") else ("approved",)
     ready = sorted((v for v in state["videos"].values() if v["status"] in ok_status), key=lambda v: (v.get("decided", 0), v["name"]))
-    ready = [v for v in ready if v.get("format", "abc") not in HOLD_FORMATS]  # weaker formats stay on hold
+    pk = state.get("pick"); ready = [v for v in ready if v.get("format", "abc") not in HOLD_FORMATS or (pk and v["name"].startswith(pk))]  # weaker formats stay on hold
     if not ready:
         return
     last = max((v for v in state["videos"].values() if "posted" in v), key=lambda v: v["posted"], default=None)
@@ -201,6 +210,10 @@ def post_next(state):
     if len(posted_sorted) == 2 and not any(v.get("format") in CHALLENGE for v in posted_sorted):  # a challenge in every 3rd video
         pool = [v for v in pool if v.get("format") in CHALLENGE] or pool
     video = pool[0]
+    pick = state.pop("pick", None)
+    if pick:
+        chosen = [v for v in state["videos"].values() if v["name"].startswith(pick) and v["status"] in ("waiting", "approved")]
+        if chosen: video = chosen[0]
     if not os.environ.get("IG_TOKEN"):  # manual mode: send it to you to post by hand
         digest = next(d for d, v in state["videos"].items() if v is video)
         cap = ("🎬 VIDEO " + video["name"][:2] + "  ⏰ Time to post!\n\n" + video["caption"])[:1024]

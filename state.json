@@ -527,5 +527,7 @@
    "decided": 1798205972.3202658,
    "format": "rhyme"
   }
- }
+ },
+ "pick": "40",
+ "force_send": false
 }
