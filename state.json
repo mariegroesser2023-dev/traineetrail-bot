@@ -389,6 +389,14 @@
    "status": "waiting",
    "decided": 1798196528.2429519,
    "format": "abc"
+  },
+  "c679398bd1e8afe8": {
+   "name": "10_mirror_only.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@e431afa0d435053a885d5272a11a45caf6d80bfe/queue/10_mirror_only.mp4",
+   "caption": "Don't only practise in the mirror. Do this instead \ud83c\udfa4\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798196529.6569057,
+   "format": "tip"
   }
  }
 }
