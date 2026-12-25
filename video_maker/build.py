@@ -135,11 +135,12 @@ def lay(t0,t1,g,lite,bpm=None):
     b_=bed(GS,bpm or (BPMA if not lite else BPMQ),t1-t0,SR,rng,KEY,lite);b_[:SR//20]*=np.linspace(0,1,SR//20);put("beat",t0,b_*g)
 if FMT in("myth","tip","callout","learn"): lay(0,starts[4],.55,True)
 elif FMT=="abc": lay(starts[1],starts[4],.55,True)
-if FMT=="rhyme": lay(0,starts[1],.5,True); lay(starts[1],starts[3],.85,False,STORY.get("bpm_game",88))
+if FMT=="rhyme":
+    _b=60/STORY.get("bpm_game",88);lay(0,max(starts[1]-3*_b,0),.5,True);lay(starts[1]-3*_b,starts[3],1.0,False,STORY.get("bpm_game",88))  # downbeat of the beat = start of first line
 if BEATCH: lay(starts[2]+1.3,starts[2]+11.4,.8,False)
 lay(starts[4],dur,.85,False)
 vo=mix["vo"];env=signal.sosfilt(signal.butter(1,6,fs=SR,output="sos"),np.abs(vo))
-duck=1-np.clip(env*6,0,1)*.7
+duck=1-np.clip(env*6,0,1)*(.2 if FMT in("rhyme",) or BEATCH else .7)  # rap/beat challenges: keep the beat loud under the voice
 x=vo*1.0+mix["sing"]*(1-np.clip(env*6,0,1)*.45)+mix["fx"]*.9+mix["beat"]*duck*.8
 x=np.tanh(x*1.1)*.92;x=x[:int(dur*SR)];x[-SR//2:]*=np.linspace(1,0,SR//2);sf.write(f"{TAG}_mix.wav",x,SR)
 if sys.argv[1]=="audio":

@@ -25,14 +25,14 @@
  "labels": [],
  "beat": true,
  "set": "bedroom",
- "hook": "10-second dance challenge.",
- "question": "Dance to this beat for ten seconds. No stopping.",
+ "hook": "Dance challenge. Do these 4 moves, again and again.",
+ "question": "Step left. Step right. Clap. Spin. Repeat for ten seconds, on the beat!",
  "tag1": {
-  "text": "💃 Dance challenge",
+  "text": "\ud83d\udc83 Dance challenge",
   "color": "#4fc3ff"
  },
  "tag2": {
-  "text": "💃 Dance to the beat",
+  "text": "\ud83d\udc63 step \u00b7 step \u00b7 \ud83d\udc4f clap \u00b7 \ud83d\udd04 spin",
   "color": "#4fc3ff"
  },
  "reveal": "Nice! Did you stop? Be honest.",
@@ -45,5 +45,5 @@
   "pants": "#2b2d42",
   "hair": "#7b2cbf"
  },
- "caption": "10-second dance challenge: dance to the beat without stopping. Can you do it? 💃"
+ "caption": "Dance challenge: step left, step right, clap, spin. Repeat for 10 seconds on the beat, no stopping. Show us \ud83d\udc83"
 }
