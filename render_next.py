@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Render the next stories from stories/ into queue/. Usage: render_next.py [count] [story-id]"""
-import json, os, subprocess, sys, glob
+import json, os, subprocess, sys, glob, time
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 done_file = ROOT / "rendered.json"
@@ -44,8 +44,15 @@ for p in todo:
         done.remove(p.stem) if p.stem in done else None
         done_file.write_text(json.dumps(done, indent=1)); print("REMOVED (failed quality check):", story["id"], flush=True); continue
     print("rendered", story["id"], flush=True)
-    if os.environ.get("GITHUB_ACTIONS"):  # save each video as soon as it is ready
-        for c in (["git", "config", "user.name", "jarvis"], ["git", "config", "user.email", "jarvis@users.noreply.github.com"], ["git", "add", "queue", "rendered.json"],
-                  ["git", "commit", "-m", "render " + story["id"]], ["git", "pull", "--rebase", "--autostash"], ["git", "push"]):
-            subprocess.run(c, cwd=ROOT)
+    if os.environ.get("GITHUB_ACTIONS"):  # save each video as soon as it is ready (retry; a conflict must never lose a video)
+        def sh(*c): return subprocess.run(c, cwd=ROOT, capture_output=True, text=True)
+        sh("git", "config", "user.name", "jarvis"); sh("git", "config", "user.email", "jarvis@users.noreply.github.com")
+        sh("git", "add", "queue", "rendered.json"); sh("git", "commit", "-m", "render " + story["id"])
+        for attempt in range(5):
+            r = sh("git", "pull", "--rebase", "--autostash", "-X", "theirs")
+            if r.returncode != 0:
+                sh("git", "rebase", "--abort"); sh("git", "pull", "--no-rebase", "--no-edit", "-X", "ours")
+            if sh("git", "push").returncode == 0: break
+            print("push failed, retry", attempt + 1, flush=True); time.sleep(5)
+        else: print("PUSH FAILED for", story["id"], flush=True); sys.exit(1)
 print("left in stories:", len([q for q in (ROOT / "stories").glob("*.json") if q.stem not in done]))

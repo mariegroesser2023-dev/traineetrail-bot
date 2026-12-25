@@ -243,3 +243,65 @@ class Summarizer(Agent):
         fails = [b["item"] for b in bad if not b["ok"]]
         if fails: L.append("• ⚠️ Rejected by the team: " + ", ".join(fails[:3]))
         return Result(True, ["summary ready"], {"text": "\n".join(L)})
+
+class Boss(Agent):
+    name = "boss"; job = "inspects everything, fixes what it safely can, reports the rest"; blocking = False
+    def gh(self, *a):
+        r = subprocess.run(["gh", *a], capture_output=True, text=True, cwd=ROOT); return r.stdout.strip() if r.returncode == 0 else None
+    def run(self, _, ctx):
+        import time, py_compile
+        problems, fixed, ok = [], [], []
+        # 1. code compiles
+        for f in list(ROOT.glob("*.py")) + list((ROOT/"team").glob("*.py")) + list((ROOT/"video_maker").glob("*.py")):
+            try: compile(f.read_text(), str(f), "exec")
+            except Exception as e: problems.append(f"code broken: {f.name}")
+        # 2. state + queue consistency
+        try: st = json.loads((ROOT/"state.json").read_text()); ok.append("state.json readable")
+        except Exception as e: return Result(False, [f"state.json broken: {e}"])
+        q = {p.stem for p in (ROOT/"queue").glob("*.mp4")}
+        done = {v["name"][:-4] for v in st["videos"].values() if v["status"] in ("posted", "skipped")}
+        for n in sorted(q - done):
+            for ext in (".txt", ".fmt"):
+                if not (ROOT/"queue"/(n+ext)).exists(): problems.append(f"queue/{n}{ext} missing")
+            if not (ROOT/"stories"/(n+".json")).exists(): problems.append(f"story file missing for {n}")
+            if (ROOT/"queue"/(n+".mp4")).stat().st_size < 200_000: problems.append(f"{n}.mp4 is tiny/broken")
+        names = {v["name"] for v in st["videos"].values()}
+        unreg = [n for n in q if n + ".mp4" not in names]
+        if unreg: ok.append(f"{len(unreg)} new video(s) will be picked up by Jarvis: {', '.join(unreg[:3])}")
+        lost = [n for n in json.loads((ROOT/"rendered.json").read_text()) if n not in q and n + ".mp4" not in names] if (ROOT/"rendered.json").exists() else []
+        if lost: problems.append("rendered but missing from queue (lost): " + ", ".join(lost[:6]))
+        todo = sorted(f.stem for f in (ROOT/"stories").glob("*.json") if f.stem not in q and f.stem + ".mp4" not in names)
+        if todo: problems.append("stories without a video yet: " + ", ".join(todo[:12]))
+        # 3. last render / Jarvis liveness (needs gh)
+        n = self.gh("run", "list", "-w", "jarvis.yml", "--json", "status", "-q", '[.[]|select(.status=="in_progress" or .status=="queued" or .status=="pending")]|length')
+        if n is None: ok.append("(GitHub status not checked: no gh access here)")
+        else:
+            if n == "0":
+                self.gh("workflow", "run", "jarvis.yml"); fixed.append("Jarvis was not running: restarted it")
+            else: ok.append("Jarvis is running")
+            for wf in ("render.yml", "team.yml", "watchdog.yml"):
+                c = self.gh("run", "list", "-w", wf, "-L", "3", "--json", "conclusion", "-q", '[.[]|.conclusion]|join(",")')
+                if c and c.split(",")[0] == "failure": problems.append(f"last run of {wf} FAILED")
+        # 4. is a slot overdue?
+        g = Guardian().run(None, ctx)
+        if not g.ok: problems.append("a video slot is late: " + "; ".join(g.notes))
+        # 5. queue health
+        ready = sum(1 for v in st["videos"].values() if v["status"] in ("waiting","approved") and v.get("format","abc") not in __import__("bot").HOLD_FORMATS)
+        if ready <= 5: problems.append(f"only {ready} videos ready: render more")
+        # 6. do the agents themselves work?
+        lg = ROOT/"team"/"log.jsonl"
+        if lg.exists():
+            for l in lg.read_text().splitlines()[-30:]:
+                try: e = json.loads(l)
+                except Exception: continue
+                for r in e.get("report", []):
+                    if any("crashed" in x for x in r["notes"]): problems.append(f"agent {r['agent']} crashed: {r['notes'][0][:80]}")
+        # 7. loudness sample of the newest video
+        newest = max((ROOT/"queue").glob("*.mp4"), key=lambda p: p.stat().st_mtime, default=None)
+        if newest:
+            qc = QualityChecker().run(newest, ctx)
+            if not qc.ok: problems.append(f"{newest.name}: " + "; ".join(qc.notes))
+        lines = (["✅ Everything works."] if not problems else ["⚠️ Found:"] + [f"- {p}" for p in problems])
+        if fixed: lines += ["🔧 Fixed:"] + [f"- {x}" for x in fixed]
+        (ROOT/"team"/"boss_report.md").write_text("\n".join(lines + ["", "Checked: " + "; ".join(ok)]) + "\n")
+        return Result(not problems, lines, {"text": "\n".join(lines), "fixed": fixed, "problems": problems})

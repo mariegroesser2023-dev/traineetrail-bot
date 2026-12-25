@@ -161,6 +161,12 @@ def read_taps(state):
                     say(("Sending video " if text.startswith("send") else "Video ") + nn + (" in a minute." if text.startswith("send") else " is next at the next slot."))
                 else:
                     say("No waiting video with number " + nn + ". Send 'queue' to see the list.")
+            elif text in ("check", "boss", "health"):
+                try:
+                    from team.agents import Boss
+                    say("👔 " + Boss().run(None, {}).data["text"])
+                except Exception as e:
+                    say("Check failed: " + str(e)[:100])
             elif text in ("summary", "sum", "report"):
                 try:
                     from team.agents import Summarizer
@@ -174,7 +180,7 @@ def read_taps(state):
                     lines.append(d.strftime("%a %d.%m.") + ": " + " and ".join(f"{x:02d}:00" for x in h))
                 sent = [v["name"][:2] for v in state["videos"].values() if "posted" in v and dt.datetime.fromtimestamp(v["posted"], TZ).date() == today]
                 nw = sum(1 for v in state["videos"].values() if v["status"] in ("waiting", "approved") and v.get("format", "abc") not in HOLD_FORMATS)
-                say("📅 Agenda (Berlin time)\n" + "\n".join(lines) + "\n\nSent today: " + (", ".join(sent) or "none yet") + "\nVideos ready: " + str(nw) + ("\nNext pick: video " + state["pick"] if state.get("pick") else "") + "\n\nCommands: skip, skip 07, send 40, next 40, queue, agenda, summary")
+                say("📅 Agenda (Berlin time)\n" + "\n".join(lines) + "\n\nSent today: " + (", ".join(sent) or "none yet") + "\nVideos ready: " + str(nw) + ("\nNext pick: video " + state["pick"] if state.get("pick") else "") + "\n\nCommands: skip, skip 07, send 40, next 40, queue, agenda, summary, check")
             elif text in ("queue", "list"):
                 names = sorted(v["name"] for v in state["videos"].values() if v["status"] in ("waiting", "approved"))
                 say("Waiting:\n" + "\n".join(names) + "\n\nTo remove one: skip 07")
