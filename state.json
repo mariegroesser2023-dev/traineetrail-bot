@@ -542,6 +542,14 @@
    "status": "waiting",
    "decided": 1798242205.1770663,
    "format": "learn"
+  },
+  "5f0008ed4c207d29": {
+   "name": "36_genre_kpop.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@a21e817db1aee37f9763b17e9b5c9a9c92ee9024/queue/36_genre_kpop.mp4",
+   "caption": "Genre of the week: K-pop. Sing and dance at the same time \ud83d\udc83\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798242755.9433007,
+   "format": "learn"
   }
  },
  "pick": "40",
