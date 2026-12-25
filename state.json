@@ -306,9 +306,10 @@
    "name": "17_hold_the_g.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@8edbc249cf9240d40dcdfc276843556f44e1935a/queue/17_hold_the_g.mp4",
    "caption": "10-second challenge: hold the note G with me. How long can you hold it? \ud83c\udfa4\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "posted",
    "decided": 1798110664.0589018,
-   "format": "challenge"
+   "format": "challenge",
+   "posted": 1798218044.9577913
   },
   "4d87f8e77f59c9a9": {
    "name": "20_rhyme_win.mp4",
