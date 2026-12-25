@@ -1,7 +1,7 @@
 name: Boss
 on:
   schedule:
-    - cron: "30 */6 * * *"   # every 6 hours
+    - cron: "7 * * * *"   # every hour
   workflow_dispatch:
 permissions:
   actions: write
@@ -17,3 +17,6 @@ jobs:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python3 team/run_boss.py
+      - run: |
+          git config user.name jarvis && git config user.email jarvis@users.noreply.github.com
+          git add team && git commit -qm 'boss' && git pull -q --rebase -X theirs && git push -q || true

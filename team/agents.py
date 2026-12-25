@@ -271,7 +271,14 @@ class Boss(Agent):
         lost = [n for n in json.loads((ROOT/"rendered.json").read_text()) if n not in q and n + ".mp4" not in names] if (ROOT/"rendered.json").exists() else []
         if lost: problems.append("rendered but missing from queue (lost): " + ", ".join(lost[:6]))
         todo = sorted(f.stem for f in (ROOT/"stories").glob("*.json") if f.stem not in q and f.stem + ".mp4" not in names)
-        if todo: problems.append("stories without a video yet: " + ", ".join(todo[:12]))
+        bs = ROOT/"team"/"boss_state.json"; bstate = json.loads(bs.read_text()) if bs.exists() else {}
+        if todo:
+            act = self.gh("run", "list", "-w", "render.yml", "--json", "status", "-q", '[.[]|select(.status=="in_progress" or .status=="queued" or .status=="pending")]|length')
+            if act == "0" and time.time() - bstate.get("render_at", 0) > 3*3600:
+                if self.gh("workflow", "run", "render.yml", "-f", "count=6", "-f", "story=" + ",".join(todo[:6])) is not None:
+                    bstate["render_at"] = time.time(); bs.write_text(json.dumps(bstate)); fixed.append("started rendering: " + ", ".join(todo[:6]))
+            elif act is None or act != "0": ok.append("videos are being made")
+            else: problems.append("stories still without a video (render already tried): " + ", ".join(todo[:8]))
         # 3. last render / Jarvis liveness (needs gh)
         n = self.gh("run", "list", "-w", "jarvis.yml", "--json", "status", "-q", '[.[]|select(.status=="in_progress" or .status=="queued" or .status=="pending")]|length')
         if n is None: ok.append("(GitHub status not checked: no gh access here)")
@@ -301,6 +308,9 @@ class Boss(Agent):
         if newest:
             qc = QualityChecker().run(newest, ctx)
             if not qc.ok: problems.append(f"{newest.name}: " + "; ".join(qc.notes))
+        if problems:  # leave a note for Claude: say 'fix it' in the chat and it is handled
+            (ROOT/"team"/"inbox"/"boss_problems.md").write_text("TASK (Boss found, could not fix alone):\n" + "\n".join("- " + x for x in problems) + "\n")
+        elif (ROOT/"team"/"inbox"/"boss_problems.md").exists(): (ROOT/"team"/"inbox"/"boss_problems.md").unlink()
         lines = (["✅ Everything works."] if not problems else ["⚠️ Found:"] + [f"- {p}" for p in problems])
         if fixed: lines += ["🔧 Fixed:"] + [f"- {x}" for x in fixed]
         (ROOT/"team"/"boss_report.md").write_text("\n".join(lines + ["", "Checked: " + "; ".join(ok)]) + "\n")
