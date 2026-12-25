@@ -4,3 +4,4 @@ video_maker/*_tmp*
 video_maker/*_segs.txt
 video_maker/*_layer_*
 __pycache__/
+__pycache__/

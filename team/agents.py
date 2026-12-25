@@ -119,3 +119,103 @@ class Guardian(Agent):
             notes.append(f"slot {late[-1]:%H:%M} late -> alerted")
         if ready == 0: notes.append("no videos ready!")
         return Result(not late, notes or ["on time"])
+
+# ---------- more agents ----------
+def llm(prompt, max_tokens=900):
+    """Ask Claude through the API if ANTHROPIC_API_KEY is set, else return None."""
+    key = os.environ.get("ANTHROPIC_API_KEY")
+    if not key: return None
+    req = urllib.request.Request("https://api.anthropic.com/v1/messages", method="POST",
+        headers={"x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"},
+        data=json.dumps({"model": os.environ.get("TEAM_MODEL","claude-sonnet-5-5"), "max_tokens": max_tokens, "messages":[{"role":"user","content":prompt}]}).encode())
+    return json.load(urllib.request.urlopen(req, timeout=90))["content"][0]["text"].strip()
+
+def brief(name, text):
+    """No API key: leave a brief for Claude-in-chat to work through ('do the inbox')."""
+    (ROOT/"team"/"inbox"/f"{name}.md").write_text(text+"\n")
+
+class TrendScout(Agent):
+    name = "trend-scout"; job = "finds what is trending in singing/dance/rap short videos"; blocking = False
+    def run(self, _, ctx):
+        q = "List 5 currently trending short-video formats or challenges for singers, dancers and rappers (Reels/TikTok). For each: name, one-line idea, how TraineeTrail (training app: weekly plan, video feedback, audition prep, rap flow practice) could fit WITHOUT inventing features. Plain words."
+        a = llm(q)
+        if a is None: brief("trend-scout", "TASK: web-search this week's trends for singing/dance/rap Reels. " + q); return Result(True, ["brief left in team/inbox (no API key)"])
+        (ROOT/"team"/"trends.md").write_text(a+"\n"); return Result(True, ["trends.md written"])
+
+class FeedbackReader(Agent):
+    name = "feedback-reader"; job = "reads your Instagram numbers (stats.csv) and writes what to do more/less"; blocking = False
+    def run(self, _, ctx):
+        f = ROOT/"stats.csv"
+        if not f.exists():
+            f.write_text("video,format,set,views,likes,saves,comments,new_followers,avg_watch_s\n"); return Result(True, ["stats.csv created: add one line per posted video"])
+        rows = list(csv.DictReader(f.open()))
+        if not rows: return Result(True, ["stats.csv is empty"])
+        by = collections.defaultdict(list)
+        for r in rows:
+            try: by[r["format"]].append(int(r["views"]))
+            except Exception: pass
+        avg = {k: sum(v)/len(v) for k, v in by.items() if v}
+        best = sorted(avg, key=avg.get, reverse=True)
+        out = "# What the numbers say\n" + "\n".join(f"- {k}: {avg[k]:.0f} views on average ({len(by[k])} videos)" for k in best)
+        out += f"\n\n➡ Make MORE: {best[0]}" + (f". Make FEWER: {best[-1]}" if len(best) > 1 else "")
+        (ROOT/"team"/"feedback.md").write_text(out+"\n"); return Result(True, [f"best format: {best[0]}"])
+
+class HookTester(Agent):
+    name = "hook-tester"; job = "scores the opening line of every story; writes 5 better openings if it is weak"; blocking = False
+    def score(self, h):
+        w = h.split(); s = 0; notes = []
+        if len(w) <= 12: s += 1
+        else: notes.append("too long (max 12 words)")
+        if re.search(r"\b(you|your)\b|\?|\bstop\b|\bdon't\b|challenge|myth|\d", h, re.I): s += 1
+        else: notes.append("no pull (question, 'you', 'stop', challenge, myth)")
+        if not h.lower().startswith(("this video", "in this video", "hello", "hi ")): s += 1
+        else: notes.append("starts slow")
+        return s, notes
+    def run(self, story, ctx):
+        h = story.get("hook", "")
+        if not h: return Result(True, ["no hook"])
+        s, notes = self.score(h)
+        if s >= 3: return Result(True, [f"hook ok ({s}/3): {h}"])
+        a = llm(f"Weak hook for a short video: '{h}'. Topic: {story.get('question','')}. Write 5 stronger openers, max 12 words each, no invented claims. One per line.")
+        if a: (ROOT/"team"/"inbox"/f"hooks_{story.get('id','x')}.md").write_text(a+"\n")
+        else: brief("hooks_"+story.get("id","x"), f"TASK: write 5 stronger openers for story {story.get('id')}: '{h}'. Problems: {notes}")
+        return Result(True, [f"hook weak ({s}/3): {', '.join(notes)} -> new openers requested"])
+
+class ViewerTester(Agent):
+    name = "viewer-tester"; job = "a stranger's test: from stills + sound, can they say what the video is and what to do?"; blocking = False
+    def run(self, path, ctx):
+        out = ROOT/"team"/"inbox"/(Path(str(path)).stem+"_stills.jpg")
+        subprocess.run(["ffmpeg","-y","-v","error","-i",str(path),"-vf","fps=1/3,scale=270:-1,tile=6x2","-frames:v","1",str(out)])
+        brief("viewer-test_"+Path(str(path)).stem, f"TASK: look at {out.name} (muted). Say in one sentence what this video is and what the viewer should do. If you cannot, the video fails.")
+        return Result(True, ["contact sheet made, review requested"])
+
+class CaptionWriter(Agent):
+    name = "caption-writer"; job = "varied captions, a comment question and hashtags per format"; blocking = False
+    TAGS = {"challenge": "#vocalchallenge #singing #holdthenote #singer #voicetraining", "rhyme": "#rapchallenge #freestyle #rapper #flow #bars",
+            "myth": "#mythbusting #singingtips #voicetips #singer", "tip": "#singingtips #dancetips #practice #voicetraining",
+            "callout": "#singer #dancer #audition #kpoptrainee", "learn": "#kpop #genre #stagepresence #audition", "abc": "#singer #dancer #quiz"}
+    ASK = ["Comment your best one 👇", "Tag a friend who could do this 👇", "Did you manage it? Tell us below 👇", "Which one are you? Comment below 👇"]
+    def run(self, story, ctx):
+        n = sum(ord(c) for c in story.get("id", "x")) % len(self.ASK)
+        base = story.get("caption", "").split("👇")[0].rstrip()
+        cap = f"{base} {self.ASK[n]}\n\nTraineeTrail: coming soon.\n{self.TAGS.get(story.get('format'), '#singing #dance #rap')} #traineetrail"
+        return Result(True, ["caption ready"], {"caption": cap})
+
+class CommentHelper(Agent):
+    name = "comment-helper"; job = "drafts replies to your comments (you paste them into team/comments.txt, one per line)"; blocking = False
+    def run(self, _, ctx):
+        f = ROOT/"team"/"comments.txt"
+        if not f.exists() or not f.read_text().strip(): return Result(True, ["no comments to answer"])
+        txt = f.read_text()
+        a = llm("Write a short, friendly reply (max 12 words, emojis ok, no promises about the app launch date) to each comment, one per line, same order:\n" + txt)
+        if a is None: brief("comment-helper", "TASK: write short friendly replies to these comments:\n" + txt); return Result(True, ["brief left (no API key)"])
+        (ROOT/"team"/"replies.md").write_text(a+"\n"); return Result(True, ["replies.md written"])
+
+class SeriesPlanner(Agent):
+    name = "series-planner"; job = "plans the next 7 days so people learn what comes when"; blocking = False
+    PLAN = ["Mon: note challenge", "Tue: myth", "Wed: rap challenge", "Thu: tip", "Fri: dance or exercise challenge", "Sat: this-is-for-you", "Sun: genre of the week"]
+    def run(self, _, ctx):
+        q = collections.Counter(p.read_text().strip() for p in (ROOT/"queue").glob("*.fmt"))
+        txt = "# Weekly plan (one idea per day, same day = same type)\n" + "\n".join("- " + p for p in self.PLAN)
+        txt += "\n\nIn the queue now: " + ", ".join(f"{k} {v}" for k, v in q.items())
+        (ROOT/"team"/"plan.md").write_text(txt + "\n"); return Result(True, ["plan.md written"])

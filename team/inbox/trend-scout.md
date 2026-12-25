@@ -1,0 +1,1 @@
+TASK: web-search this week's trends for singing/dance/rap Reels. List 5 currently trending short-video formats or challenges for singers, dancers and rappers (Reels/TikTok). For each: name, one-line idea, how TraineeTrail (training app: weekly plan, video feedback, audition prep, rap flow practice) could fit WITHOUT inventing features. Plain words.
