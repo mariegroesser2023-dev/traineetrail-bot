@@ -169,9 +169,10 @@
    "name": "07_born_or_trained.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@1fb1c1013d79be895348b600e0292c78a791469a/queue/07_born_or_trained.mp4",
    "caption": "Myth: great singers are born. Fact: singing is a skill you can train \ud83c\udfa4\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "posted",
    "decided": 1798075194.0801253,
-   "format": "myth"
+   "format": "myth",
+   "posted": 1798192263.8199525
   },
   "e4859c3fd83bca17": {
    "name": "11_fast_rap.mp4",
