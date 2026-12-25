@@ -305,9 +305,11 @@ class Boss(Agent):
                     if any("crashed" in x for x in r["notes"]): problems.append(f"agent {r['agent']} crashed: {r['notes'][0][:80]}")
         # 7. loudness sample of the newest video
         newest = max((ROOT/"queue").glob("*.mp4"), key=lambda p: p.stat().st_mtime, default=None)
-        if newest:
+        import shutil
+        if newest and shutil.which("ffprobe"):
             qc = QualityChecker().run(newest, ctx)
             if not qc.ok: problems.append(f"{newest.name}: " + "; ".join(qc.notes))
+        elif newest: ok.append("(video quality not checked here: no ffmpeg)")
         if problems:  # leave a note for Claude: say 'fix it' in the chat and it is handled
             (ROOT/"team"/"inbox"/"boss_problems.md").write_text("TASK (Boss found, could not fix alone):\n" + "\n".join("- " + x for x in problems) + "\n")
         elif (ROOT/"team"/"inbox"/"boss_problems.md").exists(): (ROOT/"team"/"inbox"/"boss_problems.md").unlink()
