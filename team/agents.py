@@ -219,3 +219,27 @@ class SeriesPlanner(Agent):
         txt = "# Weekly plan (one idea per day, same day = same type)\n" + "\n".join("- " + p for p in self.PLAN)
         txt += "\n\nIn the queue now: " + ", ".join(f"{k} {v}" for k, v in q.items())
         (ROOT/"team"/"plan.md").write_text(txt + "\n"); return Result(True, ["plan.md written"])
+
+class Summarizer(Agent):
+    name = "summarizer"; job = "turns all the team's results into one short message for you"; blocking = False
+    def run(self, _, ctx):
+        import time
+        def rd(n, k=6):
+            f = ROOT/"team"/n
+            return [l.strip("-# ").strip() for l in f.read_text().splitlines() if l.strip()][:k] if f.exists() else []
+        st = json.loads((ROOT/"state.json").read_text()); now = time.time()
+        waiting = [v for v in st["videos"].values() if v["status"] in ("waiting","approved")]
+        sent = [v for v in st["videos"].values() if "posted" in v and v["posted"] > now - 7*86400]
+        liked = sum(1 for v in st["videos"].values() if v.get("liked") is True)
+        disliked = sum(1 for v in st["videos"].values() if v.get("liked") is False)
+        L = ["📋 Summary", f"• Videos sent in the last 7 days: {len(sent)}", f"• Videos ready: {len(waiting)}"]
+        if liked or disliked: L.append(f"• Your buttons: 👍 {liked}, 👎 {disliked}")
+        for title, n in (("Numbers", "feedback.md"), ("Plan", "plan.md"), ("Queue", "report.md")):
+            r = rd(n, 4)
+            if r: L.append(f"• {title}: " + " | ".join(r[1:] if n != "plan.md" else r[1:5]))
+        tasks = sorted(p.stem for p in (ROOT/"team"/"inbox").glob("*.md"))
+        if tasks: L.append(f"• Waiting for Claude ('do the inbox'): {len(tasks)} task(s)")
+        bad = [json.loads(l) for l in (ROOT/"team"/"log.jsonl").read_text().splitlines()[-20:] if l.strip()] if (ROOT/"team"/"log.jsonl").exists() else []
+        fails = [b["item"] for b in bad if not b["ok"]]
+        if fails: L.append("• ⚠️ Rejected by the team: " + ", ".join(fails[:3]))
+        return Result(True, ["summary ready"], {"text": "\n".join(L)})
