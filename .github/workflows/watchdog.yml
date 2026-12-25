@@ -1,0 +1,18 @@
+name: Watchdog
+on:
+  schedule:
+    - cron: "*/10 * * * *"   # every 10 min: if Jarvis is not running, start it
+  workflow_dispatch:
+permissions:
+  actions: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          n=$(gh run list -R "$GITHUB_REPOSITORY" -w jarvis.yml --json status -q '[.[]|select(.status=="in_progress" or .status=="queued" or .status=="pending")]|length')
+          echo "active Jarvis runs: $n"
+          if [ "$n" = "0" ]; then gh workflow run jarvis.yml -R "$GITHUB_REPOSITORY"; echo started; fi
