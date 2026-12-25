@@ -82,7 +82,21 @@ Learnings:\n{learn}\nExample:\n{json.dumps(ex)}\nAnswer with JSON only."""
             data=json.dumps({"model": os.environ.get("TEAM_MODEL","claude-sonnet-5-5"), "max_tokens": 1500, "messages":[{"role":"user","content":prompt}]}).encode())
         txt = json.load(urllib.request.urlopen(req, timeout=60))["content"][0]["text"]
         story = json.loads(txt[txt.index("{"):txt.rindex("}")+1])
-        r = FactChecker().run(story, ctx)
-        if not r.ok: return Result(False, ["draft rejected by fact-checker"] + r.notes)
+        for ag in (FactChecker(), SenseChecker()):
+            r = ag.run(story, ctx)
+            if not r.ok: return Result(False, [f"draft rejected by {ag.name}"] + r.notes)
         (ROOT/"stories"/f"{story['id']}.json").write_text(json.dumps(story, indent=1))
         return Result(True, [f"wrote {story['id']}"])
+
+class SenseChecker(Agent):
+    name = "sense-checker"; job = "asks: would a real person do/say this in this situation? (needs ANTHROPIC_API_KEY, otherwise skipped)"; blocking = False
+    def run(self, story, ctx):
+        key = os.environ.get("ANTHROPIC_API_KEY")
+        if not key: return Result(True, ["no API key - checked by Claude in chat instead"])
+        txt = json.dumps({k: story.get(k) for k in ("hook","question","options","answer","explain","reveal","rows")}, ensure_ascii=False)
+        req = urllib.request.Request("https://api.anthropic.com/v1/messages", method="POST",
+            headers={"x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"},
+            data=json.dumps({"model": os.environ.get("TEAM_MODEL","claude-sonnet-5-5"), "max_tokens": 200, "messages":[{"role":"user","content":
+              "Short social video for singers/dancers/rappers. Does every line make real-life sense (would a real person say or do this in this situation)? Is the right answer really right? Answer 'OK' or 'PROBLEM: <one sentence>'.\n"+txt}]}).encode())
+        a = json.load(urllib.request.urlopen(req, timeout=60))["content"][0]["text"].strip()
+        return Result(a.upper().startswith("OK"), [a])
