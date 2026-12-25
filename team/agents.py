@@ -100,3 +100,22 @@ class SenseChecker(Agent):
               "Short social video for singers/dancers/rappers. Does every line make real-life sense (would a real person say or do this in this situation)? Is the right answer really right? Answer 'OK' or 'PROBLEM: <one sentence>'.\n"+txt}]}).encode())
         a = json.load(urllib.request.urlopen(req, timeout=60))["content"][0]["text"].strip()
         return Result(a.upper().startswith("OK"), [a])
+
+class Guardian(Agent):
+    name = "guardian"; job = "makes sure the videos arrive on time: restarts Jarvis, tells you if a slot is late"; blocking = False
+    def run(self, _, ctx):
+        import time, datetime as dt, bot
+        st = json.loads((ROOT/"state.json").read_text()); now = time.time(); notes = []
+        times = [v["posted"] for v in st["videos"].values() if "posted" in v]
+        today = dt.datetime.now(bot.TZ)
+        slots = [dt.datetime.combine(today.date(), dt.time(h), bot.TZ) for h in bot.slot_hours(today.date())]
+        late = [s for s in slots if now - s.timestamp() > 15*60 and not any(t >= s.timestamp() - 3600 for t in times if True) and bot.posted_today(now, times) < bot.MAX_PER_DAY]
+        ready = sum(1 for v in st["videos"].values() if v["status"] in ("waiting","approved") and v.get("format","abc") not in bot.HOLD_FORMATS)
+        if late and ready:
+            key = late[-1].strftime("%Y-%m-%d %H")
+            if st.get("late_alert") != key:
+                bot.tg("sendMessage", chat_id=os.environ["TELEGRAM_CHAT_ID"], text=f"⚠️ The {late[-1]:%H:%M} video is late. I'm restarting Jarvis, it should arrive in a few minutes.")
+                st["late_alert"] = key; (ROOT/"state.json").write_text(json.dumps(st, indent=1))
+            notes.append(f"slot {late[-1]:%H:%M} late -> alerted")
+        if ready == 0: notes.append("no videos ready!")
+        return Result(not late, notes or ["on time"])
