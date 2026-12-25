@@ -161,7 +161,7 @@
    "name": "22_dance_challenge.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@ad3c87567dfaf80bbbc43451c22b98f92d0b8a9c/queue/22_dance_challenge.mp4",
    "caption": "10-second dance challenge: dance to the beat without stopping. Can you do it? \ud83d\udc83\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "skipped",
    "decided": 1798074887.9437847,
    "format": "challenge"
   },
@@ -338,7 +338,7 @@
    "name": "20_rhyme_win.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@4d0c48be444869050382bcf39dfa13db6c89f28e/queue/20_rhyme_win.mp4",
    "caption": "Rap rhyme challenge: rhyme every word on the beat. One rhyme or five, anything works \ud83d\ude0e Comment your best one \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "skipped",
    "decided": 1798141731.7514718,
    "format": "rhyme"
   },
@@ -492,6 +492,14 @@
    "caption": "\ud83c\udf84 Christmas rap challenge! Rap a line that ends with the written word, on the beat. Comment your best line \ud83d\udc47 Merry Christmas!\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
    "status": "waiting",
    "decided": 1798196668.1018035,
+   "format": "rhyme"
+  },
+  "c675d0cc623fcd6d": {
+   "name": "20_rhyme_win.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@2a6d3fbac8b7eb2d8be4753d83721b82b14f7fac/queue/20_rhyme_win.mp4",
+   "caption": "Rap challenge! Rap a line that ends with the written word, on the beat. Comment your best line \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798198128.797854,
    "format": "rhyme"
   }
  }
