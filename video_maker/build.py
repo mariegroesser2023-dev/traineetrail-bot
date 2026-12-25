@@ -180,7 +180,7 @@ with sync_playwright() as p:
         segs=[f"{TAG}_seg_{k:03d}.mp4" for k in range((N+CH-1)//CH)]
         if all(os.path.exists(x) for x in segs):
             open(f"{TAG}_segs.txt","w").write("".join(f"file '{x}'\n" for x in segs))
-            subprocess.run(["ffmpeg","-y","-v","error","-f","concat","-i",f"{TAG}_segs.txt","-i",f"{TAG}_mix.wav","-c:v","copy","-c:a","aac","-b:a","192k","-shortest","-movflags","+faststart",f"{TAG}_tmp.mp4"],check=True)
+            subprocess.run(["ffmpeg","-y","-v","error","-f","concat","-i",f"{TAG}_segs.txt","-i",f"{TAG}_mix.wav","-c:v","copy","-af","loudnorm=I=-14:TP=-1.5:LRA=11","-c:a","aac","-b:a","192k","-shortest","-movflags","+faststart",f"{TAG}_tmp.mp4"],check=True)
             os.makedirs(OUTDIR,exist_ok=True);os.replace(f"{TAG}_tmp.mp4",f"{OUTDIR}/{TAG}.mp4");print("FINISHED")
         else: print("progress",sum(os.path.exists(x) for x in segs),"of",len(segs))
     if errs: print(errs)
