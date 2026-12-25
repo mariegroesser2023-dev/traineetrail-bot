@@ -1,0 +1,31 @@
+{
+ "id": "40_rhyme_xmas",
+ "format": "rhyme",
+ "sting": "none",
+ "options": [],
+ "labels": [],
+ "answer": null,
+ "cta": "",
+ "timer_label": "",
+ "melody": [[64,0.45],[67,0.45],[71,0.5]],
+ "bpm_q": 76,
+ "bpm_app": 96,
+ "pitch_line": "TraineeTrail has rap flow practice on a beat. Coming soon.",
+ "style": "pop",
+ "set": "bedroom",
+ "hook": "Christmas rhyme challenge. Rhyme every word on the beat.",
+ "question": "Christmas rhymes. Any rhyme works.",
+ "rows": [
+  {"w":"snow","r":["glow","flow","go"]},
+  {"w":"tree","r":["free","me"]},
+  {"w":"gift","r":["lift","shift","swift"]},
+  {"w":"bells","r":["tells"]}
+ ],
+ "reveal": "Merry Christmas!",
+ "groove": "pop",
+ "bpm_game": 88,
+ "key": 62,
+ "cam": "orbit",
+ "look": {"top": "#d62828", "pants": "#22223b", "hair": "#3a2410"},
+ "caption": "🎄 Christmas rhyme challenge! Rhyme every word on the beat. One rhyme or five, anything works. Comment your best one 👇 Merry Christmas!"
+}
