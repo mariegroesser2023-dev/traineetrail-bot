@@ -526,6 +526,14 @@
    "status": "waiting",
    "decided": 1798205972.3202658,
    "format": "rhyme"
+  },
+  "fef0c69b68b6633b": {
+   "name": "34_genre_rnb.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@7fb076be3df9882a7bc657eea8bb6d9370add218/queue/34_genre_rnb.mp4",
+   "caption": "Genre of the week: R&B. Try the tip and tell me how it felt \ud83c\udfa4\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798241898.5163252,
+   "format": "learn"
   }
  },
  "pick": "40",
