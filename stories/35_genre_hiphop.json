@@ -24,22 +24,22 @@
  "options": [],
  "labels": [],
  "tag2": {
-  "text": "💡 Why",
+  "text": "\ud83d\udca1 Why",
   "color": "#ffd166"
  },
  "tag3": {
-  "text": "🎯 Try this",
+  "text": "\ud83c\udfaf Try this",
   "color": "#3ee67a"
  },
  "set": "street",
  "hook": "Genre of the week: hip hop.",
  "tag0": {
-  "text": "🎵 GENRE",
+  "text": "\ud83c\udfb5 GENRE",
   "color": "#4fc3ff"
  },
  "question": "Rhythm first. The beat is your boss.",
  "explain": "Rappers choose where every word lands on the beat. Flow means your words ride the rhythm.",
- "reveal": "Try this today: say your name on every second beat, four times in a row.",
+ "reveal": "Try this today: say any word on every second beat, four times in a row.",
  "pitch_line": "TraineeTrail has a genre of the week to explore. Coming soon.",
  "style": "rap",
  "groove": "rap",
@@ -50,5 +50,5 @@
   "pants": "#22223b",
   "hair": "#111111"
  },
- "caption": "Genre of the week: hip hop. Flow means riding the beat 🎤"
+ "caption": "Genre of the week: hip hop. Flow means riding the beat \ud83c\udfa4"
 }
