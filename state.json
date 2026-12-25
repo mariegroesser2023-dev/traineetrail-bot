@@ -363,8 +363,9 @@
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@20007830e02e15c6298a56df245ec0988041ffa3/queue/40_rhyme_xmas.mp4",
    "caption": "\ud83c\udf84 Christmas rhyme challenge! Rhyme every word on the beat. One rhyme or five, anything works. Comment your best one \ud83d\udc47 Merry Christmas!\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
    "status": "waiting",
-   "decided": 1798187066.9823313,
+   "decided": 0,
    "format": "rhyme"
   }
- }
+ },
+ "force_send": true
 }
