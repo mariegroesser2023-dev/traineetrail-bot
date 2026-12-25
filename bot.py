@@ -173,6 +173,23 @@ def read_taps(state):
                     say("👔 " + Boss().run(None, {}).data["text"])
                 except Exception as e:
                     say("Check failed: " + str(e)[:100])
+            elif text.startswith("stats"):  # "stats followers 52 views 1300 likes 40"
+                nums = {k: int(v) for k, v in re.findall(r"(followers|views|likes|saves|comments)\D{0,3}(\d+)", text)}
+                nums.update({k: int(v) for v, k in re.findall(r"(\d+)\s*(followers|views|likes|saves|comments)", text)})
+                if nums:
+                    day = str(dt.datetime.now(TZ).date()); acc = state.setdefault("account", [])
+                    if acc and acc[-1]["date"] == day: acc[-1].update(nums)
+                    else: acc.append({"date": day, **nums})
+                    from team.agents import account_line
+                    say("Saved. " + account_line(state))
+                else: say("Send numbers like this: followers 52 views 1300 likes 40 saves 9")
+            elif text.startswith("done") or text in ("launch", "app", "launch list"):
+                from team.agents import launch_text, LAUNCH
+                nn = [int(x) for x in re.findall(r"\d+", text)]
+                if text.startswith("done"):
+                    state.setdefault("launch_done", []); state["launch_done"] = sorted(set(state["launch_done"]) | {n for n in nn if any(n == i for i, _, _ in LAUNCH)})
+                    say("Nice! 🎉\n\n" + launch_text(state, True))
+                else: say("🚀 Getting the app started\n\n" + launch_text(state))
             elif text in ("morning", "today", "secretary"):
                 try:
                     from team.agents import Secretary
@@ -192,9 +209,9 @@ def read_taps(state):
                     lines.append(d.strftime("%a %d.%m.") + ": " + " and ".join(f"{x:02d}:00" for x in h))
                 sent = [v["name"][:2] for v in state["videos"].values() if "posted" in v and dt.datetime.fromtimestamp(v["posted"], TZ).date() == today]
                 nw = sum(1 for v in state["videos"].values() if v["status"] in ("waiting", "approved") and v.get("format", "abc") not in HOLD_FORMATS)
-                say("📅 Agenda (Berlin time)\n" + "\n".join(lines) + "\n\nSent today: " + (", ".join(sent) or "none yet") + "\nVideos ready: " + str(nw) + ("\nNext pick: video " + state["pick"] if state.get("pick") else "") + "\n\nCommands: skip, skip 07, send 40, next 40, queue, agenda, summary, check")
+                say("📅 Agenda (Berlin time)\n" + "\n".join(lines) + "\n\nSent today: " + (", ".join(sent) or "none yet") + "\nVideos ready: " + str(nw) + ("\nNext pick: video " + state["pick"] if state.get("pick") else "") + "\n\nCommands: skip, skip 07, send 40, next 40, queue, agenda, summary, check, launch, done 3, stats followers 52 views 1300")
             elif text == "help":
-                say("You can just write normally, for example:\n• send me the christmas video\n• skip the last one\n• when is the next video?\n• what is coming?\n• is everything working?\n• give me a summary\n\nShort words also work: skip 07, send 40, next 40, queue, agenda, summary, check")
+                say("You can just write normally, for example:\n• send me the christmas video\n• skip the last one\n• when is the next video?\n• what is coming?\n• is everything working?\n• give me a summary\n\nShort words also work: skip 07, send 40, next 40, queue, agenda, summary, check, launch, done 3, stats followers 52 views 1300")
             elif text in ("queue", "list"):
                 names = sorted(v["name"] for v in state["videos"].values() if v["status"] in ("waiting", "approved"))
                 say("Waiting:\n" + "\n".join(names) + "\n\nTo remove one: skip 07")

@@ -364,6 +364,57 @@ class Secretary(Agent):
         if inbox.exists(): att.append("The Boss found a problem: write 'fix it' to Claude.")
         if today.weekday() == 0: att.append("Monday: send Claude your Instagram numbers (views, likes, saves) so the team can learn from them.")
         if att: L += ["", "⚠️ Needs you"] + ["• " + a for a in att]
+        L += ["", "📈 Your account", account_line(state)]
+        acc = state.get("account", [])
+        if not acc or (today - dt.date.fromisoformat(acc[-1]["date"])).days >= 7: L.append("➡ Send me your numbers today (followers, views, likes, saves from Instagram) so I can show the trend.")
+        open_t = [x for x in LAUNCH if x[0] not in set(state.get("launch_done", []))][:2]
+        if open_t:
+            L += ["", "🚀 Getting the app started (next steps)"] + [f"• {i}. {t} [{who}]" for i, t, who in open_t] + ["Done one? Write 'done 3'. Full list: 'launch'."]
+        L += ["", "💡 Idea of the day", IDEAS[doy % len(IDEAS)]]
+        if today.weekday() == 0: L += ["", "🗓 This week: " + " | ".join(SeriesPlanner.PLAN[:7])]
         L += ["", "🎤 Warm-up of the day", WARMUPS[doy % len(WARMUPS)], "", "💃 Move of the day", MOVES[doy % len(MOVES)],
               "", f"🎶 Rhyme of the day: {RHYMES[doy % len(RHYMES)][0]} → {RHYMES[doy % len(RHYMES)][1]}", "", "🎯 Your mini challenge", MINI[doy % len(MINI)], "", "😄 " + JOKES[doy % len(JOKES)]]
         return Result(True, ["morning message ready"], {"text": "\n".join(L)})
+
+
+LAUNCH = [  # app launch checklist: (id, task, who)
+ (1, "Check the name TraineeTrail: search the app stores, Instagram, TikTok and a trademark search for the same or similar names.", "you"),
+ (2, "Get the Instagram handle traineetrail (done) and the same name on TikTok and YouTube so nobody takes it.", "you"),
+ (3, "Fix the failing 'Build Android app' run on GitHub so the app builds again. Tell Claude: 'fix the app build'.", "Claude"),
+ (4, "Test the app yourself for one week: go through weekly plan, video feedback and audition prep. Write down everything that is confusing.", "you"),
+ (5, "Find 5 beta testers (friends who sing, dance or rap) and let them try it. Ask what they liked and what confused them.", "you"),
+ (6, "Write a short privacy policy and terms. Needed for every app store, especially because the app records videos of people. Claude can draft it; a parent or adult should read it.", "Claude + adult"),
+ (7, "Make a landing page with a waitlist (email or Telegram) and put the link in the Instagram bio, so 'coming soon' videos lead somewhere.", "Claude"),
+ (8, "Make the store listing: name, 5 screenshots, a short description, the icon (the triangle with star is ready).", "Claude"),
+ (9, "Google Play needs a developer account (one-time fee) and Apple needs a yearly paid one. Both need an adult (18+), so ask a parent or guardian.", "adult"),
+ (10, "Pick a launch date and tell your followers in 3 videos before it. Claude will plan the countdown series.", "you + Claude"),
+]
+IDEAS = [
+ "Add the waitlist link to your bio. Right now people who like the videos have nowhere to go.",
+ "Make a 'building TraineeTrail' series: real clips of you testing the app. People like seeing something being built (only show real things).",
+ "Ask followers in your Stories which challenge they want next (polls work in Stories).",
+ "Pin your best challenge video to your profile so new visitors see it first.",
+ "Reply to every comment in the first hour after posting. Replies help reach.",
+ "Do a 7-day challenge series: same challenge each day, a little harder. People come back to see day 2, 3, 4.",
+ "Ask 3 followers to send a video of themselves doing the challenge, and feature it (with their ok).",
+ "Post a 'what is TraineeTrail?' video that shows only real screens from the app once the beta works.",
+ "Put the same hook sentence in the first frame, the caption and the voice. Repeating it helps people remember it.",
+ "Look at your 3 best videos by saves, not views. Saves mean 'I want to do this later': make more like those.",
+ "Add 'Part 2' videos: if a challenge did well, make the next level of it.",
+ "Collect all questions from comments and answer them in one video.",
+]
+def account_line(state):
+    acc = state.get("account", [])
+    if not acc: return "No numbers yet. Send e.g. 'followers 52 views 1300 likes 40'."
+    last = acc[-1]; prev = next((a for a in reversed(acc[:-1]) if a["date"] < last["date"]), None)
+    parts = []
+    for k in ("followers", "views", "likes", "saves", "comments"):
+        if k in last:
+            d = f" ({last[k]-prev[k]:+d} since {prev['date']})" if prev and k in prev else ""
+            parts.append(f"{k} {last[k]}{d}")
+    return f"Latest ({last['date']}): " + ", ".join(parts)
+
+def launch_text(state, only_open=False):
+    done = set(state.get("launch_done", []))
+    rows = [f"{'✅' if i in done else '⬜'} {i}. {t} [{who}]" for i, t, who in LAUNCH if not (only_open and i in done)]
+    return "\n".join(rows) if rows else "All launch tasks done! 🎉"
