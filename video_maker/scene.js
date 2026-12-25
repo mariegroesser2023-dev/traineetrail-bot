@@ -212,7 +212,7 @@ function draw(T){let a=0,i=0;while(i<D.length-1&&T>=a+D[i]){a+=D[i];i++}const t=
  if(i==2&&['abc','challenge'].includes(STORY.format||'abc')){const ch=STORY.format=='challenge',tot=ch?10:3,off=ch?1.3:0,rem=cl(tot-(t-off),0,tot),left=Math.ceil(rem);if(t>=off&&t<off+tot+.05){g.save();g.translate(540,1160);g.beginPath();g.arc(0,0,150,0,TAU);g.fillStyle='rgba(11,7,20,.85)';g.fill();g.lineWidth=20;g.strokeStyle='#ff3b4e';g.beginPath();g.arc(0,0,150,-Math.PI/2,-Math.PI/2+TAU*rem/tot);g.stroke();T2(String(Math.max(left,1)),0,8,170,'#fff');g.restore()}
   if(ch){pill(STORY.tag2?STORY.tag2.text:'♪ Hold middle C · "ahh"',540,'#4fc3ff')}pill((ch?'':'💬 ')+(STORY.timer_label||'comment A, B or C'),1390,'#fff')}
  if(i==3&&STORY.answer!=null)pill(OPTS_()[STORY.answer],540,'#3ee67a');
- if(i>=4&&i<=6){g.fillStyle='rgba(10,5,22,.55)';g.fillRect(0,0,W,H);g.save();g.translate(0,20);phone(i==4?t:t+.4,i-4);g.restore()}
+ if(i>=4&&i<=6){g.fillStyle='rgba(10,5,22,.55)';g.fillRect(0,0,W,H);g.save();const z4=1+.025*Math.min(t/3,1);g.translate(540,960);g.scale(z4,z4);g.translate(-540,-960+20+Math.sin(T*2.2)*7);phone(i==4?t:t+.4,i-4);g.restore()}
  if(i==7){g.fillStyle=`rgba(10,5,22,${.4*ease(t/.4)})`;g.fillRect(0,0,W,H);pill(APPNAME||'new training app',620,'#F9B8D6');T2('sing · dance · rap',540,730,56,'#fff');pill('+ follow',850,'#ffe14d')}
  subt(CAPS[i],t);if(ABC)T2('animated story',40,130,28,'rgba(255,255,255,.7)','left')}
 function frame(T){draw(T);return out.toDataURL('image/jpeg',.93).split(',')[1]}
