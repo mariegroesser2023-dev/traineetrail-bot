@@ -317,3 +317,53 @@ class Boss(Agent):
         if fixed: lines += ["🔧 Fixed:"] + [f"- {x}" for x in fixed]
         (ROOT/"team"/"boss_report.md").write_text("\n".join(lines + ["", "Checked: " + "; ".join(ok)]) + "\n")
         return Result(not problems, lines, {"text": "\n".join(lines), "fixed": fixed, "problems": problems})
+
+WARMUPS = ["Lip trills: blow air through relaxed lips and glide up and down for 1 minute.", "Humming sirens: hum from your lowest to your highest comfortable note and back, 5 times.",
+ "Straw breathing: breathe in for 4 counts, out through pursed lips for 8 counts, 5 times.", "Yawn-sigh: yawn wide, then sigh down from a high to a low note, 5 times.",
+ "Tongue twister: say 'red lorry, yellow lorry' 5 times, faster each time but clear.", "Five-note scale on 'ma': up and down, one half step higher each round, 4 rounds.",
+ "Jaw release: gently massage your jaw, then sing 'ah' on one easy note for 10 seconds."]
+RHYMES = [("light", "night, fight, bright"), ("flow", "go, show, glow"), ("fire", "higher, wire, desire"), ("dream", "team, beam, seem"), ("beat", "feet, heat, street"),
+ ("stage", "page, age, cage"), ("mind", "find, kind, behind"), ("day", "play, way, say"), ("time", "rhyme, climb, prime")]
+MOVES = ["Step-touch: step right, touch left foot next to it, then switch. 8 counts on a steady beat.", "Body roll: slowly roll from your chest down to your hips, 4 counts, then back up.",
+ "Arm waves: let your arms ripple like a wave from one hand to the other, 8 counts.", "Freeze on 4: move for 3 counts, then hold a strong pose on count 4, 8 times.",
+ "Grapevine: step right, cross left behind, step right, tap left. Then go left.", "Shoulder isolations: only the shoulders move, up-down, 8 counts, then forward-back.", "Spin practice: slow quarter turns on the ball of your foot, 4 each direction."]
+MINI = ["Record yourself for 15 seconds singing anything. Do not delete it. Compare it with next week's.", "Write 4 lines about your day and end each one with a word that rhymes.",
+ "Sing your favourite song once at half speed. Listen for every breath.", "Stand in front of a mirror and introduce yourself in 10 seconds, like at an audition.",
+ "Dance for one whole song without stopping, even if it feels silly.", "Pick one thing you did badly last time and practise only that for 5 minutes."]
+JOKES = ["Why did the singer bring a ladder? To reach the high notes.", "What do you call a dancer who never loses? A real step ahead.", "Why was the rapper cold? Too many freezing bars.",
+ "Why did the microphone go to school? To be more well-spoken."]
+
+class Secretary(Agent):
+    name = "secretary"; job = "the morning message: what to post when, what needs attention, plus something fun"; blocking = False
+    def run(self, state, ctx):
+        import time, datetime as dt, bot
+        now = dt.datetime.now(bot.TZ); today = now.date(); doy = today.toordinal()
+        vids = list(state["videos"].values())
+        slots = bot.slot_hours(today)
+        sent = sorted((v for v in vids if "posted" in v and dt.datetime.fromtimestamp(v["posted"], bot.TZ).date() == today), key=lambda v: v["posted"])
+        ok_status = ("approved", "waiting")
+        ready = sorted((v for v in vids if v["status"] in ok_status and v.get("format", "abc") not in bot.HOLD_FORMATS), key=lambda v: (v.get("decided", 0), v["name"]))
+        posted = sorted((v for v in vids if "posted" in v), key=lambda v: v["posted"]); plan = []
+        pool = list(ready)
+        for _ in range(max(0, len(slots) - len(sent))):
+            if not pool: break
+            c = bot.choose(pool, posted); plan.append(c); pool.remove(c); posted = posted + [dict(c, posted=time.time())]
+        fmt = lambda v: f"{v['name'][:2]} {v['name'][3:-4].replace('_', ' ')} ({v.get('format', 'abc')})"
+        L = [f"☀️ Good morning! {today:%A, %d %B}", ""]
+        if slots[0] == 10: L.append("Today is a free day: videos come a bit later.")
+        L.append("🎬 Today's videos")
+        todo = slots[len(sent):] if len(sent) < len(slots) else []
+        for h, v in zip(slots[:len(sent)], sent): L.append(f"• {h:02d}:00 sent: {fmt(v)}")
+        for h, v in zip(todo, plan): L.append(f"• {h:02d}:00 planned: {fmt(v)}")
+        if len(plan) < len(todo): L.append("• ⚠️ not enough videos for every slot!")
+        L.append("(The plan can change if you skip one.)")
+        L += ["", f"📦 {len(ready)} videos ready (about {len(ready)//2} days)"]
+        att = []
+        if len(ready) <= 7: att.append("Queue is getting short: tell Claude to make more videos.")
+        inbox = ROOT/"team"/"inbox"/"boss_problems.md"
+        if inbox.exists(): att.append("The Boss found a problem: write 'fix it' to Claude.")
+        if today.weekday() == 0: att.append("Monday: send Claude your Instagram numbers (views, likes, saves) so the team can learn from them.")
+        if att: L += ["", "⚠️ Needs you"] + ["• " + a for a in att]
+        L += ["", "🎤 Warm-up of the day", WARMUPS[doy % len(WARMUPS)], "", "💃 Move of the day", MOVES[doy % len(MOVES)],
+              "", f"🎶 Rhyme of the day: {RHYMES[doy % len(RHYMES)][0]} → {RHYMES[doy % len(RHYMES)][1]}", "", "🎯 Your mini challenge", MINI[doy % len(MINI)], "", "😄 " + JOKES[doy % len(JOKES)]]
+        return Result(True, ["morning message ready"], {"text": "\n".join(L)})

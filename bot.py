@@ -173,6 +173,12 @@ def read_taps(state):
                     say("👔 " + Boss().run(None, {}).data["text"])
                 except Exception as e:
                     say("Check failed: " + str(e)[:100])
+            elif text in ("morning", "today", "secretary"):
+                try:
+                    from team.agents import Secretary
+                    say(Secretary().run(state, {}).data["text"])
+                except Exception as e:
+                    say("Morning message failed: " + str(e)[:100])
             elif text in ("summary", "sum", "report"):
                 try:
                     from team.agents import Summarizer
@@ -217,6 +223,17 @@ def read_taps(state):
             pass  # old taps can't be answered any more, the decision still counts
     save(state)
 
+def choose(ready, posted):
+    """Which waiting video goes next: other format AND other location than the last one, a challenge in every 3rd video."""
+    last = posted[-1] if posted else None
+    fresh = [v for v in ready if not last or (v.get("format", "abc") != last.get("format", "abc") and vset(v) != vset(last))]
+    different = [v for v in ready if not last or v.get("format", "abc") != last.get("format", "abc")]
+    other_place = [v for v in ready if not last or vset(v) != vset(last)]
+    pool = fresh or different or other_place or ready
+    if len(posted) >= 2 and not any(v.get("format") in CHALLENGE for v in posted[-2:]):
+        pool = [v for v in pool if v.get("format") in CHALLENGE] or pool
+    return pool[0]
+
 def post_next(state):
     now = time.time()
     times = [v["posted"] for v in state["videos"].values() if "posted" in v]
@@ -228,16 +245,7 @@ def post_next(state):
     pk = state.get("pick"); ready = [v for v in ready if v.get("format", "abc") not in HOLD_FORMATS or (pk and v["name"].startswith(pk))]  # weaker formats stay on hold
     if not ready:
         return
-    last = max((v for v in state["videos"].values() if "posted" in v), key=lambda v: v["posted"], default=None)
-    # never two videos of the same format in a row, if another format is waiting
-    fresh = [v for v in ready if not last or (v.get("format", "abc") != last.get("format", "abc") and vset(v) != vset(last))]
-    different = [v for v in ready if not last or v.get("format", "abc") != last.get("format", "abc")]
-    other_place = [v for v in ready if not last or vset(v) != vset(last)]
-    pool = fresh or different or other_place or ready
-    posted_sorted = sorted((v for v in state["videos"].values() if "posted" in v), key=lambda v: v["posted"])[-2:]
-    if len(posted_sorted) == 2 and not any(v.get("format") in CHALLENGE for v in posted_sorted):  # a challenge in every 3rd video
-        pool = [v for v in pool if v.get("format") in CHALLENGE] or pool
-    video = pool[0]
+    video = choose(ready, sorted((v for v in state["videos"].values() if "posted" in v), key=lambda v: v["posted"]))
     pick = state.pop("pick", None)
     if pick:
         chosen = [v for v in state["videos"].values() if v["name"].startswith(pick) and v["status"] in ("waiting", "approved")]
@@ -301,6 +309,19 @@ def run():
     send_new(state)
     post_next(state)
     collect_stats(state)
+    morning(state)
+
+def morning(state):
+    """The secretary: one message every morning at 07:30 Berlin time."""
+    n = dt.datetime.now(TZ)
+    if n.hour * 60 + n.minute < 7 * 60 + 30 or state.get("secretary_day") == str(n.date()) or os.environ.get("JARVIS_ANYTIME"):
+        return
+    try:
+        from team.agents import Secretary
+        say(Secretary().run(state, {}).data["text"])
+        state["secretary_day"] = str(n.date()); save(state)
+    except Exception as e:
+        print("secretary failed:", e, flush=True)
 
 if __name__ == "__main__":
     run()

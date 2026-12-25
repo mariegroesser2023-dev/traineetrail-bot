@@ -16,7 +16,7 @@ def find_video(t, videos):
 def interpret(text, videos=()):
     t = text.lower().strip()
     if not t: return None
-    if re.match(r"^((skip|send|next)( \d{1,2})*|queue|list|agenda|plan|schedule|summary|sum|report|check|boss|health|help)$", t): return t  # exact commands still work
+    if re.match(r"^((skip|send|next)( \d{1,2})*|morning|today|queue|list|agenda|plan|schedule|summary|sum|report|check|boss|health|help)$", t): return t  # exact commands still work
     if _has(t, "help", "what can you", "commands", "hilfe"): return "help"
     if _has(t, "send", "give me", "i want", "i need", "post", "schick", "gib mir") and not _has(t, "don't", "do not"):
         n = find_video(t, videos)
@@ -24,6 +24,7 @@ def interpret(text, videos=()):
     if _has(t, "skip", "bad", "remove", "delete", "don't like", "do not like", "dont like", "bad video", "not good", "boring", "wrong", "weg", "ersetz", "replace", "another", "different one", "new one"):
         n = find_video(t, videos); return "skip " + n if n else "skip"
     if _has(t, "queue", "waiting", "how many", "what videos", "which videos", "what's coming", "whats coming", "what is coming", "list"): return "queue"
+    if _has(t, "what do i have today", "what's today", "whats today", "what is today", "morning message", "videos for today", "post today", "heute"): return "morning"
     if _has(t, "when", "what time", "schedule", "today", "tomorrow", "next video", "agenda", "wann", "heute", "morgen"): return "agenda"
     if _has(t, "summary", "summar", "sum up", "news", "update", "this week", "how is it going", "how's it going", "status", "zusammenfassung"): return "summary"
     if _has(t, "check", "working", "broken", "problem", "error", "everything ok", "all good", "alive", "running", "fix", "läuft"): return "check"
