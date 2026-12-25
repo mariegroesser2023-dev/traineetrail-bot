@@ -413,6 +413,14 @@
    "status": "waiting",
    "decided": 1798196532.4308095,
    "format": "abc"
+  },
+  "5d3cc34abb72b366": {
+   "name": "14_no_teacher.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@e431afa0d435053a885d5272a11a45caf6d80bfe/queue/14_no_teacher.mp4",
+   "caption": "No teacher nearby? TraineeTrail is made for you \ud83c\udfa4 Coming soon, follow!\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798196533.7551522,
+   "format": "callout"
   }
  }
 }
