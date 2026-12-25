@@ -362,7 +362,7 @@
    "name": "40_rhyme_xmas.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@20007830e02e15c6298a56df245ec0988041ffa3/queue/40_rhyme_xmas.mp4",
    "caption": "\ud83c\udf84 Christmas rhyme challenge! Rhyme every word on the beat. One rhyme or five, anything works. Comment your best one \ud83d\udc47 Merry Christmas!\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "skipped",
    "decided": 0,
    "format": "rhyme"
   },
@@ -485,6 +485,14 @@
    "status": "waiting",
    "decided": 1798196544.7040584,
    "format": "myth"
+  },
+  "15030f539769c8de": {
+   "name": "40_rhyme_xmas.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@78432f9d8c06ff90b319249690e2235c00f4e64f/queue/40_rhyme_xmas.mp4",
+   "caption": "\ud83c\udf84 Christmas rap challenge! Rap a line that ends with the written word, on the beat. Comment your best line \ud83d\udc47 Merry Christmas!\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798196668.1018035,
+   "format": "rhyme"
   }
  }
 }
