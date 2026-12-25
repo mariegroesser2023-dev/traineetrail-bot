@@ -1,0 +1,31 @@
+"""Free-text understanding for Jarvis, no AI key needed: turns normal sentences into the exact commands bot.py knows.
+Returns a command string (e.g. 'skip 07', 'send 40', 'queue') or None."""
+import re
+SYN = {"christmas": "xmas", "xmas": "xmas", "weihnachten": "xmas", "note": "hold", "hold": "hold", "rap": "rhyme", "rhyme": "rhyme", "dance": "dance", "tanz": "dance",
+       "myth": "myth", "tip": "tip", "breath": "breath", "pitch": "pitch", "shy": "shy", "colour": "colours", "colors": "colours", "kpop": "kpop", "hiphop": "hiphop"}
+def _has(t, *words): return any(re.search(r"\b" + w, t) for w in words)
+def find_video(t, videos):
+    """number in the text, else a topic word that matches a waiting video's name."""
+    m = re.search(r"\b(\d{1,2})\b", t)
+    if m: return m.group(1).zfill(2)
+    keys = {SYN[w] for w in re.findall(r"[a-zäöü]+", t) if w in SYN}
+    for v in videos:
+        n = v["name"].lower()
+        if any(k in n for k in keys) and v["status"] in ("waiting", "approved"): return v["name"][:2]
+    return None
+def interpret(text, videos=()):
+    t = text.lower().strip()
+    if not t: return None
+    if re.match(r"^((skip|send|next)( \d{1,2})*|queue|list|agenda|plan|schedule|summary|sum|report|check|boss|health|help)$", t): return t  # exact commands still work
+    if _has(t, "help", "what can you", "commands", "hilfe"): return "help"
+    if _has(t, "send", "give me", "i want", "i need", "post", "schick", "gib mir") and not _has(t, "don't", "do not"):
+        n = find_video(t, videos)
+        if n: return ("send " if _has(t, "now", "right away", "immediately", "jetzt", "asap") else "next ") + n
+    if _has(t, "skip", "bad", "remove", "delete", "don't like", "do not like", "dont like", "bad video", "not good", "boring", "wrong", "weg", "ersetz", "replace", "another", "different one", "new one"):
+        n = find_video(t, videos); return "skip " + n if n else "skip"
+    if _has(t, "queue", "waiting", "how many", "what videos", "which videos", "what's coming", "whats coming", "what is coming", "list"): return "queue"
+    if _has(t, "when", "what time", "schedule", "today", "tomorrow", "next video", "agenda", "wann", "heute", "morgen"): return "agenda"
+    if _has(t, "summary", "summar", "sum up", "news", "update", "this week", "how is it going", "how's it going", "status", "zusammenfassung"): return "summary"
+    if _has(t, "check", "working", "broken", "problem", "error", "everything ok", "all good", "alive", "running", "fix", "läuft"): return "check"
+    if _has(t, "no video", "didn't get", "did not get", "didnt get", "nothing came", "late", "where is", "missing"): return "check"
+    return None

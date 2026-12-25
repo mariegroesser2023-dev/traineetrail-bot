@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Mini Jarvis: send each video to Telegram, post to Instagram only after Approve."""
-import hashlib, json, os, subprocess, time, urllib.error, urllib.parse, urllib.request
+import re, hashlib, json, os, subprocess, time, urllib.error, urllib.parse, urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -136,6 +136,12 @@ def read_taps(state):
         msg = update.get("message")
         if msg and str(msg["chat"]["id"]) == chat:
             text = (msg.get("text") or "").strip().lower()
+            if text and not text.startswith("/"):
+                import chat
+                cmd = chat.interpret(text, list(state["videos"].values()))
+                if cmd: text = cmd
+                elif re.search(r"\b(hi|hello|hey|hallo|thanks|thank you|danke|good morning|ok|okay)\b", text): text = "__chat"; say("Hi! 👋 Just write what you need, for example: 'send me the christmas video', 'skip the last one', 'when is the next video?', 'is everything working?' or 'summary'.")
+                else: text = "__chat"; say("I didn't understand that. Try: 'send me the christmas video', 'skip the last one', 'what is coming?', 'when is the next video?', 'summary' or 'is everything working?'. For anything else, write it to Claude in the chat and I'll pass it on there.")
             if text.startswith("skip"):  # "skip" = the last video I sent; "skip 07" = that number. A skipped sent video gets replaced right away.
                 nums = [w for w in text.split()[1:]]
                 vids = list(state["videos"].values())
@@ -181,6 +187,8 @@ def read_taps(state):
                 sent = [v["name"][:2] for v in state["videos"].values() if "posted" in v and dt.datetime.fromtimestamp(v["posted"], TZ).date() == today]
                 nw = sum(1 for v in state["videos"].values() if v["status"] in ("waiting", "approved") and v.get("format", "abc") not in HOLD_FORMATS)
                 say("📅 Agenda (Berlin time)\n" + "\n".join(lines) + "\n\nSent today: " + (", ".join(sent) or "none yet") + "\nVideos ready: " + str(nw) + ("\nNext pick: video " + state["pick"] if state.get("pick") else "") + "\n\nCommands: skip, skip 07, send 40, next 40, queue, agenda, summary, check")
+            elif text == "help":
+                say("You can just write normally, for example:\n• send me the christmas video\n• skip the last one\n• when is the next video?\n• what is coming?\n• is everything working?\n• give me a summary\n\nShort words also work: skip 07, send 40, next 40, queue, agenda, summary, check")
             elif text in ("queue", "list"):
                 names = sorted(v["name"] for v in state["videos"].values() if v["status"] in ("waiting", "approved"))
                 say("Waiting:\n" + "\n".join(names) + "\n\nTo remove one: skip 07")
