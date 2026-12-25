@@ -1,7 +1,7 @@
 """Runs the bot against fake Telegram and Instagram: nothing leaves this computer."""
 import json, os, shutil, tempfile
 from pathlib import Path
-import bot
+import bot; bot.HOLD_FORMATS = set()
 tmp = Path(tempfile.mkdtemp()); (tmp/"queue").mkdir()
 (tmp/"queue/a.mp4").write_bytes(b"one"); (tmp/"queue/b.mp4").write_bytes(b"two")
 bot.ROOT, bot.STATE = tmp, tmp/"state.json"

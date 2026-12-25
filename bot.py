@@ -23,6 +23,9 @@ def slot_hours(day):
         return (10, 18)
     return (8, 17)
 
+HOLD_FORMATS = {"abc"}            # story-quiz videos: not sent for now
+CHALLENGE = ("challenge", "rhyme")
+
 def slot_open(now, times):
     """True if a posting slot has passed and nothing was posted since it."""
     if os.environ.get("JARVIS_ANYTIME"):
@@ -185,6 +188,7 @@ def post_next(state):
         return
     ok_status = ("approved", "waiting") if not os.environ.get("IG_TOKEN") else ("approved",)
     ready = sorted((v for v in state["videos"].values() if v["status"] in ok_status), key=lambda v: (v.get("decided", 0), v["name"]))
+    ready = [v for v in ready if v.get("format", "abc") not in HOLD_FORMATS]  # weaker formats stay on hold
     if not ready:
         return
     last = max((v for v in state["videos"].values() if "posted" in v), key=lambda v: v["posted"], default=None)
@@ -192,7 +196,11 @@ def post_next(state):
     fresh = [v for v in ready if not last or (v.get("format", "abc") != last.get("format", "abc") and vset(v) != vset(last))]
     different = [v for v in ready if not last or v.get("format", "abc") != last.get("format", "abc")]
     other_place = [v for v in ready if not last or vset(v) != vset(last)]
-    video = (fresh or different or other_place or ready)[0]
+    pool = fresh or different or other_place or ready
+    posted_sorted = sorted((v for v in state["videos"].values() if "posted" in v), key=lambda v: v["posted"])[-2:]
+    if len(posted_sorted) == 2 and not any(v.get("format") in CHALLENGE for v in posted_sorted):  # a challenge in every 3rd video
+        pool = [v for v in pool if v.get("format") in CHALLENGE] or pool
+    video = pool[0]
     if not os.environ.get("IG_TOKEN"):  # manual mode: send it to you to post by hand
         digest = next(d for d, v in state["videos"].items() if v is video)
         cap = ("🎬 VIDEO " + video["name"][:2] + "  ⏰ Time to post!\n\n" + video["caption"])[:1024]

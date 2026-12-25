@@ -26,37 +26,20 @@
  "pitch_line": "TraineeTrail has rap flow practice on a beat. Coming soon.",
  "style": "rap",
  "set": "street",
- "hook": "Rap rhyme challenge. Any rhyme works: one word, or five.",
- "question": "Rhyme every word. Any rhyme works.",
+ "hook": "Rap challenge. End every line with the word.",
+ "question": "Rap a line. End it with the word.",
  "rows": [
   {
-   "w": "win",
-   "r": [
-    "spin",
-    "thin",
-    "skin"
-   ]
+   "line": "Mic in my hand, I came to",
+   "w": "win"
   },
   {
-   "w": "deed",
-   "r": [
-    "speed"
-   ]
+   "line": "I never stop, I keep the",
+   "w": "flow"
   },
   {
-   "w": "flow",
-   "r": [
-    "go",
-    "show"
-   ]
-  },
-  {
-   "w": "light",
-   "r": [
-    "night",
-    "fight",
-    "bright"
-   ]
+   "line": "On the stage under the",
+   "w": "light"
   }
  ],
  "reveal": "Nice! New rhymes tomorrow.",
@@ -69,5 +52,5 @@
   "pants": "#22223b",
   "hair": "#111111"
  },
- "caption": "Rap rhyme challenge: rhyme every word on the beat. One rhyme or five, anything works \ud83d\ude0e Comment your best one \ud83d\udc47"
+ "caption": "Rap challenge! Rap a line that ends with the written word, on the beat. Comment your best line \ud83d\udc47"
 }
