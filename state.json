@@ -437,6 +437,14 @@
    "status": "waiting",
    "decided": 1798196536.5505445,
    "format": "myth"
+  },
+  "8413cc6be3dd0fc2": {
+   "name": "23_belly_breathing.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@e431afa0d435053a885d5272a11a45caf6d80bfe/queue/23_belly_breathing.mp4",
+   "caption": "Don't breathe from your chest when you sing. Do this instead \ud83c\udfa4\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798196537.8757803,
+   "format": "tip"
   }
  }
 }
