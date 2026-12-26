@@ -697,6 +697,14 @@
    "status": "waiting",
    "decided": 1798305762.9856508,
    "format": "challenge"
+  },
+  "d989e19b6814f7c6": {
+   "name": "31_app_mistake.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@8a2955b15eaacaa093ea739ba462861e7962def6/queue/31_app_mistake.mp4",
+   "caption": "A real exercise from the app: make a mistake on purpose and keep going. Can you stay calm? \ud83c\udfa4\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798306557.2948613,
+   "format": "challenge"
   }
  },
  "secretary_day": "2026-12-26",
