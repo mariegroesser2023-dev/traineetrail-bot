@@ -550,6 +550,14 @@
    "status": "waiting",
    "decided": 1798242755.9433007,
    "format": "learn"
+  },
+  "44fb93cdd7cefa73": {
+   "name": "37_your_colours.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@f2832ed07a22662d61e3c2b74f5db30c372f5701/queue/37_your_colours.mp4",
+   "caption": "Colours matter on camera. Try the gold and silver test \ud83d\udc57\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798243307.2049532,
+   "format": "learn"
   }
  },
  "pick": "40",
