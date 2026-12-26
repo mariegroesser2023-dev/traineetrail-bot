@@ -81,5 +81,10 @@
   "how": "task:boss",
   "every": "hour (with the Boss)",
   "max_age_min": 180
+ },
+ "BugHunter": {
+  "how": "task:bughunt",
+  "every": "every 6 hours",
+  "max_age_min": 900
  }
 }
