@@ -183,13 +183,13 @@ function rhymeBoard(i,t){const rows=STORY.rows,n=rows.length,beat=60/(STORY.bpm_
  g.save();g.fillStyle='rgba(20,8,60,.66)';g.fillRect(0,650,W,170+n*190);
  pill(i==1?'🎤 Rap along on the beat':'🎤 Your turn: end each line with the word',595,i==1?'#ffd166':'#3ee67a');
  const bt=t/beat,act=cl(Math.floor((bt-1)/4),0,n-1),SX=[170,375,580];
- rows.forEach((r,k)=>{const y=720+k*190,on=bt>=1&&act==k,b0=(1+4*k)*beat,bw=(4+4*k)*beat;g.fillStyle=on?'rgba(255,255,255,.28)':'rgba(255,255,255,.11)';g.beginPath();g.roundRect(40,y,1000,150,28);g.fill();
+ rows.forEach((r,k)=>{const y=720+k*190,on=bt>=1&&act==k,b0=(1+4*k)*beat,bw=(4+4*k)*beat;g.fillStyle=on?'rgba(255,255,255,.16)':'rgba(0,0,0,.25)';g.beginPath();g.roundRect(40,y,1000,150,75);g.fill();g.lineWidth=4;g.strokeStyle=on?'#ff6b9d':'rgba(255,255,255,.25)';g.stroke();
   const tj=[0,1,2,3].map(q=>b0+q*beat);
-  SX.forEach((x,q)=>{const hit=on&&t>=tj[q]&&t<tj[q]+.2,sc=hit?1.1:1;g.save();g.translate(x,y+75);g.scale(sc,sc);g.fillStyle=hit?'rgba(255,255,255,.55)':'rgba(255,255,255,.2)';g.beginPath();g.roundRect(-85,-38,170,76,38);g.fill();g.restore()});
+  SX.forEach((x,q)=>{const hit=on&&t>=tj[q]&&t<tj[q]+.2,sc=hit?1.1:1;g.save();g.translate(x,y+75);g.scale(sc,sc);g.lineWidth=5;g.strokeStyle=hit?'#ffe14d':'rgba(107,213,255,.75)';g.setLineDash([14,10]);g.beginPath();g.roundRect(-85,-38,170,76,38);g.stroke();g.setLineDash([]);if(hit){g.fillStyle='rgba(255,225,77,.25)';g.fill()}g.restore()});
   const pop=(t>=bw&&t<bw+.3)?1+.12*(1-(t-bw)/.3):1;
-  g.save();g.translate(885,y+75);g.scale(pop,pop);g.fillStyle='rgba(0,0,0,.28)';g.beginPath();g.roundRect(-125,-67,250,150,30);g.fill();g.fillStyle=cols[k%cols.length];g.beginPath();g.roundRect(-125,-75,250,150,30);g.fill();T2(r.w,0,0,76,'#1b1035');g.restore();
+  g.save();g.translate(885,y+75);g.scale(pop,pop);g.fillStyle=cols[k%cols.length];g.beginPath();g.roundRect(-125,-60,250,120,60);g.fill();g.lineWidth=6;g.strokeStyle='#fff';g.stroke();T2(r.w,0,0,70,'#1b1035');g.restore();
   if(on){const px=[...SX,885],q0=cl(Math.floor((t-b0)/beat),0,2),fr=cl((t-tj[q0])/beat,0,1),bx=px[q0]+(px[q0+1]-px[q0])*fr,by2=y+75-Math.sin(Math.PI*fr)*80-46;
-   g.fillStyle='#ff6b9d';g.beginPath();g.arc(bx,by2,19,0,TAU);g.fill();g.fillStyle='rgba(255,255,255,.7)';g.beginPath();g.arc(bx-6,by2-6,6,0,TAU);g.fill()}});
+   g.save();g.translate(bx,by2);g.rotate(t*3);g.fillStyle='#ffe14d';g.shadowColor='#ffe14d';g.shadowBlur=22;g.beginPath();for(let p=0;p<10;p++){const rr=p%2?11:27,an=p*Math.PI/5-Math.PI/2;g.lineTo(Math.cos(an)*rr,Math.sin(an)*rr)}g.closePath();g.fill();g.restore()}});
  {const yy=720+act*190+136;for(let d=0;d<4;d++){const on=Math.floor(bt%4)==d&&bt>=1;g.fillStyle=on?'#ffe14d':'rgba(255,255,255,.3)';g.beginPath();g.arc(540+(d-1.5)*46,yy,on?9:6,0,TAU);g.fill()}}
  g.restore()}
 function snowfall(T){g.save();g.fillStyle='#fff';for(let k=0;k<90;k++){const sd=(k*7919%1000)/1000,sp=.06+(k*131%100)/1500,x=(sd*W+Math.sin(T*1.1+k)*35+W)%W,y=(((T*sp*H+(k*337%1000)/1000*H))%(H+40))-20,r=3+(k%5)*1.6;g.globalAlpha=.55+(k%4)*.1;g.beginPath();g.arc(x,y,r,0,TAU);g.fill()}g.restore()}
