@@ -558,6 +558,14 @@
    "status": "waiting",
    "decided": 1798243307.2049532,
    "format": "learn"
+  },
+  "bb252552338fa7e8": {
+   "name": "38_judges_five_seconds.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@d059d6a1739a854b1140fca9950dc5e61576c844/queue/38_judges_five_seconds.mp4",
+   "caption": "What judges notice in 5 seconds. Try the sound-off test \ud83d\udc40\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798244041.2990677,
+   "format": "learn"
   }
  },
  "pick": "40",
