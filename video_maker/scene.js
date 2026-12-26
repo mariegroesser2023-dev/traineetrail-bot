@@ -179,18 +179,19 @@ function subt(str,t){const s=1+.08*Math.pow(1-cl(t/.25),2);g.save();g.translate(
  wrap(str).forEach((l,i)=>{g.lineWidth=16;g.strokeStyle='#0b0714';g.strokeText(l,540,215+i*86);g.fillStyle=i%2?'#ffe14d':'#fff';g.fillText(l,540,215+i*86)});g.restore()}
 
 const backE=x=>{x=cl(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
-function rhymeBoard(i,t){const rows=STORY.rows,n=rows.length,beat=60/(STORY.bpm_game||88),cols=['#f28b30','#4da3e8','#3ecf8e','#ffc928','#ff7ab6'];
+function rhymeBoard(i,t){const rows=STORY.rows,n=rows.length,beat=60/(STORY.bpm_game||88),cols=['#ff6b9d','#6bd5ff','#ffe14d','#b197fc','#ffffff'];
  g.save();g.fillStyle='rgba(20,8,60,.66)';g.fillRect(0,650,W,170+n*190);
  pill(i==1?'👂 Listen to the bars':'🎤 Your turn: end each line with the word',595,i==1?'#ffd166':'#3ee67a');
  const bt=t/beat,act=cl(Math.floor((bt-1)/4),0,n-1);
- rows.forEach((r,k)=>{const y=720+k*190,on=bt>=1&&act==k,b0=(1+4*k)*beat,bw=(4+4*k)*beat;g.fillStyle=on?'rgba(255,255,255,.28)':'rgba(255,255,255,.11)';g.beginPath();g.roundRect(40,y,700,150,28);g.fill();
+ rows.forEach((r,k)=>{const y=720+k*190,on=bt>=1&&act==k,b0=(1+4*k)*beat,bw=(4+4*k)*beat;g.fillStyle=on?'rgba(255,255,255,.28)':'rgba(255,255,255,.11)';g.beginPath();g.roundRect(40,y,1000,150,28);g.fill();
   if(i==1&&t>=b0){const done=t>=bw,txt=r.line+' ';let fs=54;g.font=fs+'px PB';while(g.measureText(txt+r.w).width>650&&fs>26){fs-=2;g.font=fs+'px PB'}
-   const w1=g.measureText(txt).width,w2=g.measureText(r.w).width,x0=390-(w1+w2)/2,al=cl((t-b0)/.15,0,1);g.save();g.globalAlpha=al;T2(txt,x0+w1/2,y+75,fs,'#fff');g.restore();
+   const w1=g.measureText(txt).width,w2=g.measureText(r.w).width,x0=640-(w1+w2)/2,al=cl((t-b0)/.15,0,1);g.save();g.globalAlpha=al;T2(txt,x0+w1/2,y+75,fs,'#fff');g.restore();
    if(done){const s2=backE((t-bw)/.18);g.save();g.translate(x0+w1+w2/2,y+75);g.scale(s2,s2);T2(r.w,0,0,fs,'#ffe14d');g.restore()}else T2('____',x0+w1+w2/2,y+75,fs,'rgba(255,255,255,.5)')}
-  if(i==2&&on){T2('… … …',250,y+75,70,'rgba(255,255,255,.55)');T2(r.w,570,y+75,64,'#ffe14d')}
+  if(i==2&&on){T2('… … …',500,y+75,70,'rgba(255,255,255,.55)');T2(r.w,830,y+75,64,'#ffe14d')}
   const wt=bw,pop=(i==1&&t>=wt&&t<wt+.3)?1+.12*(1-(t-wt)/.3):1;
-  g.save();g.translate(885,y+75);g.scale(pop,pop);g.fillStyle='rgba(0,0,0,.28)';g.beginPath();g.roundRect(-125,-67,250,150,30);g.fill();g.fillStyle=cols[k%cols.length];g.beginPath();g.roundRect(-125,-75,250,150,30);g.fill();T2(r.w,0,0,76,'#1b1035');g.restore()});
- const by=720+act*190+110-Math.abs(Math.sin(Math.PI*(bt%1)))*60;g.fillStyle='#ff9f1c';g.beginPath();g.arc(1045,by,26,0,TAU);g.fill();g.fillStyle='rgba(255,255,255,.55)';g.beginPath();g.arc(1037,by-8,8,0,TAU);g.fill();g.restore()}
+  g.save();g.translate(185,y+75);g.scale(pop,pop);g.fillStyle='rgba(0,0,0,.28)';g.beginPath();g.roundRect(-125,-67,250,150,30);g.fill();g.fillStyle=cols[k%cols.length];g.beginPath();g.roundRect(-125,-75,250,150,30);g.fill();T2(r.w,0,0,76,'#1b1035');g.restore()});
+ {const yy=720+act*190+136;for(let d=0;d<4;d++){const on=Math.floor(bt%4)==d&&bt>=1;g.fillStyle=on?'#ffe14d':'rgba(255,255,255,.3)';g.beginPath();g.arc(540+(d-1.5)*46,yy,on?9:6,0,TAU);g.fill()}}
+ g.restore()}
 function snowfall(T){g.save();g.fillStyle='#fff';for(let k=0;k<90;k++){const sd=(k*7919%1000)/1000,sp=.06+(k*131%100)/1500,x=(sd*W+Math.sin(T*1.1+k)*35+W)%W,y=(((T*sp*H+(k*337%1000)/1000*H))%(H+40))-20,r=3+(k%5)*1.6;g.globalAlpha=.55+(k%4)*.1;g.beginPath();g.arc(x,y,r,0,TAU);g.fill()}g.restore()}
 function draw(T){let a=0,i=0;while(i<D.length-1&&T>=a+D[i]){a+=D[i];i++}const t=T-a;list=[];glows=[];
  room(T);const sty=STORY.style||'pop',seq=STORY.moves||STYLES[sty],beat=T*(STORY.tempo||STYLE_BPM[sty])/60,n=Math.floor(beat),SL=seq.length;
