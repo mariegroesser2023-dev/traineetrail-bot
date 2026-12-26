@@ -185,7 +185,6 @@ function rhymeBoard(i,t){const rows=STORY.rows,n=rows.length,beat=60/(STORY.bpm_
  const bt=t/beat,act=cl(Math.floor((bt-1)/4),0,n-1),SX=[170,375,580];
  rows.forEach((r,k)=>{const y=720+k*190,on=bt>=1&&act==k,b0=(1+4*k)*beat,bw=(4+4*k)*beat;g.fillStyle=on?'rgba(255,255,255,.16)':'rgba(0,0,0,.25)';g.beginPath();g.roundRect(40,y,1000,150,75);g.fill();g.lineWidth=4;g.strokeStyle=on?'#ff6b9d':'rgba(255,255,255,.25)';g.stroke();
   const tj=[0,1,2,3].map(q=>b0+q*beat);
-  SX.forEach((x,q)=>{const hit=on&&t>=tj[q]&&t<tj[q]+.2,sc=hit?1.1:1;g.save();g.translate(x,y+75);g.scale(sc,sc);g.lineWidth=5;g.strokeStyle=hit?'#ffe14d':'rgba(107,213,255,.75)';g.setLineDash([14,10]);g.beginPath();g.roundRect(-85,-38,170,76,38);g.stroke();g.setLineDash([]);if(hit){g.fillStyle='rgba(255,225,77,.25)';g.fill()}g.restore()});
   const pop=(t>=bw&&t<bw+.3)?1+.12*(1-(t-bw)/.3):1;
   g.save();g.translate(885,y+75);g.scale(pop,pop);g.fillStyle=cols[k%cols.length];g.beginPath();g.roundRect(-125,-60,250,120,60);g.fill();g.lineWidth=6;g.strokeStyle='#fff';g.stroke();T2(r.w,0,0,70,'#1b1035');g.restore();
   if(on){const px=[...SX,885],q0=cl(Math.floor((t-b0)/beat),0,2),fr=cl((t-tj[q0])/beat,0,1),bx=px[q0]+(px[q0+1]-px[q0])*fr,by2=y+75-Math.sin(Math.PI*fr)*80-46;
