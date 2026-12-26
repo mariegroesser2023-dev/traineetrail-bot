@@ -689,6 +689,14 @@
    "status": "waiting",
    "decided": 1798303805.0546405,
    "format": "rhyme"
+  },
+  "3711d07e72f22abd": {
+   "name": "30_app_self_intro.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@7dc12d3d34e845298288a522b61b67ce06981749/queue/30_app_self_intro.mp4",
+   "caption": "A real exercise from the app: introduce yourself in 10 seconds, like at an audition. Try it and tell me your fun fact \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798305762.9856508,
+   "format": "challenge"
   }
  },
  "secretary_day": "2026-12-26",
