@@ -523,9 +523,10 @@
    "name": "40_rhyme_xmas.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@344705320aec2be73ec0aa7ef568a0258228a8c0/queue/40_rhyme_xmas.mp4",
    "caption": "\ud83c\udf84 Christmas rap challenge! Rap a line that ends with the written word, on the beat. Comment your best line \ud83d\udc47 Merry Christmas!\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "posted",
    "decided": 1798205972.3202658,
-   "format": "rhyme"
+   "format": "rhyme",
+   "posted": 1798282820.3434494
   },
   "fef0c69b68b6633b": {
    "name": "34_genre_rnb.mp4",
@@ -584,10 +585,8 @@
    "format": "challenge"
   }
  },
- "pick": "40",
  "secretary_day": "2026-12-26",
  "plan": [
-  "40_rhyme_xmas.mp4",
   "08_hold_the_note.mp4",
   "11_fast_rap.mp4",
   "10_mirror_only.mp4",
