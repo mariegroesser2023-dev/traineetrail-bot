@@ -25,6 +25,7 @@ def slot_hours(day):
         return (10, 18)
     return (8, 17)
 
+HOLD_NAMES = ("40_rhyme_xmas",)    # seasonal videos that are out of date: never sent (unless you say "send NN")
 HOLD_FORMATS = {"abc"}            # story-quiz videos: not sent for now
 CHALLENGE = ("challenge", "rhyme")
 
@@ -219,7 +220,7 @@ def read_taps(state):
                     d = today + dt.timedelta(days=k); h = slot_hours(d)
                     lines.append(d.strftime("%a %d.%m.") + ": " + " and ".join(f"{x:02d}:00" for x in h))
                 sent = [v["name"][:2] for v in state["videos"].values() if "posted" in v and dt.datetime.fromtimestamp(v["posted"], TZ).date() == today]
-                nw = sum(1 for v in state["videos"].values() if v["status"] in ("waiting", "approved") and v.get("format", "abc") not in HOLD_FORMATS)
+                nw = sum(1 for v in state["videos"].values() if v["status"] in ("waiting", "approved") and v.get("format", "abc") not in HOLD_FORMATS and not v["name"].startswith(HOLD_NAMES))
                 say("📅 Agenda (Berlin time)\n" + "\n".join(lines) + "\n\nSent today: " + (", ".join(sent) or "none yet") + "\nVideos ready: " + str(nw) + ("\nNext pick: video " + state["pick"] if state.get("pick") else "") + "\n\nCommands: skip, skip 07, send 40, next 40, queue, agenda, summary, check, launch, done 3, stats followers 52 views 1300")
             elif text == "help":
                 say("You can just write normally, for example:\n• send me the christmas video\n• skip the last one\n• when is the next video?\n• what is coming?\n• is everything working?\n• give me a summary\n\nShort words also work: skip 07, send 40, next 40, queue, agenda, summary, check, launch, done 3, stats followers 52 views 1300")
@@ -296,7 +297,7 @@ def post_next(state):
         return
     ok_status = ("approved", "waiting") if not os.environ.get("IG_TOKEN") else ("approved",)
     ready = sorted((v for v in state["videos"].values() if v["status"] in ok_status), key=lambda v: (v.get("decided", 0), v["name"]))
-    pk = state.get("pick"); ready = [v for v in ready if v.get("format", "abc") not in HOLD_FORMATS or (pk and v["name"].startswith(pk))]  # weaker formats stay on hold
+    pk = state.get("pick"); ready = [v for v in ready if (v.get("format", "abc") not in HOLD_FORMATS and not v["name"].startswith(HOLD_NAMES)) or (pk and v["name"].startswith(pk))]  # weaker formats stay on hold
     if not ready:
         return
     video = choose(ready, sorted((v for v in state["videos"].values() if "posted" in v), key=lambda v: v["posted"]))
