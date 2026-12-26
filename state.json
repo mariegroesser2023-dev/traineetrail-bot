@@ -585,5 +585,18 @@
   }
  },
  "pick": "40",
- "secretary_day": "2026-12-26"
+ "secretary_day": "2026-12-26",
+ "plan": [
+  "40_rhyme_xmas.mp4",
+  "08_hold_the_note.mp4",
+  "11_fast_rap.mp4",
+  "10_mirror_only.mp4",
+  "20_rhyme_win.mp4",
+  "12_freeze_auditions.mp4",
+  "15_slow_choreo.mp4",
+  "39_rhyme_fire.mp4",
+  "14_no_teacher.mp4",
+  "16_big_stage.mp4",
+  "21_rhyme_cat.mp4"
+ ]
 }

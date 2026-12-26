@@ -300,6 +300,10 @@ def post_next(state):
     if not ready:
         return
     video = choose(ready, sorted((v for v in state["videos"].values() if "posted" in v), key=lambda v: v["posted"]))
+    for nm in list(state.get("plan", [])):   # the loaded plan (same order as the Metricool reminders) comes first
+        hit = [v for v in ready if v["name"] == nm]
+        state["plan"].remove(nm)
+        if hit: video = hit[0]; break
     pick = state.pop("pick", None)
     if pick:
         chosen = [v for v in state["videos"].values() if v["name"].startswith(pick) and v["status"] in ("waiting", "approved")]
