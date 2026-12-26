@@ -33,7 +33,7 @@ CLIPS={0:[STORY["hook"]],1:[STORY["question"]]+([STORY.get("speak","Option {L}."
 if STORY.get("pitch","short")=="short":  # short pitch: people scroll away from long ads
     CLIPS[4]=[PITCH_LINE];CLIPS[5]=[];CLIPS[6]=["Want to audition one day? Train for that too."];CLIPS[7]=["Follow!"]
 if FMT=="rhyme":  # each word is its own clip, placed on the beat
-    CLIPS[1]=[x for r in STORY["rows"] for x in (r["line"],r["w"])];CLIPS[2]=["Your turn!"]
+    CLIPS[1]=[x for r in STORY["rows"] for x in (r["line"],r["w"])];CLIPS[2]=[]
 V={s:[say(t,1.15 if (s==1 and FMT=="rhyme") else (1.12 if (s==1 and j) else .93)) for j,t in enumerate(ts)] for s,ts in CLIPS.items()}
 if FMT=="rhyme":
     def trim(a):
@@ -60,7 +60,7 @@ if FMT=="challenge": t+=2.9
 place[1]=pl;D.append(t+.1);OPT_T=opt
 D.append(TIMER if TIMER else (L(V[2][0])+.7 if V[2] else 0));place[2]=[.1]
 if FMT=="rhyme":
-    BEAT=60/STORY.get("bpm_game",88);NR=len(STORY["rows"]);NB=4*NR;place[1]=[(1+4*k+o)*BEAT for k in range(NR) for o in (0,3)];D[1]=D[2]=(NB+2)*BEAT
+    BEAT=60/STORY.get("bpm_game",88);NR=len(STORY["rows"]);NB=4*NR;place[1]=[(1+4*k+o)*BEAT for k in range(NR) for o in (0,3)];D[1]=(NB+2)*BEAT;D[2]=0   # one board only, no second 'your turn' scene
 D.append(max(3.6,L(V[3][0])+.8));place[3]=[.15]
 for s in (4,5,6,7): place[s]=[.2];D.append(L(V[s][0])+.45 if V[s] else 0)
 D=[round(d*FPS)/FPS for d in D];starts=list(np.cumsum([0]+D[:-1]));dur=float(sum(D));CR=STORY.get("sting_at",1.4)

@@ -40,6 +40,10 @@
   {
    "line": "The best surprise is a",
    "w": "gift"
+  },
+  {
+   "line": "Make a wish on a",
+   "w": "star"
   }
  ],
  "reveal": "Merry Christmas!",
@@ -52,6 +56,6 @@
   "pants": "#22223b",
   "hair": "#3a2410"
  },
- "caption": "\ud83c\udf84 Christmas rap challenge! Rap a line that ends with the written word, on the beat. Comment your best line \ud83d\udc47 Merry Christmas!",
+ "caption": "🎄 Christmas rap challenge! Rap a line that ends with the written word, on the beat. Comment your best line 👇 Merry Christmas!",
  "snow": true
 }

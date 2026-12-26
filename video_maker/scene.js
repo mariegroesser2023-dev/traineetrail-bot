@@ -181,7 +181,7 @@ function subt(str,t){const s=1+.08*Math.pow(1-cl(t/.25),2);g.save();g.translate(
 const backE=x=>{x=cl(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
 function rhymeBoard(i,t){const rows=STORY.rows,n=rows.length,beat=60/(STORY.bpm_game||88),cols=['#ff6b9d','#6bd5ff','#ffe14d','#b197fc','#ffffff'];
  g.save();g.fillStyle='rgba(20,8,60,.66)';g.fillRect(0,650,W,170+n*190);
- pill(i==1?'🎤 Rap along on the beat':'🎤 Your turn: end each line with the word',595,i==1?'#ffd166':'#3ee67a');
+ pill('🎤 Your turn: end each line with the word',595,'#ffd166');
  const bt=t/beat,act=cl(Math.floor((bt-1)/4),0,n-1),SX=[170,375,580];
  rows.forEach((r,k)=>{const y=720+k*190,on=bt>=1&&act==k,b0=(1+4*k)*beat,bw=(4+4*k)*beat;g.fillStyle=on?'rgba(255,255,255,.16)':'rgba(0,0,0,.25)';g.beginPath();g.roundRect(40,y,1000,150,75);g.fill();g.lineWidth=4;g.strokeStyle=on?'#ff6b9d':'rgba(255,255,255,.25)';g.stroke();
   const tj=[0,1,2,3].map(q=>b0+q*beat);
