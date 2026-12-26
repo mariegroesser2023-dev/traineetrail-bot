@@ -389,6 +389,10 @@ class Secretary(Agent):
         L.append("(The plan can change if you skip one.)")
         L += ["", f"📦 {len(ready)} videos ready (about {len(ready)//2} days)"]
         att = []
+        bl = ROOT/"team"/"boss_fixed.log"
+        if bl.exists():
+            n = sum(1 for l in bl.read_text().splitlines() if l.strip() and json.loads(l)["t"] > time.time() - 86400 and "gave " not in json.loads(l)["what"])
+            if n: L.append(f"🔧 The Boss fixed {n} thing(s) by itself in the last 24 hours.")
         if len(ready) <= 7: att.append("Queue is getting short: tell Claude to make more videos.")
         inbox = ROOT/"team"/"inbox"/"boss_problems.md"
         if inbox.exists(): att.append("The Boss found a problem: write 'fix it' to Claude.")

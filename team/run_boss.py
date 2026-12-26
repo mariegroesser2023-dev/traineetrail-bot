@@ -1,11 +1,17 @@
-import sys, os; sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parent.parent))
+import sys, os, time, json; sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parent.parent))
+from pathlib import Path
 from team.agents import Boss
+ROOT = Path(__file__).resolve().parent.parent
 def tell(t):
     if os.environ.get("TELEGRAM_TOKEN"):
         import bot; bot.tg("sendMessage", chat_id=os.environ["TELEGRAM_CHAT_ID"], text=t)
 try:
     r = Boss().run(None, {}); print(r.data.get("text") or r.notes)
-    if r.data.get("problems") or r.data.get("fixed"):
-        tell("👔 Boss report\n" + r.data["text"] + ("\n\n➡ Write 'fix it' to Claude in the chat and it will be solved." if r.data.get("problems") else ""))
+    fixed = r.data.get("fixed") or []
+    if fixed:   # fixes are written down quietly; the Secretary mentions them in the morning
+        with open(ROOT/"team"/"boss_fixed.log", "a") as f:
+            for x in fixed: f.write(json.dumps({"t": time.time(), "what": x}) + "\n")
+    if r.data.get("problems"):   # only a problem the Boss could not fix makes it write to you
+        tell("👔 Boss: I need you.\n" + "\n".join("- " + p for p in r.data["problems"]) + "\n\n➡ Write 'fix it' to Claude in the chat.")
 except Exception as e:
     print("BOSS CRASHED", e); tell("👔 The Boss itself crashed: " + str(e)[:150] + "\n➡ Write 'fix it' to Claude in the chat."); raise
