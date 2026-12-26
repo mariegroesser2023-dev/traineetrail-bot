@@ -39,6 +39,7 @@ if FMT=="rhyme":
     def trim(a):
         i=int(np.argmax(np.abs(a)>.04));return a[max(i-int(.02*SR),0):]
     V[1]=[trim(a) for a in V[1]]
+    if STORY.get('silent',True): V[1]=[a*0 for a in V[1]]   # nobody raps for you: the video only shows the words and the ball on the beat
     _B=60/STORY.get("bpm_game",88);L0=lambda a:len(a)/SR
     for _i in range(0,len(V[1]),2):  # speed the spoken line up until it fits in 2.8 beats, so the last word lands on the beat
         _sp=1.15;_t=CLIPS[1][_i]
