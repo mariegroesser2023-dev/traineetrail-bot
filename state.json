@@ -574,6 +574,14 @@
    "status": "waiting",
    "decided": 1798244592.0760427,
    "format": "challenge"
+  },
+  "a11dbbcbcb62459c": {
+   "name": "19_hold_the_e.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@4ffc9bf86ea78053f9380b84ddc40d895177e677/queue/19_hold_the_e.mp4",
+   "caption": "10-second challenge: hold the note E with me. How long can you last? \ud83c\udfa4\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798245082.074539,
+   "format": "challenge"
   }
  },
  "pick": "40",
