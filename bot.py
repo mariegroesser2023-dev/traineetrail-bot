@@ -131,6 +131,10 @@ def send_new(state):
                                    "format": fmt_file.read_text().strip() if fmt_file.exists() else "abc"}
         save(state)
 
+def note_to_inbox(video, reason, text=""):
+    p = ROOT / "team" / "inbox" / "rejected_videos.md"; p.parent.mkdir(parents=True, exist_ok=True)
+    with open(p, "a") as f: f.write(f"- {video['name']}: {reason} {text}\n")
+
 def read_taps(state):
     chat = os.environ["TELEGRAM_CHAT_ID"]
     for update in tg("getUpdates", offset=state["offset"], timeout=0):
@@ -138,6 +142,11 @@ def read_taps(state):
         msg = update.get("message")
         if msg and str(msg["chat"]["id"]) == chat:
             text = (msg.get("text") or "").strip().lower()
+            if text and state.get("await_reason"):   # your one-message reason for a 👎
+                v = state["videos"].get(state.pop("await_reason"))
+                if v:
+                    v["reason"] = "other"; v["reason_text"] = text[:300]; v["status"] = "rework_text" if v["status"] == "posted" else v["status"]
+                    note_to_inbox(v, "other", text[:300]); say("Thanks, noted for video " + v["name"][:2] + ". Only this video is affected."); continue
             if text and not text.startswith("/"):
                 import chat
                 cmd = chat.interpret(text, list(state["videos"].values()))
@@ -221,21 +230,47 @@ def read_taps(state):
         tap = update.get("callback_query")
         if not tap or str(tap["message"]["chat"]["id"]) != chat:
             continue
-        answer, _, digest = tap.get("data", "").partition(":")
-        video = state["videos"].get(digest)
-        if video and answer in ("ok", "no"):
+        data = tap.get("data", "")
+        cid = tap["message"]["chat"]["id"]
+        if data.startswith("rs:"):   # reason for a 👎: only THIS video is affected, never the whole type
+            _, code, digest = data.split(":", 2)
+            video = state["videos"].get(digest)
+            if video:
+                try: tg("editMessageReplyMarkup", chat_id=cid, message_id=tap["message"].get("message_id", 0), reply_markup={"inline_keyboard": []})
+                except RuntimeError: pass
+                video["liked"] = False
+                if code == "o":
+                    state["await_reason"] = digest
+                    say("Okay, write in one message what is wrong with video " + video["name"][:2] + ". It only affects this video, the type stays.")
+                else:
+                    reason = {"q": "quality", "c": "content", "b": "boring"}[code]
+                    video["reason"] = reason
+                    if reason == "quality": video["status"] = "rework"; msg = "🛠 I'll re-make video " + video["name"][:2] + " with better quality. Only this video, the type stays."
+                    elif reason == "content": video["status"] = "rework_text"; msg = "✏️ Video " + video["name"][:2] + " goes back to Claude to be rewritten (the idea stays, the wording changes)."
+                    else: msg = "😴 Noted: video " + video["name"][:2] + " was boring. The type stays; the idea gets reworked."
+                    note_to_inbox(video, reason)
+                    say(msg)
+        else:
+          answer, _, digest = data.partition(":")
+          video = state["videos"].get(digest)
+          if video and answer in ("ok", "no"):
             if video["status"] == "posted":  # already sent to you: this is just feedback, nothing is deleted
                 video["liked"] = answer == "ok"
-                note = "👍 Noted, thanks!" if answer == "ok" else "👎 Noted. I'll make fewer videos like this one."
+                if answer == "ok": note = "👍 Noted, thanks!"
+                else:
+                    note = "👎 What was wrong with it? (Only this video is affected, the type stays.)"
+                    mk = {"inline_keyboard": [[{"text": "🎞 Picture or sound bad", "callback_data": "rs:q:" + digest}], [{"text": "🧠 Makes no sense / unclear", "callback_data": "rs:c:" + digest}],
+                          [{"text": "😴 Boring", "callback_data": "rs:b:" + digest}], [{"text": "✍️ I'll write it", "callback_data": "rs:o:" + digest}]]}
+                    tg("sendMessage", chat_id=cid, text=note, reply_markup=mk); note = None
             else:
                 video["status"] = "approved" if answer == "ok" else "skipped"
                 video["decided"] = time.time()
                 note = ("👍 Kept: " if answer == "ok" else "⏭ Skipped, I won't send it: ") + video["name"]
             try:
-                tg("editMessageReplyMarkup", chat_id=tap["message"]["chat"]["id"], message_id=tap["message"].get("message_id", 0), reply_markup={"inline_keyboard": []})
+                tg("editMessageReplyMarkup", chat_id=cid, message_id=tap["message"].get("message_id", 0), reply_markup={"inline_keyboard": []})
             except RuntimeError:
                 pass
-            tg("sendMessage", chat_id=tap["message"]["chat"]["id"], text=note)
+            if note: tg("sendMessage", chat_id=cid, text=note)
         try:
             tg("answerCallbackQuery", callback_query_id=tap["id"])
         except RuntimeError:

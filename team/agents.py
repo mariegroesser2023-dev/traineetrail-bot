@@ -314,6 +314,15 @@ class Boss(Agent):
             try:
                 import scheduler; scheduler.tick(task); fixed.append(why + ": ran it now")
             except Exception as e: problems.append(why + f" and running it failed: {e}")
+        # 3b2. videos you marked "picture or sound bad": re-make exactly those
+        rw = [(d, v) for d, v in st["videos"].items() if v["status"] == "rework"]
+        if rw:
+            stems = [v["name"][:-4] for _, v in rw][:3]
+            if self.gh("workflow", "run", "render.yml", "-f", f"count={len(stems)}", "-f", "story=" + ",".join(stems)) is not None:
+                for d, v in rw[:3]: st["videos"][d]["status"] = "reworking"
+                (ROOT/"state.json").write_text(json.dumps(st, indent=1)); fixed.append("re-making rejected videos: " + ", ".join(stems))
+        rt = [v["name"][:2] for v in st["videos"].values() if v["status"] == "rework_text"]
+        if rt: problems.append("videos need rewriting (your 👎 reasons): " + ", ".join(rt) + ". Write 'fix it' to Claude.")
         # 3c. how many days of videos are left?
         cd = Countdown().run(st, ctx)
         if not cd.ok:
