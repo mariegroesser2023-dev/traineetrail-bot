@@ -289,12 +289,42 @@ class Boss(Agent):
             for wf in ("render.yml", "team.yml", "watchdog.yml"):
                 c = self.gh("run", "list", "-w", wf, "-L", "3", "--json", "conclusion", "-q", '[.[]|.conclusion]|join(",")')
                 if c and c.split(",")[0] == "failure": problems.append(f"last run of {wf} FAILED")
+        # 3b. every agent has a schedule, and keeps it
+        sf = ROOT/"team"/"schedule.json"; sched = json.loads(sf.read_text()) if sf.exists() else {}
+        for cls in Agent.__subclasses__():
+            if cls.__name__ not in sched:
+                sched[cls.__name__] = DEFAULT_SCHEDULE.get(cls.__name__, {"how": "task:team_weekly", "every": "Monday 06:00", "max_age_min": 8*1440})
+                fixed.append(f"gave {cls.__name__} a schedule: {sched[cls.__name__]['every']}")
+        sf.write_text(json.dumps(sched, indent=1))
+        import datetime as _dt
+        def age_min(wf):
+            t = self.gh("api", f"repos/{os.environ.get('GITHUB_REPOSITORY', 'mariegroesser2023-dev/traineetrail-bot')}/actions/workflows/{wf}/runs?per_page=1", "-q", ".workflow_runs[0].created_at")
+            if not t: return None
+            return (_dt.datetime.now(_dt.timezone.utc) - _dt.datetime.fromisoformat(t.replace("Z", "+00:00"))).total_seconds() / 60
+        late_wf = {}
+        for agent, cfg in sched.items():
+            wf, mx = cfg.get("how"), cfg.get("max_age_min")
+            if cfg.get("special") == "secretary_day":
+                import bot as _b; n = _dt.datetime.now(_b.TZ); start = (7*60+30) if _b.slot_hours(n.date())[0] == 8 else 9*60
+                if n.hour*60 + n.minute > start + 45 and st.get("secretary_day") != str(n.date()): problems.append("the Secretary has not sent the morning message yet")
+            elif wf and wf.startswith("task:") and mx and wf != "task:boss":
+                task = wf[5:]; ss = ROOT/"team"/"sched_state.json"; last = json.loads(ss.read_text()).get(task) if ss.exists() else None
+                if last is not None and time.time() - last > mx * 60 and task not in late_wf: late_wf[task] = f"{agent} is late (last run {(time.time()-last)/3600:.0f} h ago)"
+        for task, why in late_wf.items():
+            try:
+                import scheduler; scheduler.tick(task); fixed.append(why + ": ran it now")
+            except Exception as e: problems.append(why + f" and running it failed: {e}")
+        # 3c. how many days of videos are left?
+        cd = Countdown().run(st, ctx)
+        if not cd.ok:
+            problems.append("COUNTDOWN: " + cd.notes[0] + ". Write 'make more videos' to Claude.")
+            if bstate.get("meeting_at", 0) < time.time() - 24*3600 and self.gh("workflow", "run", "meeting.yml") is not None:
+                bstate["meeting_at"] = time.time(); bs.write_text(json.dumps(bstate)); fixed.append("called an ideas meeting")
         # 4. is a slot overdue?
         g = Guardian().run(None, ctx)
         if not g.ok: problems.append("a video slot is late: " + "; ".join(g.notes))
         # 5. queue health
         ready = sum(1 for v in st["videos"].values() if v["status"] in ("waiting","approved") and v.get("format","abc") not in __import__("bot").HOLD_FORMATS)
-        if ready <= 5: problems.append(f"only {ready} videos ready: render more")
         # 6. do the agents themselves work?
         lg = ROOT/"team"/"log.jsonl"
         if lg.exists():
@@ -418,3 +448,32 @@ def launch_text(state, only_open=False):
     done = set(state.get("launch_done", []))
     rows = [f"{'✅' if i in done else '⬜'} {i}. {t} [{who}]" for i, t, who in LAUNCH if not (only_open and i in done)]
     return "\n".join(rows) if rows else "All launch tasks done! 🎉"
+
+class Countdown(Agent):
+    name = "countdown"; job = "counts how many days of videos are left and warns the Boss"; blocking = False
+    def run(self, state, ctx):
+        import bot, datetime as dt
+        ready = sum(1 for v in state["videos"].values() if v["status"] in ("waiting","approved") and v.get("format","abc") not in bot.HOLD_FORMATS)
+        per_day = len(bot.slot_hours(dt.datetime.now(bot.TZ).date())) or 1
+        days = ready / max(per_day, 1)
+        level = "critical" if days <= 2 else "low" if days <= 5 else "ok"
+        return Result(level == "ok", [f"{ready} videos = about {days:.0f} days left ({level})"], {"days": days, "level": level, "ready": ready})
+
+DEFAULT_SCHEDULE = {   # agent -> how it is started and how old its last run may be (minutes)
+    "Guardian": {"how": "task:guardian", "every": "every 10 min", "max_age_min": 45},
+    "Boss": {"how": "task:boss", "every": "every hour", "max_age_min": 150},
+    "Secretary": {"how": "jarvis loop", "every": "daily 07:30 (free days 09:00)", "special": "secretary_day"},
+    "Countdown": {"how": "task:boss", "every": "hour (with the Boss)", "max_age_min": 180},
+    "FeedbackReader": {"how": "task:team_weekly", "every": "Monday 06:00", "max_age_min": 8*1440},
+    "TrendScout": {"how": "task:team_weekly", "every": "Monday 06:00", "max_age_min": 8*1440},
+    "SeriesPlanner": {"how": "task:team_weekly", "every": "Monday 06:00", "max_age_min": 8*1440},
+    "Scriptwriter": {"how": "task:team_weekly", "every": "Monday 06:00", "max_age_min": 8*1440},
+    "Analyst": {"how": "task:team_weekly", "every": "Monday 06:00", "max_age_min": 8*1440},
+    "CommentHelper": {"how": "task:team_weekly", "every": "Monday 06:00", "max_age_min": 8*1440},
+    "Summarizer": {"how": "task:team_weekly", "every": "Monday 06:00", "max_age_min": 8*1440},
+    "IdeasMeeting": {"how": "task:ideas_meeting", "every": "Thursday 16:00 and when videos run low", "max_age_min": 8*1440},
+    "FactChecker": {"how": "render.yml", "every": "before every new video"}, "QualityChecker": {"how": "render.yml", "every": "after every new video"},
+    "Director": {"how": "render.yml", "every": "before every new video"}, "HookTester": {"how": "render.yml", "every": "before every new video"},
+    "ViewerTester": {"how": "render.yml", "every": "after every new video"}, "SenseChecker": {"how": "render.yml", "every": "before every new video"},
+    "CaptionWriter": {"how": "render.yml", "every": "for every new video"},
+}

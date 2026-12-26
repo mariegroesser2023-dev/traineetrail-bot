@@ -19,7 +19,9 @@ VACATIONS = [(dt.date(2026, 12, 21), dt.date(2027, 1, 8)), (dt.date(2027, 3, 29)
 
 def slot_hours(day):
     """Berlin posting hours for a date: 08:00 and 17:00 on school days, 10:00 and 18:00 on weekends, holidays and vacations."""
-    if day.weekday() >= 5 or day in HOLIDAYS or any(a <= day <= b for a, b in VACATIONS):
+    if day in HOLIDAYS:
+        return (12,)                      # public holiday: just 1 video
+    if day.weekday() >= 5 or any(a <= day <= b for a, b in VACATIONS):
         return (10, 18)
     return (8, 17)
 
@@ -140,7 +142,7 @@ def read_taps(state):
                 import chat
                 cmd = chat.interpret(text, list(state["videos"].values()))
                 if cmd: text = cmd
-                elif re.search(r"\b(hi|hello|hey|hallo|thanks|thank you|danke|good morning|ok|okay)\b", text): text = "__chat"; say("Hi! 👋 Just write what you need, for example: 'send me the christmas video', 'skip the last one', 'when is the next video?', 'is everything working?' or 'summary'.")
+                elif re.fullmatch(r"(hi|hello|hey|hallo|thanks|thank you|danke|good morning|guten morgen)[!. ]*", text): text = "__chat"; say("Hi! 👋 Just write what you need, for example: 'send me the christmas video', 'skip the last one', 'when is the next video?', 'is everything working?' or 'summary'.")
                 else: text = "__chat"; say("I didn't understand that. Try: 'send me the christmas video', 'skip the last one', 'what is coming?', 'when is the next video?', 'summary' or 'is everything working?'. For anything else, write it to Claude in the chat and I'll pass it on there.")
             if text.startswith("skip"):  # "skip" = the last video I sent; "skip 07" = that number. A skipped sent video gets replaced right away.
                 nums = [w for w in text.split()[1:]]
@@ -255,7 +257,7 @@ def post_next(state):
     now = time.time()
     times = [v["posted"] for v in state["videos"].values() if "posted" in v]
     force = state.pop("force_send", False)
-    if not force and (not slot_open(now, times) or posted_today(now, times) >= MAX_PER_DAY) or (os.environ.get("JARVIS_ANYTIME") and times and now - max(times) < 5 * 3600):
+    if not force and (not slot_open(now, times) or posted_today(now, times) >= len(slot_hours(dt.datetime.fromtimestamp(now, TZ).date()))) or (os.environ.get("JARVIS_ANYTIME") and times and now - max(times) < 5 * 3600):
         return
     ok_status = ("approved", "waiting") if not os.environ.get("IG_TOKEN") else ("approved",)
     ready = sorted((v for v in state["videos"].values() if v["status"] in ok_status), key=lambda v: (v.get("decided", 0), v["name"]))
@@ -331,7 +333,8 @@ def run():
 def morning(state):
     """The secretary: one message every morning at 07:30 Berlin time."""
     n = dt.datetime.now(TZ)
-    if n.hour * 60 + n.minute < 7 * 60 + 30 or state.get("secretary_day") == str(n.date()) or os.environ.get("JARVIS_ANYTIME"):
+    start = 7 * 60 + 30 if slot_hours(n.date())[0] == 8 else 9 * 60  # free days: later
+    if n.hour * 60 + n.minute < start or state.get("secretary_day") == str(n.date()) or os.environ.get("JARVIS_ANYTIME"):
         return
     try:
         from team.agents import Secretary

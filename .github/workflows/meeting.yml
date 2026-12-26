@@ -1,0 +1,20 @@
+name: Ideas meeting
+on:
+  schedule:
+    - cron: "0 15 * * 4"   # Thursdays 16:00 Berlin
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  meet:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python3 team/run_meeting.py
+      - run: |
+          git config user.name jarvis && git config user.email jarvis@users.noreply.github.com
+          git add team && git commit -qm "ideas meeting" && git pull -q --rebase -X theirs && git push -q || true

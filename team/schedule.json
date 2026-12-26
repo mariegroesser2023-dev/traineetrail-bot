@@ -1,0 +1,85 @@
+{
+ "FactChecker": {
+  "how": "render.yml",
+  "every": "before every new video"
+ },
+ "Director": {
+  "how": "render.yml",
+  "every": "before every new video"
+ },
+ "QualityChecker": {
+  "how": "render.yml",
+  "every": "after every new video"
+ },
+ "Analyst": {
+  "how": "task:team_weekly",
+  "every": "Monday 06:00",
+  "max_age_min": 11520
+ },
+ "Scriptwriter": {
+  "how": "task:team_weekly",
+  "every": "Monday 06:00",
+  "max_age_min": 11520
+ },
+ "SenseChecker": {
+  "how": "render.yml",
+  "every": "before every new video"
+ },
+ "Guardian": {
+  "how": "task:guardian",
+  "every": "every 10 min",
+  "max_age_min": 45
+ },
+ "TrendScout": {
+  "how": "task:team_weekly",
+  "every": "Monday 06:00",
+  "max_age_min": 11520
+ },
+ "FeedbackReader": {
+  "how": "task:team_weekly",
+  "every": "Monday 06:00",
+  "max_age_min": 11520
+ },
+ "HookTester": {
+  "how": "render.yml",
+  "every": "before every new video"
+ },
+ "ViewerTester": {
+  "how": "render.yml",
+  "every": "after every new video"
+ },
+ "CaptionWriter": {
+  "how": "render.yml",
+  "every": "for every new video"
+ },
+ "CommentHelper": {
+  "how": "task:team_weekly",
+  "every": "Monday 06:00",
+  "max_age_min": 11520
+ },
+ "SeriesPlanner": {
+  "how": "task:team_weekly",
+  "every": "Monday 06:00",
+  "max_age_min": 11520
+ },
+ "Summarizer": {
+  "how": "task:team_weekly",
+  "every": "Monday 06:00",
+  "max_age_min": 11520
+ },
+ "Boss": {
+  "how": "task:boss",
+  "every": "every hour",
+  "max_age_min": 150
+ },
+ "Secretary": {
+  "how": "jarvis loop",
+  "every": "daily 07:30 (free days 09:00)",
+  "special": "secretary_day"
+ },
+ "Countdown": {
+  "how": "task:boss",
+  "every": "hour (with the Boss)",
+  "max_age_min": 180
+ }
+}
