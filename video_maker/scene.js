@@ -182,17 +182,14 @@ const backE=x=>{x=cl(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-
 function rhymeBoard(i,t){const rows=STORY.rows,n=rows.length,beat=60/(STORY.bpm_game||88),cols=['#ff6b9d','#6bd5ff','#ffe14d','#b197fc','#ffffff'];
  g.save();g.fillStyle='rgba(20,8,60,.66)';g.fillRect(0,650,W,170+n*190);
  pill(i==1?'🎤 Rap along on the beat':'🎤 Your turn: end each line with the word',595,i==1?'#ffd166':'#3ee67a');
- const bt=t/beat,act=cl(Math.floor((bt-1)/4),0,n-1);
+ const bt=t/beat,act=cl(Math.floor((bt-1)/4),0,n-1),SX=[170,375,580];
  rows.forEach((r,k)=>{const y=720+k*190,on=bt>=1&&act==k,b0=(1+4*k)*beat,bw=(4+4*k)*beat;g.fillStyle=on?'rgba(255,255,255,.28)':'rgba(255,255,255,.11)';g.beginPath();g.roundRect(40,y,1000,150,28);g.fill();
-  if(i==1&&t>=b0-.3){const ws=[...r.line.split(' '),r.w],N=ws.length;let fs=54;g.font=fs+'px PB';while(g.measureText(ws.join(' ')).width>640&&fs>26){fs-=2;g.font=fs+'px PB'}
-   const sp=g.measureText(' ').width,wd=ws.map(w=>g.measureText(w).width),tot=wd.reduce((a,b)=>a+b,0)+sp*(N-1);let x=640-tot/2;const cx=[],al=cl((t-b0+.3)/.2,0,1),tj=ws.map((_,q)=>b0+q/(N-1)*3*beat);
-   ws.forEach((w,q)=>{cx.push(x+wd[q]/2);const last=q==N-1,lit=t>=tj[q],ps=lit&&t<tj[q]+.18?1+.18*(1-(t-tj[q])/.18):1;g.save();g.globalAlpha=al;g.translate(cx[q],y+85);g.scale(ps,ps);
-    if(last){const s2=t>=bw?backE((t-bw)/.18):1;g.scale(s2,s2);T2(w,0,0,fs,t>=bw?'#ffe14d':'rgba(255,255,255,.45)')}else T2(w,0,0,fs,lit?'#fff':'rgba(255,255,255,.6)');g.restore(); x+=wd[q]+sp});
-   if(on||t<bw+.4){let q=0;while(q<N-2&&t>=tj[q+1])q++;const fr=cl((t-tj[q])/((tj[Math.min(q+1,N-1)]-tj[q])||1),0,1),bx=cx[q]+(cx[Math.min(q+1,N-1)]-cx[q])*fr,by2=y+20-Math.sin(Math.PI*fr)*60;
-    g.fillStyle='#ff6b9d';g.beginPath();g.arc(bx,by2,19,0,TAU);g.fill();g.fillStyle='rgba(255,255,255,.7)';g.beginPath();g.arc(bx-6,by2-6,6,0,TAU);g.fill()}}
-  if(i==2&&on){T2('… … …',500,y+75,70,'rgba(255,255,255,.55)');T2(r.w,830,y+75,64,'#ffe14d')}
-  const wt=bw,pop=(i==1&&t>=wt&&t<wt+.3)?1+.12*(1-(t-wt)/.3):1;
-  g.save();g.translate(185,y+75);g.scale(pop,pop);g.fillStyle='rgba(0,0,0,.28)';g.beginPath();g.roundRect(-125,-67,250,150,30);g.fill();g.fillStyle=cols[k%cols.length];g.beginPath();g.roundRect(-125,-75,250,150,30);g.fill();T2(r.w,0,0,76,'#1b1035');g.restore()});
+  const tj=[0,1,2,3].map(q=>b0+q*beat);
+  SX.forEach((x,q)=>{const hit=on&&t>=tj[q]&&t<tj[q]+.2,sc=hit?1.1:1;g.save();g.translate(x,y+75);g.scale(sc,sc);g.fillStyle=hit?'rgba(255,255,255,.55)':'rgba(255,255,255,.2)';g.beginPath();g.roundRect(-85,-38,170,76,38);g.fill();g.restore()});
+  const pop=(t>=bw&&t<bw+.3)?1+.12*(1-(t-bw)/.3):1;
+  g.save();g.translate(885,y+75);g.scale(pop,pop);g.fillStyle='rgba(0,0,0,.28)';g.beginPath();g.roundRect(-125,-67,250,150,30);g.fill();g.fillStyle=cols[k%cols.length];g.beginPath();g.roundRect(-125,-75,250,150,30);g.fill();T2(r.w,0,0,76,'#1b1035');g.restore();
+  if(on){const px=[...SX,885],q0=cl(Math.floor((t-b0)/beat),0,2),fr=cl((t-tj[q0])/beat,0,1),bx=px[q0]+(px[q0+1]-px[q0])*fr,by2=y+75-Math.sin(Math.PI*fr)*80-46;
+   g.fillStyle='#ff6b9d';g.beginPath();g.arc(bx,by2,19,0,TAU);g.fill();g.fillStyle='rgba(255,255,255,.7)';g.beginPath();g.arc(bx-6,by2-6,6,0,TAU);g.fill()}});
  {const yy=720+act*190+136;for(let d=0;d<4;d++){const on=Math.floor(bt%4)==d&&bt>=1;g.fillStyle=on?'#ffe14d':'rgba(255,255,255,.3)';g.beginPath();g.arc(540+(d-1.5)*46,yy,on?9:6,0,TAU);g.fill()}}
  g.restore()}
 function snowfall(T){g.save();g.fillStyle='#fff';for(let k=0;k<90;k++){const sd=(k*7919%1000)/1000,sp=.06+(k*131%100)/1500,x=(sd*W+Math.sin(T*1.1+k)*35+W)%W,y=(((T*sp*H+(k*337%1000)/1000*H))%(H+40))-20,r=3+(k%5)*1.6;g.globalAlpha=.55+(k%4)*.1;g.beginPath();g.arc(x,y,r,0,TAU);g.fill()}g.restore()}
