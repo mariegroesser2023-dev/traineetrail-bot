@@ -705,6 +705,14 @@
    "status": "waiting",
    "decided": 1798306557.2948613,
    "format": "challenge"
+  },
+  "465062728cfd2d62": {
+   "name": "32_app_surprise.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@f474a2538a766effb7fb11537c28b68776085b62/queue/32_app_surprise.mp4",
+   "caption": "A real exercise from the app: sing the alphabet like a pop star for 10 seconds \ud83c\udfa4 Do it and comment how it went \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798307047.02852,
+   "format": "challenge"
   }
  },
  "secretary_day": "2026-12-26",
