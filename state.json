@@ -566,6 +566,14 @@
    "status": "waiting",
    "decided": 1798244041.2990677,
    "format": "learn"
+  },
+  "6effc26894a9d019": {
+   "name": "18_hold_low_note.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@0af9236ca48d3213856a9acf3a0c7947c82f231c/queue/18_hold_low_note.mp4",
+   "caption": "10-second challenge: hold a low A. Can you? \ud83c\udfa4\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798244592.0760427,
+   "format": "challenge"
   }
  },
  "pick": "40",
