@@ -713,6 +713,14 @@
    "status": "waiting",
    "decided": 1798307047.02852,
    "format": "challenge"
+  },
+  "f513985e42296965": {
+   "name": "33_app_lyrics.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@52e29a31fae4252fc7f6139b7c659dfec199500e/queue/33_app_lyrics.mp4",
+   "caption": "A real exercise from the app: write one lyric line about your day in 10 seconds \u270d\ufe0f Drop it in the comments \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798307415.1186993,
+   "format": "challenge"
   }
  },
  "secretary_day": "2026-12-26",
