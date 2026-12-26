@@ -16,3 +16,4 @@
 - "Say the word on beat": rounds that get longer (remember and say the words in order, on a beat). Idea for us: 3 rounds, words from our own list, own colours/layout.
 - What works in all three: ONE simple task, big text hook in the first second, something moving that tells you WHEN to act, rounds that get harder. Keep these; change layout, colours, wording and sounds.
 - The rhyme board was changed (word cards left, beat dots, brand colours) so it does not look like the "Rhyme Game" reel.
+- "Shoulder pop" dance reel: a rhythm-game lane (notes fall into a left lane and a right lane, long note = hold) with a stick figure doing the move. Why it works: you SEE exactly when to move, one tiny move, easy for non-dancers, steps get harder (warm up, keep up, hold, now move). Idea for us (own look, own move): one tiny move, two lanes, our brand colours, our 3D person, own beat. Do not copy their lane look, title style or wording.
