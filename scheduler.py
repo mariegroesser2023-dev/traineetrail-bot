@@ -8,6 +8,7 @@ ROOT = Path(__file__).resolve().parent; TZ = ZoneInfo("Europe/Berlin"); F = ROOT
 TASKS = {  # name: (script, rule)   rule: ("every", minutes) | ("weekly", weekday, hour) with weekday Mon=0
     "guardian": ("team/run_guardian.py", ("every", 10)),
     "boss": ("team/run_boss.py", ("every", 60)),
+    "bughunt": ("team/run_bughunt.py", ("every", 360)),
     "team_weekly": ("team/run_weekly.py", ("weekly", 0, 6)),
     "ideas_meeting": ("team/run_meeting.py", ("weekly", 3, 16)),
 }

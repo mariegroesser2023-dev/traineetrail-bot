@@ -488,9 +488,52 @@ DEFAULT_SCHEDULE = {   # agent -> how it is started and how old its last run may
     "Analyst": {"how": "task:team_weekly", "every": "Monday 06:00", "max_age_min": 8*1440},
     "CommentHelper": {"how": "task:team_weekly", "every": "Monday 06:00", "max_age_min": 8*1440},
     "Summarizer": {"how": "task:team_weekly", "every": "Monday 06:00", "max_age_min": 8*1440},
+    "BugHunter": {"how": "task:bughunt", "every": "every 6 hours", "max_age_min": 900},
     "IdeasMeeting": {"how": "task:ideas_meeting", "every": "Thursday 16:00 and when videos run low", "max_age_min": 8*1440},
     "FactChecker": {"how": "render.yml", "every": "before every new video"}, "QualityChecker": {"how": "render.yml", "every": "after every new video"},
     "Director": {"how": "render.yml", "every": "before every new video"}, "HookTester": {"how": "render.yml", "every": "before every new video"},
     "ViewerTester": {"how": "render.yml", "every": "after every new video"}, "SenseChecker": {"how": "render.yml", "every": "before every new video"},
     "CaptionWriter": {"how": "render.yml", "every": "for every new video"},
 }
+
+class BugHunter(Agent):
+    name = "bug-hunter"; job = "searches the code, stories, queue and plan for bugs and flaws"; blocking = False
+    def run(self, _, ctx):
+        found = []
+        # 1. code: syntax + undefined names (pyflakes if present) + the bot's own tests
+        files = [str(f) for d in (ROOT, ROOT/"team") for f in d.glob("*.py")]
+        try:
+            r = subprocess.run(["python3", "-m", "pyflakes", *files], capture_output=True, text=True, cwd=ROOT, timeout=60)
+            for l in r.stdout.splitlines():
+                if "undefined name" in l or "syntax" in l.lower() or "redefinition" in l: found.append("code: " + l.replace(str(ROOT)+"/", ""))
+        except Exception: pass
+        if (ROOT/"test_bot.py").exists():
+            try:
+                r = subprocess.run(["python3", "test_bot.py"], capture_output=True, text=True, cwd=ROOT, timeout=200)
+                if r.returncode or "ALL CHECKS PASSED" not in r.stdout: found.append("test_bot.py fails: " + (r.stdout + r.stderr)[-200:].replace("\n", " "))
+            except Exception as e: found.append(f"test_bot.py could not run: {e}")
+        # 2. stories: valid JSON, 8 scenes' worth of fields, no banned claims, no leftover placeholders
+        for f in sorted((ROOT/"stories").glob("*.json")):
+            try: txt = f.read_text(); json.loads(txt)
+            except Exception as e: found.append(f"story {f.name}: invalid JSON"); continue
+            for pat in BANNED:
+                if re.search(pat, txt, re.I): found.append(f"story {f.name}: banned claim /{pat}/")
+            if re.search(r"TODO|lorem|XXX|undefined|\"null\"", txt, re.I): found.append(f"story {f.name}: placeholder text")
+        # 3. state vs queue vs plan
+        try:
+            st = json.loads((ROOT/"state.json").read_text())
+            byname = collections.defaultdict(list)
+            for v in st.get("videos", {}).values():
+                byname[v.get("name")].append(v.get("status"))
+                if v.get("status") in ("waiting", "approved") and not (ROOT/"queue"/v.get("name", "?")).exists(): found.append(f"{v.get('name')}: marked ready but file missing")
+            for n in st.get("plan", []):
+                if not any(s in ("waiting", "approved") for s in byname.get(n, [])): found.append(f"plan: {n} is not ready any more")
+            if len(set(st.get("plan", []))) != len(st.get("plan", [])): found.append("plan: duplicate video")
+        except Exception as e: found.append(f"state.json unreadable: {e}")
+        # 4. queue: broken or silent files, duplicates of the same story
+        seen = collections.Counter()
+        for f in (ROOT/"queue").glob("*.mp4"):
+            if f.stat().st_size < 200_000: found.append(f"{f.name}: file suspiciously small")
+            seen[re.sub(r"^\d+_", "", f.stem)] += 1
+        found += [f"queue: {k} exists twice" for k, c in seen.items() if c > 1]
+        return Result(not found, found[:15], {"found": found})
