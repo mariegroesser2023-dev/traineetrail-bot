@@ -686,7 +686,7 @@
    "name": "40_rhyme_xmas.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@67d612d66ec530e33898def60212f94098090139/queue/40_rhyme_xmas.mp4",
    "caption": "\ud83c\udf84 Christmas rap challenge! Rap a line that ends with the written word, on the beat. Comment your best line \ud83d\udc47 Merry Christmas!\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "skipped",
    "decided": 1798303805.0546405,
    "format": "rhyme"
   },
@@ -744,6 +744,14 @@
    "caption": "Rap challenge! Rap a line that ends with the written word, on the beat. Comment your best line \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
    "status": "waiting",
    "decided": 1798328672.5425138,
+   "format": "rhyme"
+  },
+  "6941423c0523aa91": {
+   "name": "40_rhyme_xmas.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@3f8bcc6bda2d3a01e83aa4e725fe2bf06f2d648a/queue/40_rhyme_xmas.mp4",
+   "caption": "\ud83c\udf84 Christmas rap challenge! Rap a line that ends with the written word, on the beat. Comment your best line \ud83d\udc47 Merry Christmas!\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798329130.8528535,
    "format": "rhyme"
   }
  },
