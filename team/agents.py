@@ -194,11 +194,15 @@ class CaptionWriter(Agent):
     TAGS = {"challenge": "#vocalchallenge #singing #holdthenote #singer #voicetraining", "rhyme": "#rapchallenge #freestyle #rapper #flow #bars",
             "myth": "#mythbusting #singingtips #voicetips #singer", "tip": "#singingtips #dancetips #practice #voicetraining",
             "callout": "#singer #dancer #audition #kpoptrainee", "learn": "#kpop #genre #stagepresence #audition", "abc": "#singer #dancer #quiz"}
-    ASK = ["Comment your best one 👇", "Tag a friend who could do this 👇", "Did you manage it? Tell us below 👇", "Which one are you? Comment below 👇"]
+    ASK = {"challenge": ["Comment how long you held it 👇", "Tag a friend and try it together 👇"], "rhyme": ["Comment your best line 👇", "Tag a friend and rap it together 👇"],
+           "myth": ["Did you believe this one? Tell us below 👇", "Which myth should we bust next? 👇"], "tip": ["Save this for your next practice 👇", "Tried it? Tell us how it went 👇"],
+           "callout": ["Is this you? Comment below 👇", "Tag someone who needs to see this 👇"], "learn": ["What do you think? Comment below 👇", "Save this for later 👇"],
+           "abc": ["Which one are you? Comment below 👇"]}
     def run(self, story, ctx):
-        n = sum(ord(c) for c in story.get("id", "x")) % len(self.ASK)
+        asks = self.ASK.get(story.get("format"), self.ASK["challenge"]); n = sum(ord(c) for c in story.get("id", "x")) % len(asks)
         base = story.get("caption", "").split("👇")[0].rstrip()
-        cap = f"{base} {self.ASK[n]}\n\nTraineeTrail: coming soon.\n{self.TAGS.get(story.get('format'), '#singing #dance #rap')} #traineetrail"
+        for q in ("Comment your best line", "Comment your best one", "Comment A, B or C", "Which one are you"): base = base.split(q)[0].rstrip()
+        cap = f"{base} {asks[n]}\n\nTraineeTrail: coming soon.\n{self.TAGS.get(story.get('format'), '#singing #dance #rap')} #traineetrail"
         return Result(True, ["caption ready"], {"caption": cap})
 
 class CommentHelper(Agent):
