@@ -22,7 +22,6 @@
  "15_slow_choreo",
  "17_hold_the_g",
  "40_rhyme_xmas",
- "39_rhyme_fire",
  "34_genre_rnb",
  "35_genre_hiphop",
  "36_genre_kpop",
@@ -31,5 +30,6 @@
  "18_hold_low_note",
  "19_hold_the_e",
  "20_rhyme_win",
- "21_rhyme_cat"
+ "21_rhyme_cat",
+ "39_rhyme_fire"
 ]
