@@ -662,7 +662,7 @@
    "name": "20_rhyme_win.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@b23f0a777ac8a49f57846b765a50f701ad743d2f/queue/20_rhyme_win.mp4",
    "caption": "Rap challenge! Rap a line that ends with the written word, on the beat. Comment your best line \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "skipped",
    "decided": 1798301356.7728817,
    "format": "rhyme"
   },
@@ -721,6 +721,14 @@
    "status": "waiting",
    "decided": 1798307415.1186993,
    "format": "challenge"
+  },
+  "e3172c231f41a5f3": {
+   "name": "20_rhyme_win.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@e3b4af2cc546d9c74150fb9417cd7b28da002f43/queue/20_rhyme_win.mp4",
+   "caption": "Rap challenge! Rap a line that ends with the written word, on the beat. Comment your best line \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798327489.1079895,
+   "format": "rhyme"
   }
  },
  "secretary_day": "2026-12-26",
