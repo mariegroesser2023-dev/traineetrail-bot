@@ -353,6 +353,16 @@ class Boss(Agent):
             qc = QualityChecker().run(newest, ctx)
             if not qc.ok: problems.append(f"{newest.name}: " + "; ".join(qc.notes))
         elif newest: ok.append("(video quality not checked here: no ffmpeg)")
+        # bug hunt: the Boss runs the Bug Hunter itself, fixes what is safe and reports the rest
+        try:
+            bugs = BugHunter().run(None, {}).data.get("found", [])
+            sf = ROOT/"state.json"; st2 = json.loads(sf.read_text()); changed = False
+            for b in bugs:
+                m = re.match(r"plan: (\S+) is not ready any more", b)
+                if m and m.group(1) in st2.get("plan", []): st2["plan"].remove(m.group(1)); changed = True; fixed.append(f"took {m.group(1)} out of the plan (not ready)")
+                else: problems.append("bug hunter: " + b)
+            if changed: sf.write_text(json.dumps(st2, indent=1, ensure_ascii=False))
+        except Exception as e: ok.append(f"(bug hunt skipped: {e})")
         if problems:  # leave a note for Claude: say 'fix it' in the chat and it is handled
             (ROOT/"team"/"inbox"/"boss_problems.md").write_text("TASK (Boss found, could not fix alone):\n" + "\n".join("- " + x for x in problems) + "\n")
         elif (ROOT/"team"/"inbox"/"boss_problems.md").exists(): (ROOT/"team"/"inbox"/"boss_problems.md").unlink()
@@ -488,7 +498,7 @@ DEFAULT_SCHEDULE = {   # agent -> how it is started and how old its last run may
     "Analyst": {"how": "task:team_weekly", "every": "Monday 06:00", "max_age_min": 8*1440},
     "CommentHelper": {"how": "task:team_weekly", "every": "Monday 06:00", "max_age_min": 8*1440},
     "Summarizer": {"how": "task:team_weekly", "every": "Monday 06:00", "max_age_min": 8*1440},
-    "BugHunter": {"how": "task:bughunt", "every": "every 6 hours", "max_age_min": 900},
+    "BugHunter": {"how": "task:boss", "every": "every hour (the Boss runs it)", "max_age_min": 180},
     "IdeasMeeting": {"how": "task:ideas_meeting", "every": "Thursday 16:00 and when videos run low", "max_age_min": 8*1440},
     "FactChecker": {"how": "render.yml", "every": "before every new video"}, "QualityChecker": {"how": "render.yml", "every": "after every new video"},
     "Director": {"how": "render.yml", "every": "before every new video"}, "HookTester": {"how": "render.yml", "every": "before every new video"},
