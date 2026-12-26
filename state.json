@@ -646,7 +646,7 @@
    "name": "39_rhyme_fire.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@2fef7353eb7da635c3df1ff42b5f7ec7dcb7e263/queue/39_rhyme_fire.mp4",
    "caption": "Rap challenge! Rap a line that ends with the written word, on the beat. Comment your best line \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "skipped",
    "decided": 1798300009.4489014,
    "format": "rhyme"
   },
@@ -672,6 +672,14 @@
    "caption": "Rap challenge! Rap a line that ends with the written word, on the beat. Comment your best line \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
    "status": "waiting",
    "decided": 1798302215.452109,
+   "format": "rhyme"
+  },
+  "5b06b15a04c8887c": {
+   "name": "39_rhyme_fire.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@295a9bd8032469e1e7314363ce19993226dbcbdb/queue/39_rhyme_fire.mp4",
+   "caption": "Rap challenge! Rap a line that ends with the written word, on the beat. Comment your best line \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798303070.1704795,
    "format": "rhyme"
   }
  },
