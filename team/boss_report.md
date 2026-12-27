@@ -1,5 +1,5 @@
 ✅ Everything works.
 🔧 Fixed:
-- BugHunter is late (last run 23 h ago): ran it now
+- BugHunter is late (last run 24 h ago): ran it now
 
-Checked: state.json readable; videos are being made; Jarvis is running; (video quality not checked here: no ffmpeg)
+Checked: state.json readable; Jarvis is running; (video quality not checked here: no ffmpeg)
