@@ -179,6 +179,11 @@ def read_taps(state):
                     say(("Sending video " if text.startswith("send") else "Video ") + nn + (" in a minute." if text.startswith("send") else " is next at the next slot."))
                 else:
                     say("No waiting video with number " + nn + ". Send 'queue' to see the list.")
+            elif text.startswith(("posted", "unposted")):   # "posted 12" / "unposted 12" (no number = the last video I sent)
+                nums = re.findall(r"\d+", text)
+                hit = [v for v in state["videos"].values() if nums and v["name"].startswith(nums[0].zfill(2)) and v["status"] in ("posted", "waiting", "approved", "unposted", "skipped")]
+                video = (hit[-1] if hit else None) if nums else last_sent(state)
+                say(mark_posted(state, video, text.startswith("posted")) if video else "Which video? Send for example: posted 12")
             elif text == "send":   # no number: the next planned video, right now
                 state["force_send"] = True
                 say("Sending the next video in a few seconds.")
@@ -254,6 +259,13 @@ def read_taps(state):
                     else: msg = "😴 Noted: video " + video["name"][:2] + " was boring. The type stays; the idea gets reworked."
                     note_to_inbox(video, reason)
                     say(msg)
+        elif data.startswith(("pd:", "np:")):   # did you really post it?
+            answer, _, digest = data.partition(":")
+            video = state["videos"].get(digest)
+            if video:
+                try: tg("editMessageReplyMarkup", chat_id=cid, message_id=tap["message"].get("message_id", 0), reply_markup={"inline_keyboard": [[{"text": "✅ Posted" if answer == "pd" else "❌ Not posted", "callback_data": "x:" + digest}]]})
+                except RuntimeError: pass
+                say(mark_posted(state, video, answer == "pd"))
         else:
           answer, _, digest = data.partition(":")
           video = state["videos"].get(digest)
@@ -315,7 +327,8 @@ def post_next(state):
     if not os.environ.get("IG_TOKEN"):  # manual mode: send it to you to post by hand
         digest = next(d for d, v in state["videos"].items() if v is video)
         cap = ("🎬 VIDEO " + video["name"][:2] + "  ⏰ Time to post!\n\n" + video["caption"] + "\n\n📌 Pin this as your first comment:\n" + first_comment(video))[:1024]
-        mk = json.dumps({"inline_keyboard": [[{"text": "👍 Good video", "callback_data": "ok:" + digest}, {"text": "👎 Bad video", "callback_data": "no:" + digest}]]})
+        mk = json.dumps({"inline_keyboard": [[{"text": "👍 Good video", "callback_data": "ok:" + digest}, {"text": "👎 Bad video", "callback_data": "no:" + digest}],
+                                           [{"text": "✅ I posted it", "callback_data": "pd:" + digest}, {"text": "❌ Didn't post it", "callback_data": "np:" + digest}]]})
         try:
             tg("sendVideo", chat_id=os.environ["TELEGRAM_CHAT_ID"], video=video["url"], caption=cap, reply_markup=mk)
         except Exception as e:
@@ -386,9 +399,24 @@ POLLS = {  # a question for the comments (Umfrage). Jarvis shows it under every 
 def first_comment(video):
     opts = POLLS.get(video.get("format", "abc"), POLLS["abc"]); return opts[sum(map(ord, video["name"])) % len(opts)]
 
+def mark_posted(state, video, did):
+    """You tell Jarvis whether you really posted a video. Not posted = it goes back to the queue tomorrow and does not count for today."""
+    n = video["name"][:2]
+    if did:
+        video.update(status="posted", confirmed=True); video.setdefault("posted", time.time())
+        return f"✅ Video {n} counted as posted."
+    video.pop("posted", None); video.update(status="unposted", confirmed=False, unposted_day=str(dt.datetime.now(TZ).date()))
+    return f"↩️ Video {n} was not posted. It does not count for today and comes back in the queue tomorrow."
+
+def last_sent(state):
+    sent = [v for v in state["videos"].values() if v.get("posted")]
+    return max(sent, key=lambda v: v["posted"]) if sent else None
+
 def morning(state):
     """The secretary: one message every morning at 07:30 Berlin time."""
     n = dt.datetime.now(TZ)
+    for v in state["videos"].values():   # videos you did not post yesterday come back in the queue
+        if v["status"] == "unposted" and v.get("unposted_day") != str(n.date()): v["status"] = "waiting"; v["decided"] = time.time()
     start = 7 * 60 + 30 if slot_hours(n.date())[0] == 8 else 9 * 60  # free days: later
     if n.hour * 60 + n.minute < start or state.get("secretary_day") == str(n.date()) or os.environ.get("JARVIS_ANYTIME"):
         return
