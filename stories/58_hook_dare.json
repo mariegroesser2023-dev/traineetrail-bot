@@ -1,0 +1,63 @@
+{
+ "id": "58_hook_dare",
+ "format": "challenge",
+ "hook": "Hold this note. Don't laugh. 10 seconds.",
+ "sting": "none",
+ "question": "Listen. This is A. Sing ahh and don't laugh.",
+ "options": [],
+ "labels": [],
+ "speak": "Step {L}.",
+ "cta": "Sing ahh. Go!",
+ "timer_label": "Sing along with me",
+ "reveal": "Nice! Try again tomorrow.",
+ "answer": null,
+ "style": "pop",
+ "bpm_q": 70,
+ "bpm_app": 92,
+ "melody": [
+  [
+   60,
+   0.6
+  ],
+  [
+   64,
+   0.6
+  ],
+  [
+   67,
+   0.8
+  ]
+ ],
+ "look": {
+  "top": "#8ecae6",
+  "pants": "#023047",
+  "hair": "#e5989b"
+ },
+ "stage": {
+  "eq": [
+   "#03045e",
+   "#0077b6",
+   "#00b4d8",
+   "#48cae4",
+   "#90e0ef"
+  ],
+  "spot": [
+   "#90e0ef",
+   "#ffffff",
+   "#f72585",
+   "#ffffff",
+   "#90e0ef"
+  ]
+ },
+ "caption": "Hold this note. Don't laugh. 10 seconds 😂 Send it to a friend who can't.",
+ "tag1": {
+  "text": "♪ One note · ahh",
+  "color": "#8ecae6"
+ },
+ "cam": "low",
+ "groove": "pop",
+ "key": 57,
+ "note": 69,
+ "hook_type": "dare",
+ "set": "bedroom"
+}

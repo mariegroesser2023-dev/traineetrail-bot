@@ -1,0 +1,63 @@
+{
+ "id": "59_hook_command",
+ "format": "challenge",
+ "hook": "Sing this note with me. Right now.",
+ "sting": "none",
+ "question": "Listen. This is D. Sing ahh with me.",
+ "options": [],
+ "labels": [],
+ "speak": "Step {L}.",
+ "cta": "Sing ahh. Go!",
+ "timer_label": "Sing along with me",
+ "reveal": "Nice! Try again tomorrow.",
+ "answer": null,
+ "style": "pop",
+ "bpm_q": 70,
+ "bpm_app": 92,
+ "melody": [
+  [
+   60,
+   0.6
+  ],
+  [
+   64,
+   0.6
+  ],
+  [
+   67,
+   0.8
+  ]
+ ],
+ "look": {
+  "top": "#b197fc",
+  "pants": "#2a1b4a",
+  "hair": "#ff6b9d"
+ },
+ "stage": {
+  "eq": [
+   "#03045e",
+   "#0077b6",
+   "#00b4d8",
+   "#48cae4",
+   "#90e0ef"
+  ],
+  "spot": [
+   "#90e0ef",
+   "#ffffff",
+   "#f72585",
+   "#ffffff",
+   "#90e0ef"
+  ]
+ },
+ "caption": "Sing this note with me. Right now. No one is watching 🎤",
+ "tag1": {
+  "text": "♪ One note · ahh",
+  "color": "#b197fc"
+ },
+ "cam": "orbit",
+ "groove": "chill",
+ "key": 50,
+ "note": 62,
+ "hook_type": "command",
+ "set": "stage"
+}

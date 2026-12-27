@@ -33,3 +33,15 @@
 - Challenges got about 15x the views of tips, and brought nearly all new followers. Myths are in between. Plain tips are weak: most viewers leave within the first seconds (watch curve falls to 50% very early).
 - 85–89% of views come from the Reels tab (non-followers), so Instagram is pushing the reels to new people. The hook decides everything.
 - Actions: (1) every 2nd video is a challenge (changed in bot.py), (2) rewrite tips as small challenges ("Try this for 10 seconds") with the hook in the first second, (3) more memes/stories, (4) keep rap videos with more time per line (7 beats), because a viewer said it was too fast.
+
+## Hook test (Dec 28, "scale method"): 5 hook variants of the best format (hold one note)
+Same challenge, only the hook line (+note, set, look) differs. After posting, compare views / avg watch time / new followers per hook.
+| Video | Hook type | Hook text | Views | Avg watch | New followers |
+|---|---|---|---|---|---|
+| 56_hook_question | question | Can you hold one note for 10 seconds? | | | |
+| 57_hook_pov | POV | POV: your friend says you can't hold a note. | | | |
+| 58_hook_dare | dare | Hold this note. Don't laugh. 10 seconds. | | | |
+| 59_hook_command | direct command | Sing this note with me. Right now. | | | |
+| 60_hook_name | named series | Note Hold #1: sing one note for 10 seconds. | | | |
+Baseline: "10-second challenge: hold one note" = 2,479 views, 14 s avg, 6 new followers.
+Trend sources read (generic only, nothing copied): meanceo Reels trends Dec 2026 (payoff in first 3 s, familiar format, text works on mute), virlo (POV and trend-reference openers do well; under 15 s videos get more views; one simple action anyone can copy; clear searchable name).

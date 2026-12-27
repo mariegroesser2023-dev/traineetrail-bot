@@ -1,0 +1,63 @@
+{
+ "id": "60_hook_name",
+ "format": "challenge",
+ "hook": "Note Hold #1: sing one note for 10 seconds.",
+ "sting": "none",
+ "question": "Listen. This is F. Sing ahh on it.",
+ "options": [],
+ "labels": [],
+ "speak": "Step {L}.",
+ "cta": "Sing ahh. Go!",
+ "timer_label": "Sing along with me",
+ "reveal": "Nice! Try again tomorrow.",
+ "answer": null,
+ "style": "pop",
+ "bpm_q": 70,
+ "bpm_app": 92,
+ "melody": [
+  [
+   60,
+   0.6
+  ],
+  [
+   64,
+   0.6
+  ],
+  [
+   67,
+   0.8
+  ]
+ ],
+ "look": {
+  "top": "#6bd5ff",
+  "pants": "#14213d",
+  "hair": "#ffe14d"
+ },
+ "stage": {
+  "eq": [
+   "#03045e",
+   "#0077b6",
+   "#00b4d8",
+   "#48cae4",
+   "#90e0ef"
+  ],
+  "spot": [
+   "#90e0ef",
+   "#ffffff",
+   "#f72585",
+   "#ffffff",
+   "#90e0ef"
+  ]
+ },
+ "caption": "Note Hold #1 🎤 Sing one note for 10 seconds. Come back tomorrow for #2!",
+ "tag1": {
+  "text": "♪ One note · ahh",
+  "color": "#6bd5ff"
+ },
+ "cam": "high",
+ "groove": "dance",
+ "key": 53,
+ "note": 65,
+ "hook_type": "name",
+ "set": "studio"
+}
