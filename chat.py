@@ -23,9 +23,10 @@ def interpret(text, videos=()):
     if m: return "done " + m.group(4)
     if _has(t, "launch", "start the app", "get the app started", "app checklist", "release the app", "publish the app"): return "launch"
     if _has(t, "help", "what can you", "commands", "hilfe"): return "help"
-    if _has(t, "send", "give me", "i want", "i need", "post", "schick", "gib mir") and not _has(t, "don't", "do not"):
+    if _has(t, "send", "give me", "i want", "i need", "can i get", "can i have", "show me", "post", "schick", "gib mir", "gib") and not _has(t, "don't", "do not"):
         n = find_video(t, videos)
         if n: return ("send " if _has(t, "now", "right away", "immediately", "jetzt", "asap") else "next ") + n
+        if _has(t, "video", "one", "next", "another", "more", "clip", "reel", "was neues", "naechste", "nächste"): return "send"   # "send me the next video" = the next planned video, right now
     if _has(t, "skip", "bad", "remove", "delete", "don't like", "do not like", "dont like", "bad video", "not good", "boring", "wrong", "weg", "ersetz", "replace", "another", "different one", "new one"):
         n = find_video(t, videos); return "skip " + n if n else "skip"
     if _has(t, "queue", "waiting", "how many", "what videos", "which videos", "what's coming", "whats coming", "what is coming", "list"): return "queue"

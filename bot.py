@@ -179,6 +179,9 @@ def read_taps(state):
                     say(("Sending video " if text.startswith("send") else "Video ") + nn + (" in a minute." if text.startswith("send") else " is next at the next slot."))
                 else:
                     say("No waiting video with number " + nn + ". Send 'queue' to see the list.")
+            elif text == "send":   # no number: the next planned video, right now
+                state["force_send"] = True
+                say("Sending the next video in a few seconds.")
             elif text in ("check", "boss", "health"):
                 try:
                     from team.agents import Boss
