@@ -288,7 +288,7 @@ def choose(ready, posted):
     different = [v for v in ready if not last or v.get("format", "abc") != last.get("format", "abc")]
     other_place = [v for v in ready if not last or vset(v) != vset(last)]
     pool = fresh or different or other_place or ready
-    if len(posted) >= 2 and not any(v.get("format") in CHALLENGE for v in posted[-2:]):
+    if len(posted) >= 1 and posted[-1].get("format") not in CHALLENGE:   # numbers Dec 27: challenges get ~15x the views, so every 2nd video is one
         pool = [v for v in pool if v.get("format") in CHALLENGE] or pool
     return pool[0]
 

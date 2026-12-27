@@ -20,3 +20,16 @@
 
 ## Viewer comment (Dec 27): "It goes too fast!! I need more time to fit more bars!!"
 - Rap challenges (rhyme format) must give each line MORE time. Changed: 7 beats per line (was 4) and tempo 80 (was 88). Ball hops on beats 0, 2, 4, end word on beat 6. Keep at least 7 beats per line in future rap/rhyme videos; never faster than 80 BPM. Viewers' comments are the best feedback: note them here.
+
+## Instagram numbers, Dec 27 (user screenshots, 12 followers, 6 reels, 3,040 views in 30 days)
+| Reel | Views | Avg watch | Likes | Saves | New followers |
+|---|---|---|---|---|---|
+| Hold one note (challenge) | 2,479 | 14 s | 82 | 23 | 6 |
+| Rap challenge "end every line with the word" | 2,313 | 12 s | 101 | 15 | 5 |
+| Myth "rap is just talking fast" | 953 | 8 s | 59 | 10 | 2 |
+| Tip "Stop practising only in the mirror" | 158 | 6 s | 3 | 1 | 0 |
+| Tip "Don't cram the night before" | 160 | – | – | – | – |
+| Tip "big stage" | 162 | – | – | – | – |
+- Challenges got about 15x the views of tips, and brought nearly all new followers. Myths are in between. Plain tips are weak: most viewers leave within the first seconds (watch curve falls to 50% very early).
+- 85–89% of views come from the Reels tab (non-followers), so Instagram is pushing the reels to new people. The hook decides everything.
+- Actions: (1) every 2nd video is a challenge (changed in bot.py), (2) rewrite tips as small challenges ("Try this for 10 seconds") with the hook in the first second, (3) more memes/stories, (4) keep rap videos with more time per line (7 beats), because a viewer said it was too fast.
