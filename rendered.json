@@ -32,7 +32,6 @@
  "31_app_mistake",
  "32_app_surprise",
  "33_app_lyrics",
- "21_rhyme_cat",
  "39_rhyme_fire",
  "40_rhyme_xmas",
  "48_meme_going_out",
@@ -43,5 +42,6 @@
  "53_meme_warmup",
  "54_meme_one_line",
  "55_meme_neighbours",
- "20_rhyme_win"
+ "20_rhyme_win",
+ "21_rhyme_cat"
 ]
