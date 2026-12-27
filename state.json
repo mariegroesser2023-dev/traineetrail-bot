@@ -802,6 +802,14 @@
    "status": "waiting",
    "decided": 1798367259.9982831,
    "format": "abc"
+  },
+  "04edb82b192ec8f6": {
+   "name": "47_story_forgot.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@a8a62784a8e6bb2b5b7e84683ea4396f245d7554/queue/47_story_forgot.mp4",
+   "caption": "She forgot her words in the middle of the song. What now? Comment A, B or C \ud83c\udfa4 (animated story)\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798367777.7800283,
+   "format": "abc"
   }
  },
  "secretary_day": "2026-12-27",
