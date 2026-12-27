@@ -1,0 +1,54 @@
+{
+ "id": "64_do_you_have_a_plan",
+ "sting": "none",
+ "bpm_q": 76,
+ "bpm_app": 96,
+ "melody": [
+  [
+   64,
+   0.45
+  ],
+  [
+   67,
+   0.45
+  ],
+  [
+   71,
+   0.5
+  ]
+ ],
+ "cta": "",
+ "timer_label": "",
+ "answer": null,
+ "format": "learn",
+ "options": [],
+ "labels": [],
+ "tag2": {
+  "text": "💡 Why",
+  "color": "#ffd166"
+ },
+ "tag3": {
+  "text": "🎯 Try this",
+  "color": "#3ee67a"
+ },
+ "set": "street",
+ "hook": "Be honest: do you have a plan for this week?",
+ "tag0": {
+  "text": "📋 YOUR PLAN",
+  "color": "#ff6b9d"
+ },
+ "question": "It's easy to practise whatever feels fun.",
+ "explain": "A plan gives every day one job: sing, dance, rap or rest.",
+ "reveal": "Try this: pick ONE job for tomorrow. Write it in the comments 👇",
+ "pitch_line": "TraineeTrail gives you a weekly plan for your practice. Coming soon.",
+ "style": "hype",
+ "groove": "hype",
+ "key": 55,
+ "cam": "push",
+ "look": {
+  "top": "#ffd166",
+  "pants": "#1b1b3a",
+  "hair": "#3a2a20"
+ },
+ "caption": "Be honest: do you have a plan for this week? Write your job for tomorrow 👇"
+}

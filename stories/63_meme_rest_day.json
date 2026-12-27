@@ -1,0 +1,42 @@
+{
+ "id": "63_meme_rest_day",
+ "sting": "none",
+ "cta": "",
+ "timer_label": "",
+ "answer": null,
+ "bpm_q": 76,
+ "bpm_app": 96,
+ "melody": [
+  [
+   64,
+   0.45
+  ],
+  [
+   67,
+   0.45
+  ],
+  [
+   71,
+   0.5
+  ]
+ ],
+ "caption": "You on a rest day 😅 Tag the friend who can't stop practising 👇",
+ "format": "meme",
+ "speak": "",
+ "labels": [],
+ "question": "Me:",
+ "reveal": "Rest is part of the plan.",
+ "set": "bedroom",
+ "hook": "You, when your plan says: rest day.",
+ "options": [],
+ "style": "pop",
+ "groove": "pop",
+ "key": 62,
+ "cam": "orbit",
+ "look": {
+  "top": "#8ecae6",
+  "pants": "#023047",
+  "hair": "#e5989b"
+ },
+ "explain": "Resting. Also humming. Also practising in my head."
+}

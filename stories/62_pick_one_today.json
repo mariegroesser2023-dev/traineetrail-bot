@@ -1,0 +1,62 @@
+{
+ "id": "62_pick_one_today",
+ "format": "challenge",
+ "hook": "Pick one for today: sing, dance or rap?",
+ "sting": "none",
+ "question": "Comment your pick. Then do 10 seconds of it.",
+ "options": [],
+ "labels": [],
+ "speak": "Step {L}.",
+ "cta": "10 seconds. Go!",
+ "timer_label": "Your pick, 10 seconds",
+ "reveal": "Nice! Which one did you pick?",
+ "answer": null,
+ "style": "pop",
+ "bpm_q": 70,
+ "bpm_app": 92,
+ "melody": [
+  [
+   60,
+   0.6
+  ],
+  [
+   64,
+   0.6
+  ],
+  [
+   67,
+   0.8
+  ]
+ ],
+ "look": {
+  "top": "#6bd5ff",
+  "pants": "#14213d",
+  "hair": "#b197fc"
+ },
+ "stage": {
+  "eq": [
+   "#03045e",
+   "#0077b6",
+   "#00b4d8",
+   "#48cae4",
+   "#90e0ef"
+  ],
+  "spot": [
+   "#90e0ef",
+   "#ffffff",
+   "#f72585",
+   "#ffffff",
+   "#90e0ef"
+  ]
+ },
+ "caption": "Sing, dance or rap? Comment your pick, then do 10 seconds 👇",
+ "tag1": {
+  "text": "🎤 Sing · 💃 Dance · 🎧 Rap",
+  "color": "#6bd5ff"
+ },
+ "cam": "high",
+ "groove": "dance",
+ "key": 50,
+ "note": 62,
+ "set": "studio"
+}

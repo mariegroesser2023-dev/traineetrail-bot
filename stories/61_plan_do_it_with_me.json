@@ -1,0 +1,62 @@
+{
+ "id": "61_plan_do_it_with_me",
+ "format": "challenge",
+ "hook": "Today's training plan. Do it with me.",
+ "sting": "none",
+ "question": "Task 1: sing ahh on this note.",
+ "options": [],
+ "labels": [],
+ "speak": "Step {L}.",
+ "cta": "Sing ahh. Go!",
+ "timer_label": "Task 1 of your plan",
+ "reveal": "Done! Tell me in the comments: easy or hard?",
+ "answer": null,
+ "style": "pop",
+ "bpm_q": 70,
+ "bpm_app": 92,
+ "melody": [
+  [
+   60,
+   0.6
+  ],
+  [
+   64,
+   0.6
+  ],
+  [
+   67,
+   0.8
+  ]
+ ],
+ "look": {
+  "top": "#ff6b9d",
+  "pants": "#2a1b4a",
+  "hair": "#ffe14d"
+ },
+ "stage": {
+  "eq": [
+   "#03045e",
+   "#0077b6",
+   "#00b4d8",
+   "#48cae4",
+   "#90e0ef"
+  ],
+  "spot": [
+   "#90e0ef",
+   "#ffffff",
+   "#f72585",
+   "#ffffff",
+   "#90e0ef"
+  ]
+ },
+ "caption": "Today's plan: task 1 ✅ Was it easy or hard? Tell me below 👇",
+ "tag1": {
+  "text": "📋 Today's plan",
+  "color": "#ff6b9d"
+ },
+ "cam": "orbit",
+ "groove": "pop",
+ "key": 57,
+ "note": 60,
+ "set": "bedroom"
+}
