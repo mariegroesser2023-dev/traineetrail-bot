@@ -810,6 +810,14 @@
    "status": "waiting",
    "decided": 1798367777.7800283,
    "format": "abc"
+  },
+  "04eaa5a02f0231bc": {
+   "name": "48_meme_going_out.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@19b1b02f31a4ab5db46547c2e7d5c9ece4ec2f66/queue/48_meme_going_out.mp4",
+   "caption": "Everyone is going out tonight. Me: practising my audition song \ud83d\ude05 Tag the friend who does this \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798368332.8628252,
+   "format": "meme"
   }
  },
  "secretary_day": "2026-12-27",
