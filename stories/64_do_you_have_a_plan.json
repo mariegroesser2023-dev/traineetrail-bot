@@ -32,15 +32,15 @@
   "color": "#3ee67a"
  },
  "set": "street",
- "hook": "Be honest: do you have a plan for this week?",
+ "hook": "You want to train. Then: \"I'll do it later.\"",
  "tag0": {
   "text": "📋 YOUR PLAN",
   "color": "#ff6b9d"
  },
- "question": "It's easy to practise whatever feels fun.",
- "explain": "A plan gives every day one job: sing, dance, rap or rest.",
- "reveal": "Try this: pick ONE job for tomorrow. Write it in the comments 👇",
- "pitch_line": "TraineeTrail gives you a weekly plan for your practice. Coming soon.",
+ "question": "Monday: later. Wednesday: later. Sunday: the week is over.",
+ "explain": "Without a plan, it's easy to skip a day. Then another one.",
+ "reveal": "What if you had a plan with reminders?",
+ "pitch_line": "TraineeTrail makes your plan, so you can train every day. Coming soon.",
  "style": "hype",
  "groove": "hype",
  "key": 55,
@@ -50,5 +50,5 @@
   "pants": "#1b1b3a",
   "hair": "#3a2a20"
  },
- "caption": "Be honest: do you have a plan for this week? Write your job for tomorrow 👇"
+ "caption": "\"I'll do it later\" ... and the week is over 😅 What if you had a plan with reminders? Comment the day you'll start 👇"
 }
