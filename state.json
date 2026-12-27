@@ -890,6 +890,14 @@
    "status": "waiting",
    "decided": 1798373086.1677055,
    "format": "meme"
+  },
+  "add2472b3a92b8d0": {
+   "name": "20_rhyme_win.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@e3c592b1969a2a3d9dc2e399d2d22d83d06dc6be/queue/20_rhyme_win.mp4",
+   "caption": "Rap challenge! Rap a line that ends with the written word, on the beat. Comment your best line \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798373653.628039,
+   "format": "rhyme"
   }
  },
  "secretary_day": "2026-12-27",
