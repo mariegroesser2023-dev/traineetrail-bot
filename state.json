@@ -762,6 +762,14 @@
    "status": "waiting",
    "decided": 1798363961.778436,
    "format": "abc"
+  },
+  "2d6e2ade1f340e78": {
+   "name": "42_story_dare.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@a02051e65da2bb6a06ce07423a8f1b02deafae3d/queue/42_story_dare.mp4",
+   "caption": "Her friend dared her to sing in front of everyone. What does she do? Comment A, B or C \ud83c\udfa4 (animated story)\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798364682.0060387,
+   "format": "abc"
   }
  },
  "secretary_day": "2026-12-27",
