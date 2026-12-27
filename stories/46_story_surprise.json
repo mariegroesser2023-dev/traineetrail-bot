@@ -1,0 +1,43 @@
+{
+ "id": "46_story_surprise",
+ "sting": "oops",
+ "bpm_q": 76,
+ "bpm_app": 96,
+ "melody": [
+  [
+   64,
+   0.45
+  ],
+  [
+   67,
+   0.45
+  ],
+  [
+   71,
+   0.5
+  ]
+ ],
+ "cta": "Comment A, B or C!",
+ "timer_label": "comment A, B or C",
+ "answer": 1,
+ "format": "abc",
+ "set": "stage",
+ "hook": "The judges say: do something, right now.",
+ "question": "What does she do?",
+ "options": [
+  "freeze",
+  "stay calm and try something",
+  "ask to leave"
+ ],
+ "reveal": "B. She'd practised surprise challenges in TraineeTrail.",
+ "style": "pop",
+ "groove": "pop",
+ "key": 62,
+ "cam": "low",
+ "look": {
+  "top": "#ffb703",
+  "pants": "#22223b",
+  "hair": "#111111"
+ },
+ "caption": "The judges say: do something, right now. What does she do? Comment A, B or C 🎤 (animated story)"
+}

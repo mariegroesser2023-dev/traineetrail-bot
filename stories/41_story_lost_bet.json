@@ -1,0 +1,43 @@
+{
+ "id": "41_story_lost_bet",
+ "sting": "oops",
+ "bpm_q": 76,
+ "bpm_app": 96,
+ "melody": [
+  [
+   64,
+   0.45
+  ],
+  [
+   67,
+   0.45
+  ],
+  [
+   71,
+   0.5
+  ]
+ ],
+ "cta": "Comment A, B or C!",
+ "timer_label": "comment A, B or C",
+ "answer": 2,
+ "format": "abc",
+ "set": "stage",
+ "hook": "She lost a bet. Now she has to audition.",
+ "question": "What should she do?",
+ "options": [
+  "run away",
+  "wing it on the day",
+  "make a plan"
+ ],
+ "reveal": "C. She opened TraineeTrail and made a weekly plan.",
+ "style": "pop",
+ "groove": "pop",
+ "key": 62,
+ "cam": "low",
+ "look": {
+  "top": "#7209b7",
+  "pants": "#22223b",
+  "hair": "#2d2d2d"
+ },
+ "caption": "She lost a bet. Now she has to audition. What should she do? Comment A, B or C 🎤 (animated story)"
+}

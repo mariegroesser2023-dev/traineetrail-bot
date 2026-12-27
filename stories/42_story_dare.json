@@ -1,0 +1,43 @@
+{
+ "id": "42_story_dare",
+ "sting": "oops",
+ "bpm_q": 76,
+ "bpm_app": 96,
+ "melody": [
+  [
+   64,
+   0.45
+  ],
+  [
+   67,
+   0.45
+  ],
+  [
+   71,
+   0.5
+  ]
+ ],
+ "cta": "Comment A, B or C!",
+ "timer_label": "comment A, B or C",
+ "answer": 0,
+ "format": "abc",
+ "set": "studio",
+ "hook": "Her friend dared her to sing in front of everyone.",
+ "question": "What does she do?",
+ "options": [
+  "warm up first",
+  "pretend it was a joke",
+  "sing without warming up"
+ ],
+ "reveal": "A. She did a warm-up from her TraineeTrail plan first.",
+ "style": "pop",
+ "groove": "pop",
+ "key": 62,
+ "cam": "orbit",
+ "look": {
+  "top": "#f72585",
+  "pants": "#1d3557",
+  "hair": "#3a2410"
+ },
+ "caption": "Her friend dared her to sing in front of everyone. What does she do? Comment A, B or C 🎤 (animated story)"
+}

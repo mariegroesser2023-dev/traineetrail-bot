@@ -1,0 +1,43 @@
+{
+ "id": "43_story_open_audition",
+ "sting": "oops",
+ "bpm_q": 76,
+ "bpm_app": 96,
+ "melody": [
+  [
+   64,
+   0.45
+  ],
+  [
+   67,
+   0.45
+  ],
+  [
+   71,
+   0.5
+  ]
+ ],
+ "cta": "Comment A, B or C!",
+ "timer_label": "comment A, B or C",
+ "answer": 1,
+ "format": "abc",
+ "set": "bedroom",
+ "hook": "She found an open audition. It's in two weeks.",
+ "question": "How does she prepare?",
+ "options": [
+  "hope for the best",
+  "a little every day",
+  "cram the night before"
+ ],
+ "reveal": "B. One small step a day, with TraineeTrail's timers.",
+ "style": "pop",
+ "groove": "pop",
+ "key": 62,
+ "cam": "orbit",
+ "look": {
+  "top": "#06d6a0",
+  "pants": "#22223b",
+  "hair": "#111111"
+ },
+ "caption": "She found an open audition. It's in two weeks. How does she prepare? Comment A, B or C 🎤 (animated story)"
+}

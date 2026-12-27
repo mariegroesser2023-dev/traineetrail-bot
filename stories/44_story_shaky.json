@@ -1,0 +1,43 @@
+{
+ "id": "44_story_shaky",
+ "sting": "oops",
+ "bpm_q": 76,
+ "bpm_app": 96,
+ "melody": [
+  [
+   64,
+   0.45
+  ],
+  [
+   67,
+   0.45
+  ],
+  [
+   71,
+   0.5
+  ]
+ ],
+ "cta": "Comment A, B or C!",
+ "timer_label": "comment A, B or C",
+ "answer": 2,
+ "format": "abc",
+ "set": "street",
+ "hook": "Her hands shake before every audition.",
+ "question": "What helps?",
+ "options": [
+  "skip the audition",
+  "think about it all night",
+  "practise the first 10 seconds"
+ ],
+ "reveal": "C. She practised her opening in TraineeTrail's audition prep.",
+ "style": "rap",
+ "groove": "rap",
+ "key": 62,
+ "cam": "low",
+ "look": {
+  "top": "#e63946",
+  "pants": "#1d3557",
+  "hair": "#2d2d2d"
+ },
+ "caption": "Her hands shake before every audition. What helps? Comment A, B or C 🎤 (animated story)"
+}

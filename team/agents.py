@@ -402,35 +402,21 @@ class Secretary(Agent):
             if not pool: break
             c = bot.choose(pool, posted); plan.append(c); pool.remove(c); posted = posted + [dict(c, posted=time.time())]
         fmt = lambda v: f"{v['name'][:2]} {v['name'][3:-4].replace('_', ' ')} ({v.get('format', 'abc')})"
-        L = [f"☀️ Good morning! {today:%A, %d %B}", ""]
-        if slots[0] == 10: L.append("Today is a free day: videos come a bit later.")
-        L.append("🎬 Today's videos")
+        L = [f"☀️ {today:%A, %d %B}"]
+        if slots[0] == 10: L.append("Free day: videos come later.")
         todo = slots[len(sent):] if len(sent) < len(slots) else []
-        for h, v in zip(slots[:len(sent)], sent): L.append(f"• {h:02d}:00 sent: {fmt(v)}")
-        for h, v in zip(todo, plan): L.append(f"• {h:02d}:00 planned: {fmt(v)}")
-        if len(plan) < len(todo): L.append("• ⚠️ not enough videos for every slot!")
-        L.append("(The plan can change if you skip one.)")
-        L += ["", f"📦 {len(ready)} videos ready (about {len(ready)//2} days)"]
-        att = []
-        bl = ROOT/"team"/"boss_fixed.log"
-        if bl.exists():
-            n = sum(1 for l in bl.read_text().splitlines() if l.strip() and json.loads(l)["t"] > time.time() - 86400 and "gave " not in json.loads(l)["what"])
-            if n: L.append(f"🔧 The Boss fixed {n} thing(s) by itself in the last 24 hours.")
-        if len(ready) <= 7: att.append("Queue is getting short: tell Claude to make more videos.")
-        inbox = ROOT/"team"/"inbox"/"boss_problems.md"
-        if inbox.exists(): att.append("The Boss found a problem: write 'fix it' to Claude.")
-        if today.weekday() == 0: att.append("Monday: send Claude your Instagram numbers (views, likes, saves) so the team can learn from them.")
-        if att: L += ["", "⚠️ Needs you"] + ["• " + a for a in att]
-        L += ["", "📈 Your account", account_line(state)]
+        L.append("🎬 Videos today: " + ", ".join([f"{h:02d}:00 ✅" for h in slots[:len(sent)]] + [f"{h:02d}:00 {v['name'][:2]}" for h, v in zip(todo, plan)]))
+        if len(plan) < len(todo): L.append("⚠️ Not enough videos for every slot!")
+        L.append(f"📦 {len(ready)} videos ready (about {len(ready)//max(len(slots),1)} days)")
+        L += ["", "📈 " + account_line(state)]
         acc = state.get("account", [])
-        if not acc or (today - dt.date.fromisoformat(acc[-1]["date"])).days >= 7: L.append("➡ Send me your numbers today (followers, views, likes, saves from Instagram) so I can show the trend.")
+        att = []
+        if len(ready) <= 7: att.append("Queue is short: tell Claude 'make more videos'.")
+        if (ROOT/"team"/"inbox"/"boss_problems.md").exists(): att.append("The Boss found a problem: write 'fix it' to Claude.")
+        if today.weekday() == 0 or not acc or (today - dt.date.fromisoformat(acc[-1]["date"])).days >= 7: att.append("Send me your numbers (followers, views, likes, saves).")
         open_t = [x for x in LAUNCH if x[0] not in set(state.get("launch_done", []))][:2]
-        if open_t:
-            L += ["", "🚀 Getting the app started (next steps)"] + [f"• {i}. {t} [{who}]" for i, t, who in open_t] + ["Done one? Write 'done 3'. Full list: 'launch'."]
-        L += ["", "💡 Idea of the day", IDEAS[doy % len(IDEAS)]]
-        if today.weekday() == 0: L += ["", "🗓 This week: " + " | ".join(SeriesPlanner.PLAN[:7])]
-        L += ["", "🎤 Warm-up of the day", WARMUPS[doy % len(WARMUPS)], "", "💃 Move of the day", MOVES[doy % len(MOVES)],
-              "", f"🎶 Rhyme of the day: {RHYMES[doy % len(RHYMES)][0]} → {RHYMES[doy % len(RHYMES)][1]}", "", "🎯 Your mini challenge", MINI[doy % len(MINI)], "", "😄 " + JOKES[doy % len(JOKES)]]
+        att += [f"App step {i}: {t.split('. ')[0].split(':')[0]} [{who}]" for i, t, who in open_t[:1]]
+        if att: L += ["", "➡ Next"] + ["• " + x for x in att]
         return Result(True, ["morning message ready"], {"text": "\n".join(L)})
 
 

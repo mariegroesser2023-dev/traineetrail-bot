@@ -1,0 +1,43 @@
+{
+ "id": "45_story_cant_dance",
+ "sting": "oops",
+ "bpm_q": 76,
+ "bpm_app": 96,
+ "melody": [
+  [
+   64,
+   0.45
+  ],
+  [
+   67,
+   0.45
+  ],
+  [
+   71,
+   0.5
+  ]
+ ],
+ "cta": "Comment A, B or C!",
+ "timer_label": "comment A, B or C",
+ "answer": 0,
+ "format": "abc",
+ "set": "studio",
+ "hook": "She can sing, but can't dance. Audition in a month.",
+ "question": "What's her plan?",
+ "options": [
+  "learn at her own level",
+  "leave out the dance",
+  "copy a video once"
+ ],
+ "reveal": "A. TraineeTrail has choreo for your level.",
+ "style": "pop",
+ "groove": "pop",
+ "key": 62,
+ "cam": "orbit",
+ "look": {
+  "top": "#4cc9f0",
+  "pants": "#3a0ca3",
+  "hair": "#5a3825"
+ },
+ "caption": "She can sing, but can't dance. Audition in a month. What's her plan? Comment A, B or C 🎤 (animated story)"
+}

@@ -26,7 +26,7 @@ def slot_hours(day):
     return (8, 17)
 
 HOLD_NAMES = ("40_rhyme_xmas",)    # seasonal videos that are out of date: never sent (unless you say "send NN")
-HOLD_FORMATS = {"abc"}            # story-quiz videos: not sent for now
+HOLD_FORMATS = set()             # story-quiz videos: not sent for now
 CHALLENGE = ("challenge", "rhyme")
 
 def slot_open(now, times):
@@ -311,7 +311,7 @@ def post_next(state):
         if chosen: video = chosen[0]
     if not os.environ.get("IG_TOKEN"):  # manual mode: send it to you to post by hand
         digest = next(d for d, v in state["videos"].items() if v is video)
-        cap = ("🎬 VIDEO " + video["name"][:2] + "  ⏰ Time to post!\n\n" + video["caption"])[:1024]
+        cap = ("🎬 VIDEO " + video["name"][:2] + "  ⏰ Time to post!\n\n" + video["caption"] + "\n\n📌 Pin this as your first comment:\n" + first_comment(video))[:1024]
         mk = json.dumps({"inline_keyboard": [[{"text": "👍 Good video", "callback_data": "ok:" + digest}, {"text": "👎 Bad video", "callback_data": "no:" + digest}]]})
         try:
             tg("sendVideo", chat_id=os.environ["TELEGRAM_CHAT_ID"], video=video["url"], caption=cap, reply_markup=mk)
@@ -369,6 +369,18 @@ def run():
     post_next(state)
     collect_stats(state)
     morning(state)
+
+POLLS = {  # a question for the comments (Umfrage). Jarvis shows it under every video: pin it as the first comment
+    "challenge": ["Poll: how long did you hold it? Comment 5, 10 or 15+ seconds 👇", "Poll: easy or hard? Comment EASY or HARD 👇", "Poll: which note should we hold next? Comment LOW or HIGH 👇"],
+    "rhyme": ["Poll: which rhyme word was the hardest? Comment it 👇", "Your turn: comment your best line with the last word 👇", "Poll: want a harder rap next time? Comment YES or NO 👇"],
+    "myth": ["Poll: did you believe this one? Comment YES or NO 👇", "Poll: which myth should we bust next? Comment it 👇"],
+    "tip": ["Poll: do you already do this? Comment YES or NO 👇", "Poll: want more tips like this? Comment YES 👇"],
+    "callout": ["Poll: is this you? Comment YES or NO 👇", "Poll: what's your biggest fear before an audition? Comment it 👇"],
+    "learn": ["Poll: your favourite genre? Comment R&B, HIPHOP or KPOP 👇", "Poll: which genre should we show next? Comment it 👇"],
+    "abc": ["Poll: A, B or C? Comment your letter 👇 The answer is in the video!", "Poll: what would YOU do? Comment A, B or C 👇", "Poll: would you try this? Comment A, B or C 👇"],
+}
+def first_comment(video):
+    opts = POLLS.get(video.get("format", "abc"), POLLS["abc"]); return opts[sum(map(ord, video["name"])) % len(opts)]
 
 def morning(state):
     """The secretary: one message every morning at 07:30 Berlin time."""

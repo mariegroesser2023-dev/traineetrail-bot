@@ -1,0 +1,43 @@
+{
+ "id": "47_story_forgot",
+ "sting": "oops",
+ "bpm_q": 76,
+ "bpm_app": 96,
+ "melody": [
+  [
+   64,
+   0.45
+  ],
+  [
+   67,
+   0.45
+  ],
+  [
+   71,
+   0.5
+  ]
+ ],
+ "cta": "Comment A, B or C!",
+ "timer_label": "comment A, B or C",
+ "answer": 1,
+ "format": "abc",
+ "set": "street",
+ "hook": "She forgot her words in the middle of the song.",
+ "question": "What now?",
+ "options": [
+  "stop and say sorry",
+  "laugh and keep going",
+  "start over"
+ ],
+ "reveal": "B. Keep going. TraineeTrail trains mistake recovery.",
+ "style": "rap",
+ "groove": "rap",
+ "key": 62,
+ "cam": "orbit",
+ "look": {
+  "top": "#8338ec",
+  "pants": "#22223b",
+  "hair": "#3a2410"
+ },
+ "caption": "She forgot her words in the middle of the song. What now? Comment A, B or C 🎤 (animated story)"
+}
