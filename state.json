@@ -924,6 +924,14 @@
    "status": "waiting",
    "decided": 1798376746.9609816,
    "format": "rhyme"
+  },
+  "2c72a0829a94040a": {
+   "name": "56_hook_question.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@caf8f5a69f9df6c0d657468607bf0eceded9ca89/queue/56_hook_question.mp4",
+   "caption": "Can you hold one note for 10 seconds? Try it with me \ud83c\udfa4\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798414885.1330583,
+   "format": "challenge"
   }
  },
  "secretary_day": "2026-12-27",
