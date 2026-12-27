@@ -1,0 +1,42 @@
+{
+ "id": "54_meme_one_line",
+ "sting": "none",
+ "cta": "",
+ "timer_label": "",
+ "answer": null,
+ "bpm_q": 76,
+ "bpm_app": 96,
+ "melody": [
+  [
+   64,
+   0.45
+  ],
+  [
+   67,
+   0.45
+  ],
+  [
+   71,
+   0.5
+  ]
+ ],
+ "caption": "Rappers after writing one good line 😎 Tag the friend who does this 👇",
+ "format": "meme",
+ "speak": "",
+ "labels": [],
+ "question": "Me:",
+ "reveal": "Okay, okay. Next line.",
+ "set": "street",
+ "hook": "Rappers after writing one good line:",
+ "options": [],
+ "style": "pop",
+ "groove": "pop",
+ "key": 62,
+ "cam": "orbit",
+ "look": {
+  "top": "#e63946",
+  "pants": "#22223b",
+  "hair": "#2d2d2d"
+ },
+ "explain": "Say it again, but louder."
+}

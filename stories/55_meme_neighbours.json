@@ -1,0 +1,42 @@
+{
+ "id": "55_meme_neighbours",
+ "sting": "none",
+ "cta": "",
+ "timer_label": "",
+ "answer": null,
+ "bpm_q": 76,
+ "bpm_app": 96,
+ "melody": [
+  [
+   64,
+   0.45
+  ],
+  [
+   67,
+   0.45
+  ],
+  [
+   71,
+   0.5
+  ]
+ ],
+ "caption": "Your neighbours when you rehearse the same line ten times 😂 Tag the friend who does this 👇",
+ "format": "meme",
+ "speak": "",
+ "labels": [],
+ "question": "Them:",
+ "reveal": "Keep going. They'll be fine.",
+ "set": "studio",
+ "hook": "Your neighbours when you rehearse the same line ten times:",
+ "options": [],
+ "style": "pop",
+ "groove": "pop",
+ "key": 62,
+ "cam": "orbit",
+ "look": {
+  "top": "#7209b7",
+  "pants": "#22223b",
+  "hair": "#2d2d2d"
+ },
+ "explain": "Please, not again."
+}

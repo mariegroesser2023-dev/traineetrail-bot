@@ -1,0 +1,42 @@
+{
+ "id": "53_meme_warmup",
+ "sting": "none",
+ "cta": "",
+ "timer_label": "",
+ "answer": null,
+ "bpm_q": 76,
+ "bpm_app": 96,
+ "melody": [
+  [
+   64,
+   0.45
+  ],
+  [
+   67,
+   0.45
+  ],
+  [
+   71,
+   0.5
+  ]
+ ],
+ "caption": "Warming up before the audition: mi mi mi mi. Yes, I'm that person 😅 Tag the friend who does this 👇",
+ "format": "meme",
+ "speak": "",
+ "labels": [],
+ "question": "Me:",
+ "reveal": "Warm up anyway.",
+ "set": "bedroom",
+ "hook": "Warming up before the audition:",
+ "options": [],
+ "style": "pop",
+ "groove": "pop",
+ "key": 62,
+ "cam": "orbit",
+ "look": {
+  "top": "#8338ec",
+  "pants": "#22223b",
+  "hair": "#2d2d2d"
+ },
+ "explain": "Mi mi mi mi. Yes, I'm that person."
+}

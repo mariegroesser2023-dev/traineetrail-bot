@@ -374,6 +374,7 @@ POLLS = {  # a question for the comments (Umfrage). Jarvis shows it under every 
     "challenge": ["Poll: how long did you hold it? Comment 5, 10 or 15+ seconds 👇", "Poll: easy or hard? Comment EASY or HARD 👇", "Poll: which note should we hold next? Comment LOW or HIGH 👇"],
     "rhyme": ["Poll: which rhyme word was the hardest? Comment it 👇", "Your turn: comment your best line with the last word 👇", "Poll: want a harder rap next time? Comment YES or NO 👇"],
     "myth": ["Poll: did you believe this one? Comment YES or NO 👇", "Poll: which myth should we bust next? Comment it 👇"],
+    "meme": ["Tag the friend who does this 👇", "Poll: is this you? Comment ME or NOT ME 👇", "Poll: which one are you? Comment YES or NO 👇"],
     "tip": ["Poll: do you already do this? Comment YES or NO 👇", "Poll: want more tips like this? Comment YES 👇"],
     "callout": ["Poll: is this you? Comment YES or NO 👇", "Poll: what's your biggest fear before an audition? Comment it 👇"],
     "learn": ["Poll: your favourite genre? Comment R&B, HIPHOP or KPOP 👇", "Poll: which genre should we show next? Comment it 👇"],

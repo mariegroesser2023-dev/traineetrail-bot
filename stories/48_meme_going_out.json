@@ -1,0 +1,42 @@
+{
+ "id": "48_meme_going_out",
+ "sting": "none",
+ "cta": "",
+ "timer_label": "",
+ "answer": null,
+ "bpm_q": 76,
+ "bpm_app": 96,
+ "melody": [
+  [
+   64,
+   0.45
+  ],
+  [
+   67,
+   0.45
+  ],
+  [
+   71,
+   0.5
+  ]
+ ],
+ "caption": "Everyone is going out tonight. Me: practising my audition song 😅 Tag the friend who does this 👇",
+ "format": "meme",
+ "speak": "",
+ "labels": [],
+ "question": "Me:",
+ "reveal": "Worth it.",
+ "set": "bedroom",
+ "hook": "Everyone is going out tonight.",
+ "options": [],
+ "style": "pop",
+ "groove": "pop",
+ "key": 62,
+ "cam": "orbit",
+ "look": {
+  "top": "#ff8fab",
+  "pants": "#22223b",
+  "hair": "#2d2d2d"
+ },
+ "explain": "Practising my audition song. Again."
+}

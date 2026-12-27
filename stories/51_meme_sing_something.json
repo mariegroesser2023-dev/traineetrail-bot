@@ -1,0 +1,42 @@
+{
+ "id": "51_meme_sing_something",
+ "sting": "none",
+ "cta": "",
+ "timer_label": "",
+ "answer": null,
+ "bpm_q": 76,
+ "bpm_app": 96,
+ "melody": [
+  [
+   64,
+   0.45
+  ],
+  [
+   67,
+   0.45
+  ],
+  [
+   71,
+   0.5
+  ]
+ ],
+ "caption": "When someone says 'sing something' 😅 We all do. Tag the friend who does this 👇",
+ "format": "meme",
+ "speak": "",
+ "labels": [],
+ "question": "Me:",
+ "reveal": "We all do.",
+ "set": "stage",
+ "hook": "When someone says: sing something.",
+ "options": [],
+ "style": "pop",
+ "groove": "pop",
+ "key": 62,
+ "cam": "orbit",
+ "look": {
+  "top": "#ffb703",
+  "pants": "#22223b",
+  "hair": "#2d2d2d"
+ },
+ "explain": "Suddenly I forgot every song I know."
+}

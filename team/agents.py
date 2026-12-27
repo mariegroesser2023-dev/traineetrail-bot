@@ -193,11 +193,11 @@ class CaptionWriter(Agent):
     name = "caption-writer"; job = "varied captions, a comment question and hashtags per format"; blocking = False
     TAGS = {"challenge": "#vocalchallenge #singing #holdthenote #singer #voicetraining", "rhyme": "#rapchallenge #freestyle #rapper #flow #bars",
             "myth": "#mythbusting #singingtips #voicetips #singer", "tip": "#singingtips #dancetips #practice #voicetraining",
-            "callout": "#singer #dancer #audition #kpoptrainee", "learn": "#kpop #genre #stagepresence #audition", "abc": "#singer #dancer #quiz"}
+            "callout": "#singer #dancer #audition #kpoptrainee", "learn": "#kpop #genre #stagepresence #audition", "abc": "#singer #dancer #quiz", "meme": "#relatable #singer #dancer #rapper #funny"}
     ASK = {"challenge": ["Comment how long you held it 👇", "Tag a friend and try it together 👇"], "rhyme": ["Comment your best line 👇", "Tag a friend and rap it together 👇"],
            "myth": ["Did you believe this one? Tell us below 👇", "Which myth should we bust next? 👇"], "tip": ["Save this for your next practice 👇", "Tried it? Tell us how it went 👇"],
            "callout": ["Is this you? Comment below 👇", "Tag someone who needs to see this 👇"], "learn": ["What do you think? Comment below 👇", "Save this for later 👇"],
-           "abc": ["Which one are you? Comment below 👇"]}
+           "abc": ["Which one are you? Comment below 👇"], "meme": ["Tag the friend who does this 👇", "Is this you? Comment ME or NOT ME 👇"]}
     def run(self, story, ctx):
         asks = self.ASK.get(story.get("format"), self.ASK["challenge"]); n = sum(ord(c) for c in story.get("id", "x")) % len(asks)
         base = story.get("caption", "").split("👇")[0].rstrip()

@@ -1,0 +1,42 @@
+{
+ "id": "52_meme_shop_song",
+ "sting": "none",
+ "cta": "",
+ "timer_label": "",
+ "answer": null,
+ "bpm_q": 76,
+ "bpm_app": 96,
+ "melody": [
+  [
+   64,
+   0.45
+  ],
+  [
+   67,
+   0.45
+  ],
+  [
+   71,
+   0.5
+  ]
+ ],
+ "caption": "Dancers hearing their favourite song in a shop 😂 Nobody is fooled. Tag the friend who does this 👇",
+ "format": "meme",
+ "speak": "",
+ "labels": [],
+ "question": "Me:",
+ "reveal": "Nobody is fooled.",
+ "set": "street",
+ "hook": "Dancers hearing their favourite song in a shop:",
+ "options": [],
+ "style": "pop",
+ "groove": "pop",
+ "key": 62,
+ "cam": "orbit",
+ "look": {
+  "top": "#06d6a0",
+  "pants": "#22223b",
+  "hair": "#2d2d2d"
+ },
+ "explain": "Pretending my hands are not doing the choreo."
+}

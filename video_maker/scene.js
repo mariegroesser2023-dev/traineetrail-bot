@@ -205,7 +205,7 @@ function draw(T){let a=0,i=0;while(i<D.length-1&&T>=a+D[i]){a+=D[i];i++}const t=
  person([0,.12,0],yaw,pose,{mic:1,mood,t:T,...(STORY.look||{})});if(i<4&&(STORY.set||'stage')=='stage')judges(5.4);
  render(eye,tg);g.drawImage(gc,0,0);if(STORY.snow&&i<4)snowfall(T);
  if(i==0&&STORY.tag0)pill(STORY.tag0.text,540,STORY.tag0.color);if(i==1&&STORY.tag1)pill(STORY.tag1.text,540,STORY.tag1.color);
- if((i==1||i==2)&&STORY.options.length&&!(STORY.format||'abc').match(/challenge|myth|learn/)){OPTS_().forEach((s,k)=>{if(i==1&&t<OPT_T[k])return;const pop=i==1?1+.12*Math.pow(1-cl((t-OPT_T[k])/.25),2):1;g.save();g.translate(540,410+k*102);g.scale(pop,pop);g.translate(-540,-410-k*102);pill(s,410+k*102,['#ff4f8b','#4fc3ff','#ffe14d'][k]);g.restore()})}
+ if((i==1||i==2)&&STORY.options.length&&!(STORY.format||'abc').match(/challenge|myth|learn|meme/)){OPTS_().forEach((s,k)=>{if(i==1&&t<OPT_T[k])return;const pop=i==1?1+.12*Math.pow(1-cl((t-OPT_T[k])/.25),2):1;g.save();g.translate(540,410+k*102);g.scale(pop,pop);g.translate(-540,-410-k*102);pill(s,410+k*102,['#ff4f8b','#4fc3ff','#ffe14d'][k]);g.restore()})}
  if(STORY.format=='rhyme'&&(i==1||i==2))rhymeBoard(i,t);
  if(i==2&&['myth','learn'].includes(STORY.format)&&STORY.tag2)pill(STORY.tag2.text,680,STORY.tag2.color);
  if(i==3&&STORY.tag3)pill(STORY.tag3.text,540,STORY.tag3.color);

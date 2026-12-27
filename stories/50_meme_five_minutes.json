@@ -1,0 +1,42 @@
+{
+ "id": "50_meme_five_minutes",
+ "sting": "none",
+ "cta": "",
+ "timer_label": "",
+ "answer": null,
+ "bpm_q": 76,
+ "bpm_app": 96,
+ "melody": [
+  [
+   64,
+   0.45
+  ],
+  [
+   67,
+   0.45
+  ],
+  [
+   71,
+   0.5
+  ]
+ ],
+ "caption": "I'll practise for five minutes. Two hours later... 😅 Every dancer, ever. Tag the friend who does this 👇",
+ "format": "meme",
+ "speak": "",
+ "labels": [],
+ "question": "Me, two hours later:",
+ "reveal": "Every dancer, ever.",
+ "set": "studio",
+ "hook": "Me: I'll practise for five minutes.",
+ "options": [],
+ "style": "pop",
+ "groove": "pop",
+ "key": 62,
+ "cam": "orbit",
+ "look": {
+  "top": "#f72585",
+  "pants": "#22223b",
+  "hair": "#2d2d2d"
+ },
+ "explain": "Still on the same eight counts."
+}
