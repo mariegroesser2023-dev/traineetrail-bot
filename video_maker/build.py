@@ -40,7 +40,7 @@ if FMT=="rhyme":
         i=int(np.argmax(np.abs(a)>.04));return a[max(i-int(.02*SR),0):]
     V[1]=[trim(a) for a in V[1]]
     if STORY.get('silent',True): V[1]=[a*0 for a in V[1]]   # nobody raps for you: the video only shows the words and the ball on the beat
-    _B=60/STORY.get("bpm_game",88);L0=lambda a:len(a)/SR
+    _B=60/STORY.get("bpm_game",80);L0=lambda a:len(a)/SR
     for _i in range(0,len(V[1]),2):  # speed the spoken line up until it fits in 2.8 beats, so the last word lands on the beat
         _sp=1.15;_t=CLIPS[1][_i]
         while L0(V[1][_i])>2.8*_B and _sp<1.9:
@@ -60,7 +60,7 @@ if FMT=="challenge": t+=2.9
 place[1]=pl;D.append(t+.1);OPT_T=opt
 D.append(TIMER if TIMER else (L(V[2][0])+.7 if V[2] else 0));place[2]=[.1]
 if FMT=="rhyme":
-    BEAT=60/STORY.get("bpm_game",88);NR=len(STORY["rows"]);NB=4*NR;place[1]=[(1+4*k+o)*BEAT for k in range(NR) for o in (0,3)];D[1]=(NB+2)*BEAT;D[2]=0   # one board only, no second 'your turn' scene
+    BEAT=60/STORY.get("bpm_game",80);NR=len(STORY["rows"]);RB=STORY.get("beats_row",8);NB=RB*NR;place[1]=[(1+RB*k+o)*BEAT for k in range(NR) for o in (0,RB-1)];D[1]=(NB+2)*BEAT;D[2]=0   # one board only, no second 'your turn' scene
 D.append(max(3.6,L(V[3][0])+.8));place[3]=[.15]
 for s in (4,5,6,7): place[s]=[.2];D.append(L(V[s][0])+.45 if V[s] else 0)
 D=[round(d*FPS)/FPS for d in D];starts=list(np.cumsum([0]+D[:-1]));dur=float(sum(D));CR=STORY.get("sting_at",1.4)
@@ -137,7 +137,7 @@ def lay(t0,t1,g,lite,bpm=None):
 if FMT in("myth","tip","callout","learn","meme"): lay(0,starts[4],.55,True)
 elif FMT=="abc": lay(starts[1],starts[4],.55,True)
 if FMT=="rhyme":
-    _b=60/STORY.get("bpm_game",88);lay(0,max(starts[1]-3*_b,0),.5,True);lay(starts[1]-3*_b,starts[3],1.0,False,STORY.get("bpm_game",88))  # downbeat of the beat = start of first line
+    _b=60/STORY.get("bpm_game",80);lay(0,max(starts[1]-3*_b,0),.5,True);lay(starts[1]-3*_b,starts[3],1.0,False,STORY.get("bpm_game",80))  # downbeat of the beat = start of first line
 if BEATCH:
     lay(0,starts[2]+1.3,.3,True)   # soft bed under the intro so there is never dead air
     lay(starts[2]+1.3,starts[2]+11.4,.8,False)
