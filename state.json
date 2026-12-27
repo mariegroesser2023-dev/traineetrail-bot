@@ -874,6 +874,14 @@
    "status": "waiting",
    "decided": 1798371888.3063655,
    "format": "meme"
+  },
+  "b644626ddad38af9": {
+   "name": "22_dance_challenge.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@d4a787d5ddedb84031142f870edacf6e185087ff/queue/22_dance_challenge.mp4",
+   "caption": "Dance challenge: step left, step right, clap, spin. Repeat for 10 seconds on the beat, no stopping. Show us \ud83d\udc83\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798372706.73095,
+   "format": "challenge"
   }
  },
  "secretary_day": "2026-12-27",
