@@ -252,7 +252,7 @@ def read_taps(state):
                 say("You can just write normally, for example:\n• send me the christmas video\n• skip the last one\n• when is the next video?\n• what is coming?\n• is everything working?\n• give me a summary\n\nShort words also work: skip 07, send 40, next 40, queue, agenda, summary, check, launch, done 3, stats followers 52 views 1300")
             elif text in ("menu", "gallery", "videos", "choose", "show videos"):
                 t_, mk_ = gallery(state)
-                tg("sendMessage", chat_id=chat, text=t_, reply_markup=json.dumps(mk_))
+                tg("sendMessage", chat_id=os.environ["TELEGRAM_CHAT_ID"], text=t_, reply_markup=json.dumps(mk_))
             elif text in ("queue", "list"):
                 names = sorted(v["name"] for v in state["videos"].values() if v["status"] in ("waiting", "approved"))
                 say("Waiting:\n" + "\n".join(names) + "\n\nTo remove one: skip 07")
