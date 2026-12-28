@@ -956,6 +956,14 @@
    "status": "waiting",
    "decided": 1798417698.6209075,
    "format": "challenge"
+  },
+  "25384523917233a2": {
+   "name": "62_pick_one_today.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@3784a1291e84ca33ee71a1a3a325a6025d0c36dc/queue/62_pick_one_today.mp4",
+   "caption": "Sing, dance or rap? Comment your pick, then do 10 seconds \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798418387.7785082,
+   "format": "challenge"
   }
  },
  "secretary_day": "2026-12-27",
