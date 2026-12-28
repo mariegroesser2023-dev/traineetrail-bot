@@ -762,7 +762,7 @@
    "name": "41_story_lost_bet.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@7b9251bdabafe3ba31c0f76111636f86caeca606/queue/41_story_lost_bet.mp4",
    "caption": "She lost a bet. Now she has to audition. What should she do? Comment A, B or C \ud83c\udfa4 (animated story)\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "skipped",
    "decided": 1798363961.778436,
    "format": "abc"
   },
@@ -957,6 +957,14 @@
    "status": "waiting",
    "decided": 1798418829.283578,
    "format": "challenge"
+  },
+  "c385d0ee3497190e": {
+   "name": "41_story_lost_bet.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@2f80ad969f1606d64ca4bb5903ee7f9bec80e091/queue/41_story_lost_bet.mp4",
+   "caption": "She lost a bet. Now she has to audition. What should she do? Comment A, B or C \ud83c\udfa4 (animated story)\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798461616.8661141,
+   "format": "abc"
   }
  },
  "secretary_day": "2026-12-28",
