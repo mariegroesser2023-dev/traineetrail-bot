@@ -58,5 +58,7 @@
  "groove": "pop",
  "key": 57,
  "note": 60,
- "set": "bedroom"
+ "set": "bedroom",
+ "end_after_payoff": true,
+ "logo_flash": true
 }

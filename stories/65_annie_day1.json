@@ -1,0 +1,64 @@
+{
+ "id": "65_annie_day1",
+ "format": "challenge",
+ "hook": "Annie's training day 1. Train with her!",
+ "sting": "none",
+ "question": "Annie starts with one note. Sing ahh with her.",
+ "options": [],
+ "labels": [],
+ "speak": "Step {L}.",
+ "cta": "Sing ahh. Go!",
+ "timer_label": "Day 1 with Annie",
+ "reveal": "Day 1 done! Come back for Annie's day 2.",
+ "answer": null,
+ "style": "pop",
+ "bpm_q": 70,
+ "bpm_app": 92,
+ "melody": [
+  [
+   60,
+   0.6
+  ],
+  [
+   64,
+   0.6
+  ],
+  [
+   67,
+   0.8
+  ]
+ ],
+ "look": {
+  "top": "#ff6b9d",
+  "pants": "#2a1b4a",
+  "hair": "#ffe14d"
+ },
+ "stage": {
+  "eq": [
+   "#03045e",
+   "#0077b6",
+   "#00b4d8",
+   "#48cae4",
+   "#90e0ef"
+  ],
+  "spot": [
+   "#90e0ef",
+   "#ffffff",
+   "#f72585",
+   "#ffffff",
+   "#90e0ef"
+  ]
+ },
+ "caption": "Annie's training day 1 🎤 Do the 10 seconds with her. Come back for day 2! TraineeTrail is coming soon.",
+ "tag1": {
+  "text": "🎤 Annie · Day 1",
+  "color": "#ff6b9d"
+ },
+ "cam": "orbit",
+ "groove": "pop",
+ "key": 57,
+ "note": 60,
+ "set": "bedroom",
+ "end_after_payoff": true,
+ "logo_flash": true
+}

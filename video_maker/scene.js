@@ -209,6 +209,7 @@ function draw(T){let a=0,i=0;while(i<D.length-1&&T>=a+D[i]){a+=D[i];i++}const t=
  if(STORY.format=='rhyme'&&(i==1||i==2))rhymeBoard(i,t);
  if(i==2&&['myth','learn'].includes(STORY.format)&&STORY.tag2)pill(STORY.tag2.text,680,STORY.tag2.color);
  if(i==3&&STORY.tag3)pill(STORY.tag3.text,540,STORY.tag3.color);
+ if(i==3&&STORY.logo_flash){const a_=cl((t-.5)/.2,0,1)*(1-cl((t-1.6)/.25,0,1));if(a_>0){g.save();g.globalAlpha=a_;const p_=1+.1*Math.pow(1-cl((t-.5)/.25,0,1),2);g.translate(540,300);g.scale(p_,p_);g.translate(-540,-300);pill(APPNAME||'TraineeTrail',300,'#ff6b9d');g.restore()}}
  if(i==2&&['abc','challenge'].includes(STORY.format||'abc')){const ch=STORY.format=='challenge',tot=ch?10:3,off=ch?1.3:0,rem=cl(tot-(t-off),0,tot),left=Math.ceil(rem);if(t>=off&&t<off+tot+.05){g.save();g.translate(540,1160);g.beginPath();g.arc(0,0,150,0,TAU);g.fillStyle='rgba(11,7,20,.85)';g.fill();g.lineWidth=20;g.strokeStyle='#ff3b4e';g.beginPath();g.arc(0,0,150,-Math.PI/2,-Math.PI/2+TAU*rem/tot);g.stroke();T2(String(Math.max(left,1)),0,8,170,'#fff');g.restore()}
   if(ch){pill(STORY.tag2?STORY.tag2.text:'♪ Hold middle C · "ahh"',540,'#4fc3ff')}pill((ch?'':'💬 ')+(STORY.timer_label||'comment A, B or C'),1390,'#fff')}
  if(i==3&&STORY.answer!=null)pill(OPTS_()[STORY.answer],540,'#3ee67a');

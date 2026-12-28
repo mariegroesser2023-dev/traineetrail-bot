@@ -58,5 +58,7 @@
  "groove": "dance",
  "key": 50,
  "note": 62,
- "set": "studio"
+ "set": "studio",
+ "end_after_payoff": true,
+ "logo_flash": true
 }
