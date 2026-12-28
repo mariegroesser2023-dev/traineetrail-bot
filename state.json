@@ -437,9 +437,10 @@
    "name": "15_slow_choreo.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@e431afa0d435053a885d5272a11a45caf6d80bfe/queue/15_slow_choreo.mp4",
    "caption": "Don't learn choreo at full speed. Do this instead \ud83c\udfa4\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "posted",
    "decided": 1798196535.2710383,
-   "format": "tip"
+   "format": "tip",
+   "posted": 1798448408.996856
   },
   "30b8c434e592791e": {
    "name": "16_big_stage.mp4",
@@ -976,7 +977,6 @@
  },
  "secretary_day": "2026-12-28",
  "plan": [
-  "15_slow_choreo.mp4",
   "39_rhyme_fire.mp4",
   "14_no_teacher.mp4",
   "16_big_stage.mp4",
