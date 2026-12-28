@@ -954,9 +954,10 @@
    "name": "62_pick_one_today.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@3784a1291e84ca33ee71a1a3a325a6025d0c36dc/queue/62_pick_one_today.mp4",
    "caption": "Sing, dance or rap? Comment your pick, then do 10 seconds \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "posted",
    "decided": 1798418387.7785082,
-   "format": "challenge"
+   "format": "challenge",
+   "posted": 1798455208.1792438
   },
   "d85a8e821bd3c905": {
    "name": "61_plan_do_it_with_me.mp4",
@@ -969,7 +970,6 @@
  },
  "secretary_day": "2026-12-28",
  "plan": [
-  "65_annie_day1.mp4",
   "63_meme_rest_day.mp4",
   "39_rhyme_fire.mp4",
   "41_story_lost_bet.mp4",
@@ -996,7 +996,5 @@
    "followers": 12,
    "views": 3040
   }
- ],
- "pick": "62_pick_one_today",
- "force_send": true
+ ]
 }
