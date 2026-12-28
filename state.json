@@ -940,6 +940,14 @@
    "status": "waiting",
    "decided": 1798416945.431968,
    "format": "learn"
+  },
+  "32e7f71037b091a4": {
+   "name": "63_meme_rest_day.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@3f8de0bbca038a52a05009e0dd01c1d90e964081/queue/63_meme_rest_day.mp4",
+   "caption": "You on a rest day \ud83d\ude05 Tag the friend who can't stop practising \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798417196.6454427,
+   "format": "meme"
   }
  },
  "secretary_day": "2026-12-27",
