@@ -938,9 +938,10 @@
    "name": "63_meme_rest_day.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@3f8de0bbca038a52a05009e0dd01c1d90e964081/queue/63_meme_rest_day.mp4",
    "caption": "You on a rest day \ud83d\ude05 Tag the friend who can't stop practising \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "posted",
    "decided": 1798417196.6454427,
-   "format": "meme"
+   "format": "meme",
+   "posted": 1798467922.8711143
   },
   "759620a661d9816b": {
    "name": "65_annie_day1.mp4",
@@ -977,7 +978,6 @@
  },
  "secretary_day": "2026-12-28",
  "plan": [
-  "63_meme_rest_day.mp4",
   "39_rhyme_fire.mp4",
   "41_story_lost_bet.mp4",
   "61_plan_do_it_with_me.mp4",
@@ -1003,6 +1003,5 @@
    "followers": 12,
    "views": 3040
   }
- ],
- "force_send": true
+ ]
 }
