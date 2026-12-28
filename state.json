@@ -932,6 +932,14 @@
    "status": "waiting",
    "decided": 1798414885.1330583,
    "format": "challenge"
+  },
+  "8e7ee33673f0d48c": {
+   "name": "64_do_you_have_a_plan.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@af397c941601465c8b692dd9577e2e33f9cefc60/queue/64_do_you_have_a_plan.mp4",
+   "caption": "\"I'll do it later\" ... and the week is over \ud83d\ude05 A plan with reminders: that's TraineeTrail, coming soon. Comment the day you'll start \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798416945.431968,
+   "format": "learn"
   }
  },
  "secretary_day": "2026-12-27",
