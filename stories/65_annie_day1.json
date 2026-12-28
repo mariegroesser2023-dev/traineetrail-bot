@@ -1,7 +1,7 @@
 {
  "id": "65_annie_day1",
  "format": "challenge",
- "hook": "Annie's training day 1. Train with her!",
+ "hook": "Annie trains with TraineeTrail. Day 1!",
  "sting": "none",
  "question": "Annie starts with one note. Sing ahh with her.",
  "options": [],
@@ -49,9 +49,9 @@
    "#90e0ef"
   ]
  },
- "caption": "Annie's training day 1 🎤 Do the 10 seconds with her. Come back for day 2! TraineeTrail is coming soon.",
+ "caption": "Annie trains with TraineeTrail (coming soon) 🎤 Day 1: do the 10 seconds with her. Come back for day 2!",
  "tag1": {
-  "text": "🎤 Annie · Day 1",
+  "text": "🎤 Annie · TraineeTrail · Day 1",
   "color": "#ff6b9d"
  },
  "cam": "orbit",

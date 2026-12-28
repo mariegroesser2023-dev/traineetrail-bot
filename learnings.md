@@ -45,3 +45,6 @@ Same challenge, only the hook line (+note, set, look) differs. After posting, co
 | 60_hook_name | named series | Note Hold #1: sing one note for 10 seconds. | | | |
 Baseline: "10-second challenge: hold one note" = 2,479 views, 14 s avg, 6 new followers.
 Trend sources read (generic only, nothing copied): meanceo Reels trends Dec 2026 (payoff in first 3 s, familiar format, text works on mute), virlo (POV and trend-reference openers do well; under 15 s videos get more views; one simple action anyone can copy; clear searchable name).
+
+## Series rule (user, Dec 28)
+Every series video (e.g. Annie's training days) must say that the character trains WITH TraineeTrail: in the hook or question, in the tag and in the caption. Annie = recurring pink-top/yellow-hair trainee; episodes = small challenges viewers do with her, end "Come back for day N+1". Progress episode only after the user tells me exactly what the app's progress view shows.
