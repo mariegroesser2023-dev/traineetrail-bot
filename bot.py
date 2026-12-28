@@ -80,6 +80,24 @@ def ig(path, post=False, **params):
 def say(text):
     tg("sendMessage", chat_id=os.environ["TELEGRAM_CHAT_ID"], text=text)
 
+def gallery(state, page=0):
+    """Menu of the waiting videos, in the order they will go out (plan first). Tap one to get it right now."""
+    waiting = [v for v in state["videos"].values() if v["status"] in ("waiting", "approved") and not v["name"].startswith(HOLD_NAMES)]
+    order = {n: i for i, n in enumerate(state.get("plan", []))}
+    waiting.sort(key=lambda v: (order.get(v["name"], 999), v["name"]))
+    size = 8; tot = max(1, (len(waiting) + size - 1) // size); page = max(0, min(page, tot - 1))
+    rows = []
+    for v in waiting[page * size:(page + 1) * size]:
+        hook = ""
+        try: hook = json.load(open(ROOT / "stories" / (v["name"][:-4] + ".json"))).get("hook", "")
+        except Exception: pass
+        rows.append([{"text": ("⭐ " if v["name"] in order else "") + v["name"][:2] + " · " + (v.get("format") or "") [:5] + " · " + (hook or v["name"][3:-4].replace("_", " "))[:34], "callback_data": "gs:" + v["name"][:2]}])
+    nav = []
+    if page > 0: nav.append({"text": "◀ Back", "callback_data": "gm:" + str(page - 1)})
+    if page < tot - 1: nav.append({"text": "More ▶", "callback_data": "gm:" + str(page + 1)})
+    if nav: rows.append(nav)
+    return ("🎬 Videos ready (" + str(len(waiting)) + "). ⭐ = next in the plan, in order. Tap one and I send it with caption and buttons. Page " + str(page + 1) + "/" + str(tot)), {"inline_keyboard": rows}
+
 def git(*args):
     return subprocess.run(["git", *args], cwd=ROOT, check=True, capture_output=True, text=True).stdout.strip()
 
@@ -232,6 +250,9 @@ def read_taps(state):
                 say("📅 Agenda (Berlin time)\n" + "\n".join(lines) + "\n\nSent today: " + (", ".join(sent) or "none yet") + "\nVideos ready: " + str(nw) + ("\nNext pick: video " + state["pick"] if state.get("pick") else "") + "\n\nCommands: skip, skip 07, send 40, next 40, queue, agenda, summary, check, launch, done 3, stats followers 52 views 1300")
             elif text == "help":
                 say("You can just write normally, for example:\n• send me the christmas video\n• skip the last one\n• when is the next video?\n• what is coming?\n• is everything working?\n• give me a summary\n\nShort words also work: skip 07, send 40, next 40, queue, agenda, summary, check, launch, done 3, stats followers 52 views 1300")
+            elif text in ("menu", "gallery", "videos", "choose", "show videos"):
+                t_, mk_ = gallery(state)
+                tg("sendMessage", chat_id=chat, text=t_, reply_markup=json.dumps(mk_))
             elif text in ("queue", "list"):
                 names = sorted(v["name"] for v in state["videos"].values() if v["status"] in ("waiting", "approved"))
                 say("Waiting:\n" + "\n".join(names) + "\n\nTo remove one: skip 07")
@@ -259,6 +280,18 @@ def read_taps(state):
                     else: msg = "😴 Noted: video " + video["name"][:2] + " was boring. The type stays; the idea gets reworked."
                     note_to_inbox(video, reason)
                     say(msg)
+        elif data.startswith("gm:"):   # gallery page
+            t_, mk_ = gallery(state, int(data[3:] or 0))
+            try: tg("editMessageText", chat_id=cid, message_id=tap["message"].get("message_id", 0), text=t_, reply_markup=json.dumps(mk_))
+            except RuntimeError: pass
+        elif data.startswith("gs:"):   # gallery: send this one now
+            nn = data[3:5]
+            hit = [v for v in state["videos"].values() if v["name"].startswith(nn) and v["status"] in ("waiting", "approved")]
+            if hit:
+                state["pick"] = nn; state["force_send"] = True
+                say("Sending video " + nn + " in a minute.")
+            else:
+                say("Video " + nn + " is not waiting any more. Send 'menu' to see the list.")
         elif data.startswith(("pd:", "np:")):   # did you really post it?
             answer, _, digest = data.partition(":")
             video = state["videos"].get(digest)

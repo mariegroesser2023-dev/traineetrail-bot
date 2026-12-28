@@ -16,7 +16,8 @@ def find_video(t, videos):
 def interpret(text, videos=()):
     t = text.lower().strip()
     if not t: return None
-    if re.match(r"^((skip|send|next|done|posted|unposted)( \d{1,2})*|stats.*|morning|today|launch|queue|list|agenda|plan|schedule|summary|sum|report|check|boss|health|help)$", t): return t  # exact commands still work
+    if re.match(r"^((skip|send|next|done|posted|unposted)( \d{1,2})*|stats.*|morning|today|launch|queue|list|menu|gallery|videos|choose|agenda|plan|schedule|summary|sum|report|check|boss|health|help)$", t): return t  # exact commands still work
+    if _has(t, "gallery", "menu", "let me choose", "choose a video", "choose another", "pick a video", "pick another", "show me the videos", "show me all"): return "menu"
     nums = re.findall(r"(followers|views|likes|saves|comments)\D{0,3}\d+|\d+\s*(followers|views|likes|saves|comments)", t)
     if nums: return "stats " + t
     m = re.match(r"^(i )?(did|finished|completed|done)( task| step| number)? (\d{1,2})", t)
