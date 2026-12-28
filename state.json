@@ -882,7 +882,7 @@
    "name": "22_dance_challenge.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@d4a787d5ddedb84031142f870edacf6e185087ff/queue/22_dance_challenge.mp4",
    "caption": "Dance challenge: step left, step right, clap, spin. Repeat for 10 seconds on the beat, no stopping. Show us \ud83d\udc83\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "skipped",
    "decided": 1798372706.73095,
    "format": "challenge"
   },
@@ -965,6 +965,14 @@
    "status": "waiting",
    "decided": 1798461616.8661141,
    "format": "abc"
+  },
+  "efba9b32b0c2867b": {
+   "name": "22_dance_challenge.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@f935c2bfc079978b4e13daf2c8e1c00549d9d75b/queue/22_dance_challenge.mp4",
+   "caption": "Dance challenge: step left, step right, clap, spin. Repeat for 10 seconds on the beat, no stopping. Show us \ud83d\udc83\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798462437.791384,
+   "format": "challenge"
   }
  },
  "secretary_day": "2026-12-28",
