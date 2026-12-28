@@ -696,9 +696,10 @@
    "name": "30_app_self_intro.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@7dc12d3d34e845298288a522b61b67ce06981749/queue/30_app_self_intro.mp4",
    "caption": "A real exercise from the app: introduce yourself in 10 seconds, like at an audition. Try it and tell me your fun fact \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "posted",
    "decided": 1798305762.9856508,
-   "format": "challenge"
+   "format": "challenge",
+   "posted": 1798470815.9178734
   },
   "d989e19b6814f7c6": {
    "name": "31_app_mistake.mp4",
@@ -979,7 +980,6 @@
  },
  "secretary_day": "2026-12-28",
  "plan": [
-  "41_story_lost_bet.mp4",
   "61_plan_do_it_with_me.mp4",
   "64_do_you_have_a_plan.mp4",
   "19_hold_the_e.mp4",
@@ -1003,7 +1003,5 @@
    "followers": 12,
    "views": 3040
   }
- ],
- "pick": "30",
- "force_send": true
+ ]
 }
