@@ -80,11 +80,34 @@ def ig(path, post=False, **params):
 def say(text):
     tg("sendMessage", chat_id=os.environ["TELEGRAM_CHAT_ID"], text=text)
 
-def gallery(state, page=0):
-    """Menu of the waiting videos, in the order they will go out (plan first). Tap one to get it right now."""
+def gallery_items(state):
     waiting = [v for v in state["videos"].values() if v["status"] in ("waiting", "approved") and not v["name"].startswith(HOLD_NAMES)]
     order = {n: i for i, n in enumerate(state.get("plan", []))}
     waiting.sort(key=lambda v: (order.get(v["name"], 999), v["name"]))
+    return waiting, order
+
+def hook_of(v):
+    try: return json.load(open(ROOT / "stories" / (v["name"][:-4] + ".json"))).get("hook", "")
+    except Exception: return ""
+
+def gallery_watch(state, page):
+    """Send the 8 videos of one gallery page so you can WATCH them before choosing (no posting, no buttons)."""
+    waiting, _ = gallery_items(state)
+    vids = waiting[page * 8:(page + 1) * 8]
+    cap = lambda v: (v["name"][:2] + " · " + hook_of(v))[:200]
+    media = [{"type": "video", "media": v["url"], "caption": cap(v), "supports_streaming": True} for v in vids]
+    try:
+        for i in range(0, len(media), 4):   # albums of 4 stay small and reliable
+            tg("sendMediaGroup", chat_id=os.environ["TELEGRAM_CHAT_ID"], media=json.dumps(media[i:i + 4]))
+    except RuntimeError:
+        for v in vids:   # fallback: upload the files themselves
+            try: tg_upload_video(ROOT / "queue" / v["name"], cap(v), "")
+            except RuntimeError: say("Could not send video " + v["name"][:2])
+    say("That was page " + str(page + 1) + ". To get one with its caption and buttons, tap it in 'menu' or write: send " + (vids[0]["name"][:2] if vids else "NN"))
+
+def gallery(state, page=0):
+    """Menu of the waiting videos, in the order they will go out (plan first). Tap one to get it right now."""
+    waiting, order = gallery_items(state)
     size = 8; tot = max(1, (len(waiting) + size - 1) // size); page = max(0, min(page, tot - 1))
     rows = []
     for v in waiting[page * size:(page + 1) * size]:
@@ -95,8 +118,9 @@ def gallery(state, page=0):
     nav = []
     if page > 0: nav.append({"text": "◀ Back", "callback_data": "gm:" + str(page - 1)})
     if page < tot - 1: nav.append({"text": "More ▶", "callback_data": "gm:" + str(page + 1)})
+    rows.append([{"text": "▶ Watch these " + str(len(waiting[page * size:(page + 1) * size])) + " videos here", "callback_data": "gv:" + str(page)}])
     if nav: rows.append(nav)
-    return ("🎬 Videos ready (" + str(len(waiting)) + "). ⭐ = next in the plan, in order. Tap one and I send it with caption and buttons. Page " + str(page + 1) + "/" + str(tot)), {"inline_keyboard": rows}
+    return ("🎬 Videos ready (" + str(len(waiting)) + "). ⭐ = next in the plan, in order. Tap ▶ to WATCH this page, then tap a title to get that one with caption and buttons. Page " + str(page + 1) + "/" + str(tot)), {"inline_keyboard": rows}
 
 def git(*args):
     return subprocess.run(["git", *args], cwd=ROOT, check=True, capture_output=True, text=True).stdout.strip()
@@ -284,6 +308,8 @@ def read_taps(state):
             t_, mk_ = gallery(state, int(data[3:] or 0))
             try: tg("editMessageText", chat_id=cid, message_id=tap["message"].get("message_id", 0), text=t_, reply_markup=json.dumps(mk_))
             except RuntimeError: pass
+        elif data.startswith("gv:"):   # gallery: watch this page
+            gallery_watch(state, int(data[3:] or 0))
         elif data.startswith("gs:"):   # gallery: send this one now
             nn = data[3:5]
             hit = [v for v in state["videos"].values() if v["name"].startswith(nn) and v["status"] in ("waiting", "approved")]
