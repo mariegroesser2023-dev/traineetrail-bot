@@ -1,7 +1,7 @@
 {
  "id": "11_fast_rap",
  "format": "myth",
- "hook": "Myth: rap is just talking fast.",
+ "hook": "Rap is just talking fast? Nope.",
  "sting": "none",
  "question": "Fact: rap is rhythm, not speed.",
  "options": [],

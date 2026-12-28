@@ -49,21 +49,21 @@ if FMT=="rhyme":
             _sp+=.1;V[1][_i]=trim(say(_t,_sp))
 L=lambda a:len(a)/SR
 
-GAP=.28  # silence between the spoken options so each one is clear
+GAP=.2  # silence between the spoken options so each one is clear
 place={};D=[]
-D.append(max(3.4,L(V[0][0])+.9,STORY.get("sting_at",1.4)+1.6));place[0]=[.35]
+D.append(max(2.4 if FMT!="abc" else 3.4,L(V[0][0])+.6,STORY.get("sting_at",1.4)+1.6 if FMT=="abc" else 0));place[0]=[.25]
 t=.25;pl=[];opt=[]
 for j,a in enumerate(V[1]):
     pl.append(t)
     if j: opt.append(t)
-    t+=L(a)+(GAP if j else .3)
+    t+=L(a)+(GAP if j else .2)
 NOTE_AT=t+.1
-if FMT=="challenge": t+=2.9
+if FMT=="challenge": t+=2.4
 place[1]=pl;D.append(t+.1);OPT_T=opt
 D.append(TIMER if TIMER else (L(V[2][0])+.7 if V[2] else 0));place[2]=[.1]
 if FMT=="rhyme":
     BEAT=60/STORY.get("bpm_game",80);NR=len(STORY["rows"]);RB=STORY.get("beats_row",7);NB=RB*NR;place[1]=[(1+RB*k+o)*BEAT for k in range(NR) for o in (0,RB-1)];D[1]=(NB+2)*BEAT;D[2]=0   # one board only, no second 'your turn' scene
-D.append(max(3.6,L(V[3][0])+.8+(.9 if STORY.get("end_after_payoff") else 0)));place[3]=[.15]
+D.append(max(2.6,L(V[3][0])+.6+(.7 if STORY.get("end_after_payoff") else 0)));place[3]=[.1]
 for s in (4,5,6,7): place[s]=[.2];D.append(L(V[s][0])+.45 if V[s] else 0)
 D=[round(d*FPS)/FPS for d in D];starts=list(np.cumsum([0]+D[:-1]));dur=float(sum(D));CR=STORY.get("sting_at",1.4)
 print("length",round(dur,1),"options at",[round(x,2) for x in OPT_T],flush=True)

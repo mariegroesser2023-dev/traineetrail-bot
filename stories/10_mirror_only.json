@@ -1,7 +1,7 @@
 {
  "id": "10_mirror_only",
  "format": "tip",
- "hook": "Stop practising only in the mirror.",
+ "hook": "Only practising in the mirror? Stop.",
  "sting": "none",
  "question": "Do this instead.",
  "options": [

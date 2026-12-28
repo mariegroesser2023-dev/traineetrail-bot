@@ -1,7 +1,7 @@
 {
  "id": "07_born_or_trained",
  "format": "myth",
- "hook": "Myth: great singers are born.",
+ "hook": "Are great singers born? Nope.",
  "sting": "none",
  "question": "Fact: even top singers train for years.",
  "options": [],

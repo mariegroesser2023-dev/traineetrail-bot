@@ -22,7 +22,7 @@
  "answer": null,
  "format": "tip",
  "set": "stage",
- "hook": "Stop skipping your warm-up.",
+ "hook": "You skipped your warm-up. Your voice pays.",
  "tag0": {
   "text": "DON'T skip the warm-up",
   "color": "#ff4f6a"
