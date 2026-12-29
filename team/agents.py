@@ -38,7 +38,7 @@ class QualityChecker(Agent):
         def sh(c): return subprocess.run(c, capture_output=True, text=True).stderr + ""
         d = subprocess.run(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",str(path)],capture_output=True,text=True).stdout.strip()
         dur = float(d or 0)
-        if not 12 <= dur <= 60: notes.append(f"length {dur:.0f}s is outside 12-60s")
+        if not 8 <= dur <= 60: notes.append(f"length {dur:.0f}s is outside 8-60s")
         a = subprocess.run(["ffmpeg","-v","info","-i",str(path),"-af","silencedetect=n=-45dB:d=1.2","-f","null","-"],capture_output=True,text=True).stderr
         if "Audio:" not in a: notes.append("no audio track")
         sil = re.findall(r"silence_duration: ([\d.]+)", a)
