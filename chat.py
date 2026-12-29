@@ -17,6 +17,7 @@ def interpret(text, videos=()):
     t = text.lower().strip()
     if not t: return None
     if re.match(r"^((skip|send|next|done|posted|unposted)( \d{1,2})*|stats.*|morning|today|launch|queue|list|menu|gallery|videos|choose|agenda|plan|schedule|summary|sum|report|check|boss|health|help)$", t): return t  # exact commands still work
+    if _has(t, "review all", "review the videos", "go through all", "go through the videos", "check all videos", "check all the videos", "review mode") or t.strip() == "review": return "review"
     if _has(t, "gallery", "menu", "let me choose", "choose a video", "choose another", "pick a video", "pick another", "show me the videos", "show me all"): return "menu"
     nums = re.findall(r"(followers|views|likes|saves|comments)\D{0,3}\d+|\d+\s*(followers|views|likes|saves|comments)", t)
     if nums: return "stats " + t

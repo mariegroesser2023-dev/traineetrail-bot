@@ -107,6 +107,33 @@ def gallery_watch(state, page):
             except RuntimeError: say("Could not send video " + v["name"][:2])
     say("That was page " + str(page + 1) + ". To get one with its caption and buttons, tap it in 'menu' or write: send " + (vids[0]["name"][:2] if vids else "NN"))
 
+def review_batch(state, n=5):
+    """Review mode: send the next videos one by one, each with Good / Fix buttons, so you can go through ALL waiting videos quickly."""
+    q = state.get("review_queue", [])
+    chat_ = os.environ["TELEGRAM_CHAT_ID"]
+    sent = 0
+    while q and sent < n:
+        dig = q.pop(0); v = state["videos"].get(dig)
+        if not v or v["status"] not in ("waiting", "approved") or v.get("reviewed"): continue
+        cap = ("🔎 " + v["name"][:2] + " · " + hook_of(v) + "\n" + (v.get("format") or ""))[:900]
+        mk = json.dumps({"inline_keyboard": [[{"text": "✅ Good", "callback_data": "rv:ok:" + dig}, {"text": "✏️ Needs a fix", "callback_data": "rv:fx:" + dig}]]})
+        try: tg("sendVideo", chat_id=chat_, video=v["url"], caption=cap, reply_markup=mk)
+        except Exception: tg_upload_video(ROOT / "queue" / v["name"], cap, mk)
+        sent += 1
+    left = len([d for d in q if d in state["videos"] and state["videos"][d]["status"] in ("waiting", "approved") and not state["videos"][d].get("reviewed")])
+    if left: tg("sendMessage", chat_id=chat_, text=str(left) + " videos left to review.", reply_markup=json.dumps({"inline_keyboard": [[{"text": "▶ Next 5", "callback_data": "rv:more"}]]}))
+    else: tg("sendMessage", chat_id=chat_, text="🎉 That was all of them. Videos marked ✅ are good; the ones you flagged go back to Claude to be fixed.")
+
+def review_start(state):
+    waiting, _ = gallery_items(state)
+    state["review_queue"] = [d for d, v in state["videos"].items() if v in waiting and not v.get("reviewed")]
+    order = {v["name"]: i for i, v in enumerate(waiting)}
+    state["review_queue"].sort(key=lambda d: order.get(state["videos"][d]["name"], 999))
+    if not state["review_queue"]:
+        say("Nothing to review: every waiting video is already marked good."); return
+    say("Review mode: " + str(len(state["review_queue"])) + " videos. For each one tap ✅ Good or ✏️ Needs a fix. Only that video is affected.")
+    review_batch(state)
+
 def gallery(state, page=0):
     """Menu of the waiting videos, in the order they will go out (plan first). Tap one to get it right now."""
     waiting, order = gallery_items(state)
@@ -276,6 +303,8 @@ def read_taps(state):
                 say("📅 Agenda (Berlin time)\n" + "\n".join(lines) + "\n\nSent today: " + (", ".join(sent) or "none yet") + "\nVideos ready: " + str(nw) + ("\nNext pick: video " + state["pick"] if state.get("pick") else "") + "\n\nCommands: skip, skip 07, send 40, next 40, queue, agenda, summary, check, launch, done 3, stats followers 52 views 1300")
             elif text == "help":
                 say("You can just write normally, for example:\n• send me the christmas video\n• skip the last one\n• when is the next video?\n• what is coming?\n• is everything working?\n• give me a summary\n\nShort words also work: skip 07, send 40, next 40, queue, agenda, summary, check, launch, done 3, stats followers 52 views 1300")
+            elif text in ("review", "review all", "go through"):
+                review_start(state)
             elif text in ("menu", "gallery", "videos", "choose", "show videos"):
                 t_, mk_ = gallery(state)
                 tg("sendMessage", chat_id=os.environ["TELEGRAM_CHAT_ID"], text=t_, reply_markup=json.dumps(mk_))
@@ -306,6 +335,22 @@ def read_taps(state):
                     else: msg = "😴 Noted: video " + video["name"][:2] + " was boring. The type stays; the idea gets reworked."
                     note_to_inbox(video, reason)
                     say(msg)
+        elif data.startswith("rv:"):   # review mode
+            kind, _, dig = data[3:].partition(":")
+            v = state["videos"].get(dig)
+            if kind in ("ok", "fx") and v:
+                try: tg("editMessageReplyMarkup", chat_id=cid, message_id=tap["message"].get("message_id", 0), reply_markup={"inline_keyboard": []})
+                except RuntimeError: pass
+            if kind == "ok" and v:
+                v["reviewed"] = True; v["liked"] = True
+            elif kind == "fx" and v:
+                mk = {"inline_keyboard": [[{"text": "🎞 Picture or sound bad", "callback_data": "rs:q:" + dig}], [{"text": "🧠 Makes no sense / unclear", "callback_data": "rs:c:" + dig}],
+                      [{"text": "😴 Boring", "callback_data": "rs:b:" + dig}], [{"text": "✍️ I'll write it", "callback_data": "rs:o:" + dig}]]}
+                tg("sendMessage", chat_id=cid, text="What is wrong with video " + v["name"][:2] + "? (only this video)", reply_markup=mk)
+            elif kind == "more":
+                try: tg("editMessageReplyMarkup", chat_id=cid, message_id=tap["message"].get("message_id", 0), reply_markup={"inline_keyboard": []})
+                except RuntimeError: pass
+                review_batch(state)
         elif data.startswith("gm:"):   # gallery page
             t_, mk_ = gallery(state, int(data[3:] or 0))
             try: tg("editMessageText", chat_id=cid, message_id=tap["message"].get("message_id", 0), text=t_, reply_markup=json.dumps(mk_))
@@ -376,6 +421,7 @@ def post_next(state):
     pk = state.get("pick"); ready = [v for v in ready if (v.get("format", "abc") not in HOLD_FORMATS and not v["name"].startswith(HOLD_NAMES)) or (pk and v["name"].startswith(pk))]  # weaker formats stay on hold
     if not ready:
         return
+    ready.sort(key=lambda v: not v.get("reviewed"))   # videos you marked ✅ Good go first
     video = choose(ready, sorted((v for v in state["videos"].values() if "posted" in v), key=lambda v: v["posted"]))
     for nm in list(state.get("plan", [])):   # the loaded plan (same order as the Metricool reminders) comes first
         hit = [v for v in ready if v["name"] == nm]
