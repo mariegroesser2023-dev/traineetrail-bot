@@ -862,7 +862,7 @@
    "name": "53_meme_warmup.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@48d1f5a8aef4755a644fc03818b4d41b73c02ba6/queue/53_meme_warmup.mp4",
    "caption": "Warming up before the audition: mi mi mi mi. Yes, I'm that person \ud83d\ude05 Tag the friend who does this \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "skipped",
    "decided": 1798371006.1025367,
    "format": "meme"
   },
@@ -1035,6 +1035,14 @@
    "caption": "Dancers hearing their favourite song in a shop \ud83d\ude02 Nobody is fooled. Tag the friend who does this \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
    "status": "waiting",
    "decided": 1798542184.4319503,
+   "format": "meme"
+  },
+  "80132c5c7dcf6e77": {
+   "name": "53_meme_warmup.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@90675f2bb734b23289909f8ed1a601296bef7633/queue/53_meme_warmup.mp4",
+   "caption": "Warming up before the audition: mi mi mi mi. Yes, I'm that person \ud83d\ude05 Tag the friend who does this \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798542431.0406694,
    "format": "meme"
   }
  },
