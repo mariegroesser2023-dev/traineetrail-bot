@@ -1,5 +1,5 @@
 {
- "offset": 303885725,
+ "offset": 303885727,
  "videos": {
   "1bf266b43ddfdef5": {
    "name": "04_voice_crack.mp4",
@@ -710,7 +710,8 @@
    "caption": "A real exercise from the app: make a mistake on purpose and keep going. Can you stay calm? \ud83c\udfa4\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
    "status": "waiting",
    "decided": 1798306557.2948613,
-   "format": "challenge"
+   "format": "challenge",
+   "liked": false
   },
   "465062728cfd2d62": {
    "name": "32_app_surprise.mp4",
@@ -1029,9 +1030,11 @@
    "name": "51_meme_sing_something.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@baa2dc605202791c5bfebdf388ac9ab72b0ea68e/queue/51_meme_sing_something.mp4",
    "caption": "When someone says 'sing something' \ud83d\ude05 We all do. Tag the friend who does this \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "rework_text",
    "decided": 1798541936.8575644,
-   "format": "meme"
+   "format": "meme",
+   "liked": false,
+   "reason": "content"
   },
   "08ecdf92c2626e23": {
    "name": "52_meme_shop_song.mp4",
@@ -1152,5 +1155,6 @@
   "d85a8e821bd3c905",
   "8e7ee33673f0d48c",
   "e1c486f27ab25c33"
- ]
+ ],
+ "await_reason": "d989e19b6814f7c6"
 }
