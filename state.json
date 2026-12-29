@@ -748,12 +748,13 @@
    "name": "31_app_mistake.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@8a2955b15eaacaa093ea739ba462861e7962def6/queue/31_app_mistake.mp4",
    "caption": "A real exercise from the app: make a mistake on purpose and keep going. Can you stay calm? \ud83c\udfa4\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "posted",
    "decided": 1798306557.2948613,
    "format": "challenge",
    "liked": false,
    "reason": "other",
-   "reason_text": "there is a pause before the timer its too long"
+   "reason_text": "there is a pause before the timer its too long",
+   "posted": 1798588322.9587107
   },
   "465062728cfd2d62": {
    "name": "32_app_surprise.mp4",
@@ -1206,7 +1207,6 @@
  },
  "secretary_day": "2026-12-29",
  "plan": [
-  "31_app_mistake.mp4",
   "32_app_surprise.mp4"
  ],
  "account": [
