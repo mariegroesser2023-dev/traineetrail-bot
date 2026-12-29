@@ -1,0 +1,53 @@
+{
+ "id": "67_shoulders_only",
+ "sting": "none",
+ "bpm_q": 76,
+ "bpm_app": 108,
+ "melody": [
+  [
+   64,
+   0.45
+  ],
+  [
+   67,
+   0.45
+  ],
+  [
+   71,
+   0.5
+  ]
+ ],
+ "cta": "Shoulders only. Go!",
+ "timer_label": "Shoulders only",
+ "answer": null,
+ "format": "challenge",
+ "options": [],
+ "labels": [],
+ "beat": true,
+ "set": "studio",
+ "hook": "Shoulders only. Keep your head still.",
+ "question": "Lift the shoulder you see: L, R or both. On the beat.",
+ "tag1": {
+  "text": "💃 Shoulders only",
+  "color": "#6bd5ff"
+ },
+ "tag2": {
+  "text": "💃 L · R · both",
+  "color": "#6bd5ff"
+ },
+ "reveal": "Head still? Tell me in the comments!",
+ "style": "dance",
+ "groove": "dance",
+ "key": 59,
+ "cam": "sway",
+ "look": {
+  "top": "#6bd5ff",
+  "pants": "#2a1b4a",
+  "hair": "#ff6b9d"
+ },
+ "caption": "Shoulders only, 10 seconds. Keep your head still! Did you make it? Tell me below 👇 TraineeTrail is coming soon.",
+ "shoulders": true,
+ "pattern": "LRLRBLRB",
+ "end_after_payoff": true,
+ "logo_flash": true
+}
