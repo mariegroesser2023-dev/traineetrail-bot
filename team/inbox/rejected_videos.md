@@ -8,3 +8,4 @@
 - 25_too_shy.mp4: other it doesn't explain the app properly and says the words twice
 - 29_freestyle_now.mp4: content 
 - 33_app_lyrics.mp4: other pause
+- 35_genre_hiphop.mp4: other it's good but the tip is making no set like i do know what to do
