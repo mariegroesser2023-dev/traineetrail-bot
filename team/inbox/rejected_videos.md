@@ -9,3 +9,4 @@
 - 29_freestyle_now.mp4: content 
 - 33_app_lyrics.mp4: other pause
 - 35_genre_hiphop.mp4: other it's good but the tip is making no set like i do know what to do
+- 37_your_colours.mp4: other the video is perfect but the font is overlapping with the font in the video
