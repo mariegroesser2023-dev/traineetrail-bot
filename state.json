@@ -1117,6 +1117,14 @@
    "status": "waiting",
    "decided": 1798583837.8505573,
    "format": "challenge"
+  },
+  "4fcd1e7fd2f36766": {
+   "name": "70_head_only.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@2f0e6a447692eb8796d8e34f6e6d61a4c5b6cc20/queue/70_head_only.mp4",
+   "caption": "Head only, 10 seconds: tilt left, tilt right, shoulders still. Did you make it? Tell me below \ud83d\udc47 TraineeTrail is coming soon.\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798584866.6631575,
+   "format": "challenge"
   }
  },
  "secretary_day": "2026-12-29",
