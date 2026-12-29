@@ -613,11 +613,13 @@
    "name": "38_judges_five_seconds.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@d059d6a1739a854b1140fca9950dc5e61576c844/queue/38_judges_five_seconds.mp4",
    "caption": "What judges notice in 5 seconds. Try the sound-off test \ud83d\udc40\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "posted",
    "decided": 1798244041.2990677,
    "format": "learn",
    "reviewed": true,
-   "liked": true
+   "liked": true,
+   "posted": 1798588278.2448077,
+   "extra": true
   },
   "6effc26894a9d019": {
    "name": "18_hold_low_note.mp4",
@@ -1195,7 +1197,6 @@
  },
  "secretary_day": "2026-12-29",
  "plan": [
-  "38_judges_five_seconds.mp4",
   "20_rhyme_win.mp4",
   "31_app_mistake.mp4",
   "32_app_surprise.mp4"
@@ -1211,6 +1212,5 @@
   "d85a8e821bd3c905",
   "8e7ee33673f0d48c",
   "e1c486f27ab25c33"
- ],
- "force_send": true
+ ]
 }
