@@ -41,7 +41,6 @@
  "53_meme_warmup",
  "54_meme_one_line",
  "55_meme_neighbours",
- "20_rhyme_win",
  "21_rhyme_cat",
  "39_rhyme_fire",
  "64_do_you_have_a_plan",
@@ -49,5 +48,6 @@
  "65_annie_day1",
  "61_plan_do_it_with_me",
  "41_story_lost_bet",
- "22_dance_challenge"
+ "22_dance_challenge",
+ "20_rhyme_win"
 ]
