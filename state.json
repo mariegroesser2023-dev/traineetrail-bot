@@ -870,7 +870,7 @@
    "name": "54_meme_one_line.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@08c843770e2cb003a83721a271b967421e712177/queue/54_meme_one_line.mp4",
    "caption": "Rappers after writing one good line \ud83d\ude0e Tag the friend who does this \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "skipped",
    "decided": 1798371384.3544748,
    "format": "meme"
   },
@@ -1043,6 +1043,14 @@
    "caption": "Warming up before the audition: mi mi mi mi. Yes, I'm that person \ud83d\ude05 Tag the friend who does this \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
    "status": "waiting",
    "decided": 1798542431.0406694,
+   "format": "meme"
+  },
+  "16178ee7ca374c3b": {
+   "name": "54_meme_one_line.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@7d10a1bf9e087c1b70f2d4f33a2e287448911655/queue/54_meme_one_line.mp4",
+   "caption": "Rappers after writing one good line \ud83d\ude0e Tag the friend who does this \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798542682.0988321,
    "format": "meme"
   }
  },
