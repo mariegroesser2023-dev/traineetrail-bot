@@ -894,7 +894,7 @@
    "name": "48_meme_going_out.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@a6db3fcea910264a70ee9d223710ea1f6fa77023/queue/48_meme_going_out.mp4",
    "caption": "Everyone is going out tonight. Me: practising my audition song \ud83d\ude05 Tag the friend who does this \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "skipped",
    "decided": 1798373086.1677055,
    "format": "meme"
   },
@@ -1004,6 +1004,14 @@
    "status": "waiting",
    "decided": 1798505381.420254,
    "format": "challenge"
+  },
+  "6c6008c257ce429f": {
+   "name": "48_meme_going_out.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@6d64b81fbe2e771e6890454f92fe109e789282f2/queue/48_meme_going_out.mp4",
+   "caption": "Everyone is going out tonight. Me: practising my audition song \ud83d\ude05 Tag the friend who does this \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798541195.733063,
+   "format": "meme"
   }
  },
  "secretary_day": "2026-12-29",
