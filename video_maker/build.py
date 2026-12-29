@@ -172,6 +172,7 @@ with sync_playwright() as p:
         sheet=Image.new("RGB",(360*4,640*2))
         for i in range(8):
             at=starts[i]+D[i]*.8 if i!=1 else starts[1]+(OPT_T[1]+.9 if len(OPT_T)>1 else D[1]*.7)
+            if os.environ.get("STILL_AT"): at=float(os.environ["STILL_AT"])+i*.12   # a burst of 8 frames to check one movement
             sheet.paste(Image.open(io.BytesIO(base64.b64decode(pg.evaluate(f"frame({at})")))).resize((360,640)),(i%4*360,i//4*640))
         sheet.save("stills.png")
     else:

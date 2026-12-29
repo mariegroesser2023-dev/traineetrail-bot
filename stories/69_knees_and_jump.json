@@ -1,0 +1,53 @@
+{
+ "id": "69_knees_and_jump",
+ "sting": "none",
+ "bpm_q": 76,
+ "bpm_app": 108,
+ "melody": [
+  [
+   64,
+   0.45
+  ],
+  [
+   67,
+   0.45
+  ],
+  [
+   71,
+   0.5
+  ]
+ ],
+ "cta": "Knee, knee, jump. Go!",
+ "timer_label": "Knee, knee, jump",
+ "answer": null,
+ "format": "challenge",
+ "options": [],
+ "labels": [],
+ "beat": true,
+ "set": "studio",
+ "hook": "Knee, knee, jump. Can you keep up?",
+ "question": "Left knee, right knee, then jump. On the beat.",
+ "tag1": {
+  "text": "🦘 Knee · knee · jump",
+  "color": "#b197fc"
+ },
+ "tag2": {
+  "text": "🦵 L · R · JUMP",
+  "color": "#6bd5ff"
+ },
+ "reveal": "Out of breath? Tell me below!",
+ "style": "dance",
+ "groove": "dance",
+ "key": 59,
+ "cam": "sway",
+ "look": {
+  "top": "#b197fc",
+  "pants": "#14213d",
+  "hair": "#ff6b9d"
+ },
+ "caption": "Knee, knee, jump: 10 seconds on the beat. Out of breath yet? Tell me below 👇 TraineeTrail is coming soon.",
+ "pattern": "LRJLRJLR",
+ "end_after_payoff": true,
+ "logo_flash": true,
+ "knees": true
+}

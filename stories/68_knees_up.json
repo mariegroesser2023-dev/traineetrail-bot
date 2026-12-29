@@ -1,0 +1,53 @@
+{
+ "id": "68_knees_up",
+ "sting": "none",
+ "bpm_q": 76,
+ "bpm_app": 108,
+ "melody": [
+  [
+   64,
+   0.45
+  ],
+  [
+   67,
+   0.45
+  ],
+  [
+   71,
+   0.5
+  ]
+ ],
+ "cta": "Knees up. Go!",
+ "timer_label": "Knees up",
+ "answer": null,
+ "format": "challenge",
+ "options": [],
+ "labels": [],
+ "beat": true,
+ "set": "studio",
+ "hook": "Knees up. One at a time. On the beat.",
+ "question": "Lift the knee you see: left or right. Never both.",
+ "tag1": {
+  "text": "🦵 Knees up",
+  "color": "#ff6b9d"
+ },
+ "tag2": {
+  "text": "🦵 Left · Right",
+  "color": "#6bd5ff"
+ },
+ "reveal": "Did you keep the beat? Tell me below!",
+ "style": "dance",
+ "groove": "dance",
+ "key": 59,
+ "cam": "sway",
+ "look": {
+  "top": "#ff6b9d",
+  "pants": "#2a1b4a",
+  "hair": "#ffe14d"
+ },
+ "caption": "Knees up, 10 seconds: left, right, never both. Keep the beat! Did you make it? Tell me below 👇 TraineeTrail is coming soon.",
+ "pattern": "LRLRLRLR",
+ "end_after_payoff": true,
+ "logo_flash": true,
+ "knees": true
+}
