@@ -515,6 +515,14 @@ class BugHunter(Agent):
             for pat in BANNED:
                 if re.search(pat, txt, re.I): found.append(f"story {f.name}: banned claim /{pat}/")
             if re.search(r"TODO|lorem|XXX|undefined|\"null\"", txt, re.I): found.append(f"story {f.name}: placeholder text")
+            try:   # a note challenge must name the note it really plays
+                d_ = json.loads(txt)
+                if d_.get("format") == "challenge" and d_.get("note"):
+                    nm = ["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"][d_["note"] % 12]
+                    shown = " ".join(str(d_.get(k, "")) + " " + str((d_.get(k) or {}).get("text", "") if isinstance(d_.get(k), dict) else "") for k in ("hook", "question", "caption", "tag1", "tag2"))
+                    named = set(re.findall(r"(?:note|hold|this is|low|middle)\s+(?:a\s+)?(?:note\s+)?([A-G])\b", shown, re.I))
+                    if any(x.upper() != nm[0] for x in named): found.append(f"story {f.name}: names note {sorted(named)} but plays {nm}")
+            except Exception: pass
         # 3. state vs queue vs plan
         try:
             st = json.loads((ROOT/"state.json").read_text())
