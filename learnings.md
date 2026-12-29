@@ -48,3 +48,5 @@ Trend sources read (generic only, nothing copied): meanceo Reels trends Dec 2026
 
 ## Series rule (user, Dec 28)
 Every series video (e.g. Annie's training days) must say that the character trains WITH TraineeTrail: in the hook or question, in the tag and in the caption. Annie = recurring pink-top/yellow-hair trainee; episodes = small challenges viewers do with her, end "Come back for day N+1". Progress episode only after the user tells me exactly what the app's progress view shows.
+
+## Rap beats (user, Dec 29): 6 beats per line (7 felt too long; 4 was too fast). Default is now 6, tempo still <= 80 BPM. Rap flow practice IS in the app (user confirmed), so the line "TraineeTrail has rap flow practice on a beat" is allowed.
