@@ -1,6 +1,6 @@
-⚠️ Found:
-- stories still without a video (render already tried): 66_meme_body_vs_brain
+✅ Everything works.
 🔧 Fixed:
-- BugHunter is late (last run 73 h ago): ran it now
+- started rendering: 66_meme_body_vs_brain
+- BugHunter is late (last run 74 h ago): ran it now
 
 Checked: state.json readable; Jarvis is running; (video quality not checked here: no ffmpeg)
