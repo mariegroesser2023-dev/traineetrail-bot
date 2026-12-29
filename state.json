@@ -878,7 +878,7 @@
    "name": "55_meme_neighbours.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@fb0dfdb9654a3a007aaab2798868012ab23595ff/queue/55_meme_neighbours.mp4",
    "caption": "Your neighbours when you rehearse the same line ten times \ud83d\ude02 Tag the friend who does this \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "skipped",
    "decided": 1798371888.3063655,
    "format": "meme"
   },
@@ -1051,6 +1051,14 @@
    "caption": "Rappers after writing one good line \ud83d\ude0e Tag the friend who does this \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
    "status": "waiting",
    "decided": 1798542682.0988321,
+   "format": "meme"
+  },
+  "1ba62254b8ebb6b3": {
+   "name": "55_meme_neighbours.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@8feb228ae38d7e7db037060ec7ff430226792c1e/queue/55_meme_neighbours.mp4",
+   "caption": "Your neighbours when you rehearse the same line ten times \ud83d\ude02 Tag the friend who does this \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798542999.0067098,
    "format": "meme"
   }
  },
