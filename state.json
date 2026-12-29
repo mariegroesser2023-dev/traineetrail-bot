@@ -1,5 +1,5 @@
 {
- "offset": 303885782,
+ "offset": 303885783,
  "videos": {
   "1bf266b43ddfdef5": {
    "name": "04_voice_crack.mp4",
@@ -1036,10 +1036,9 @@
    "name": "22_dance_challenge.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@f935c2bfc079978b4e13daf2c8e1c00549d9d75b/queue/22_dance_challenge.mp4",
    "caption": "Dance challenge: step left, step right, clap, spin. Repeat for 10 seconds on the beat, no stopping. Show us \ud83d\udc83\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "posted",
+   "status": "skipped",
    "decided": 1798462437.791384,
-   "format": "challenge",
-   "posted": 1798580740.217732
+   "format": "challenge"
   },
   "66c84d85c5fc4ab7": {
    "name": "20_rhyme_win.mp4",
@@ -1212,5 +1211,6 @@
   "d85a8e821bd3c905",
   "8e7ee33673f0d48c",
   "e1c486f27ab25c33"
- ]
+ ],
+ "force_send": true
 }
