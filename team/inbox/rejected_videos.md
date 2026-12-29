@@ -5,3 +5,4 @@
 - 09_lost_the_words.mp4: content 
 - 12_freeze_auditions.mp4: other there is a small pause , and it doesn't really explain what traini trail does
 - 14_no_teacher.mp4: other there is a pause
+- 25_too_shy.mp4: other it doesn't explain the app properly and says the words twice
