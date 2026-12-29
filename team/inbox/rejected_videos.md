@@ -10,3 +10,6 @@
 - 33_app_lyrics.mp4: other pause
 - 35_genre_hiphop.mp4: other it's good but the tip is making no set like i do know what to do
 - 37_your_colours.mp4: other the video is perfect but the font is overlapping with the font in the video
+- 50_meme_five_minutes.mp4: content 
+- 52_meme_shop_song.mp4: content 
+- 54_meme_one_line.mp4: content 
