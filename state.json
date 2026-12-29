@@ -1,5 +1,5 @@
 {
- "offset": 303885746,
+ "offset": 303885747,
  "videos": {
   "1bf266b43ddfdef5": {
    "name": "04_voice_crack.mp4",
@@ -476,7 +476,9 @@
    "caption": "Myth: louder is better. Fact: control matters more \ud83c\udfa4\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
    "status": "waiting",
    "decided": 1798196539.1303785,
-   "format": "myth"
+   "format": "myth",
+   "reviewed": true,
+   "liked": true
   },
   "99bc77127002e900": {
    "name": "25_too_shy.mp4",
