@@ -71,7 +71,10 @@ class ScrollWatcher(Agent):
         cache_f = ROOT/"team"/"scroll_state.json"
         cache = json.loads(cache_f.read_text()) if cache_f.exists() else {}
         found = []; new = {}; budget = 10   # at most 10 new videos per run, the rest next time
+        try: st = json.loads((ROOT/"state.json").read_text())["videos"].values(); live = {v["name"] for v in st if v["status"] in ("waiting", "approved")}
+        except Exception: live = None
         for p in sorted((ROOT/"queue").glob("*.mp4")):
+            if live is not None and p.name not in live: continue   # posted/skipped videos are history
             key = p.name + ":" + str(p.stat().st_size)
             if key in cache: iss = cache[key]
             elif budget <= 0: continue

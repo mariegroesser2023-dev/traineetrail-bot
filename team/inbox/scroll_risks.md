@@ -1,35 +1,9 @@
 TASK: these videos have moments where people scroll away: tighten them (shorter scenes, more movement, cut after the payoff)
-- 04_voice_crack.mp4: too long (30s): the end will lose people, aim for 25s or less
-- 04_voice_crack.mp4: around second 18: nothing moves for 1+ seconds, people scroll here
-- 04_voice_crack.mp4: around second 21: nothing moves for 1+ seconds, people scroll here
-- 04_voice_crack.mp4: around second 26: nothing moves for 1+ seconds, people scroll here
-- 04_voice_crack.mp4: around second 13: 1.4s of near-silence, people scroll here
 - 05_music_stops.mp4: around second 20: nothing moves for 1+ seconds, people scroll here
 - 05_music_stops.mp4: around second 23: nothing moves for 1+ seconds, people scroll here
-- 06_stop_cramming.mp4: too long (28s): the end will lose people, aim for 25s or less
-- 06_stop_cramming.mp4: around second 16: nothing moves for 1+ seconds, people scroll here
-- 06_stop_cramming.mp4: around second 24: nothing moves for 1+ seconds, people scroll here
-- 07_born_or_trained.mp4: first 3 seconds are calm: add movement or a faster hook
-- 07_born_or_trained.mp4: around second 0: nothing moves for 1+ seconds, people scroll here
-- 07_born_or_trained.mp4: around second 2: nothing moves for 1+ seconds, people scroll here
-- 07_born_or_trained.mp4: around second 4: nothing moves for 1+ seconds, people scroll here
-- 07_born_or_trained.mp4: around second 8: nothing moves for 1+ seconds, people scroll here
-- 07_born_or_trained.mp4: around second 10: nothing moves for 1+ seconds, people scroll here
-- 07_born_or_trained.mp4: around second 14: nothing moves for 1+ seconds, people scroll here
-- 07_born_or_trained.mp4: around second 17: nothing moves for 1+ seconds, people scroll here
-- 07_born_or_trained.mp4: around second 20: nothing moves for 1+ seconds, people scroll here
-- 08_hold_the_note.mp4: too long (38s): the end will lose people, aim for 25s or less
-- 08_hold_the_note.mp4: around second 26: nothing moves for 1+ seconds, people scroll here
-- 08_hold_the_note.mp4: around second 28: nothing moves for 1+ seconds, people scroll here
-- 08_hold_the_note.mp4: around second 34: nothing moves for 1+ seconds, people scroll here
-- 08_hold_the_note.mp4: around second 36: nothing moves for 1+ seconds, people scroll here
-- 08_hold_the_note.mp4: around second 23: 1.7s of near-silence, people scroll here
 - 09_lost_the_words.mp4: around second 2: nothing moves for 1+ seconds, people scroll here
 - 09_lost_the_words.mp4: around second 24: nothing moves for 1+ seconds, people scroll here
 - 09_lost_the_words.mp4: around second 2: 1.5s of near-silence, people scroll here
-- 10_mirror_only.mp4: around second 18: nothing moves for 1+ seconds, people scroll here
-- 11_fast_rap.mp4: around second 17: nothing moves for 1+ seconds, people scroll here
-- 11_fast_rap.mp4: around second 21: nothing moves for 1+ seconds, people scroll here
 - 12_freeze_auditions.mp4: first 3 seconds are calm: add movement or a faster hook
 - 12_freeze_auditions.mp4: around second 0: nothing moves for 1+ seconds, people scroll here
 - 12_freeze_auditions.mp4: around second 4: nothing moves for 1+ seconds, people scroll here
@@ -44,3 +18,31 @@ TASK: these videos have moments where people scroll away: tighten them (shorter 
 - 13_new_choreo.mp4: around second 16: nothing moves for 1+ seconds, people scroll here
 - 13_new_choreo.mp4: around second 19: nothing moves for 1+ seconds, people scroll here
 - 13_new_choreo.mp4: around second 23: nothing moves for 1+ seconds, people scroll here
+- 14_no_teacher.mp4: around second 14: nothing moves for 1+ seconds, people scroll here
+- 14_no_teacher.mp4: around second 17: nothing moves for 1+ seconds, people scroll here
+- 19_hold_the_e.mp4: too long (34s): the end will lose people, aim for 25s or less
+- 19_hold_the_e.mp4: around second 15: nothing moves for 1+ seconds, people scroll here
+- 19_hold_the_e.mp4: around second 26: nothing moves for 1+ seconds, people scroll here
+- 19_hold_the_e.mp4: around second 23: 1.7s of near-silence, people scroll here
+- 20_rhyme_win.mp4: too long (36s): the end will lose people, aim for 25s or less
+- 20_rhyme_win.mp4: around second 6: nothing moves for 1+ seconds, people scroll here
+- 20_rhyme_win.mp4: around second 8: nothing moves for 1+ seconds, people scroll here
+- 20_rhyme_win.mp4: around second 22: nothing moves for 1+ seconds, people scroll here
+- 20_rhyme_win.mp4: around second 26: 1.8s of near-silence, people scroll here
+- 21_rhyme_cat.mp4: too long (35s): the end will lose people, aim for 25s or less
+- 21_rhyme_cat.mp4: around second 10: nothing moves for 1+ seconds, people scroll here
+- 21_rhyme_cat.mp4: around second 12: nothing moves for 1+ seconds, people scroll here
+- 21_rhyme_cat.mp4: around second 16: nothing moves for 1+ seconds, people scroll here
+- 21_rhyme_cat.mp4: around second 18: nothing moves for 1+ seconds, people scroll here
+- 21_rhyme_cat.mp4: around second 25: 2.0s of near-silence, people scroll here
+- 22_dance_challenge.mp4: too long (35s): the end will lose people, aim for 25s or less
+- 23_belly_breathing.mp4: first 3 seconds are calm: add movement or a faster hook
+- 23_belly_breathing.mp4: around second 0: nothing moves for 1+ seconds, people scroll here
+- 23_belly_breathing.mp4: around second 4: nothing moves for 1+ seconds, people scroll here
+- 23_belly_breathing.mp4: around second 6: nothing moves for 1+ seconds, people scroll here
+- 23_belly_breathing.mp4: around second 8: nothing moves for 1+ seconds, people scroll here
+- 23_belly_breathing.mp4: around second 10: nothing moves for 1+ seconds, people scroll here
+- 23_belly_breathing.mp4: around second 12: nothing moves for 1+ seconds, people scroll here
+- 23_belly_breathing.mp4: around second 14: nothing moves for 1+ seconds, people scroll here
+- 23_belly_breathing.mp4: around second 16: nothing moves for 1+ seconds, people scroll here
+- 23_belly_breathing.mp4: around second 21: nothing moves for 1+ seconds, people scroll here
