@@ -829,9 +829,10 @@
    "name": "49_meme_shower.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@abe63e303f483d61d8e9b882350a1f8f4871b09a/queue/49_meme_shower.mp4",
    "caption": "POV: you hit the high note in the shower. Everyone else: heard nothing \ud83d\ude02 Tag the friend who does this \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "posted",
    "decided": 1798368759.2054977,
-   "format": "meme"
+   "format": "meme",
+   "posted": 1798534808.5279908
   },
   "8043fb93a9c853db": {
    "name": "50_meme_five_minutes.mp4",
@@ -1007,7 +1008,6 @@
  },
  "secretary_day": "2026-12-29",
  "plan": [
-  "49_meme_shower.mp4",
   "21_rhyme_cat.mp4",
   "42_story_dare.mp4",
   "22_dance_challenge.mp4",
