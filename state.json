@@ -854,7 +854,7 @@
    "name": "52_meme_shop_song.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@046aacc963eb25042743b62fe11b8bf7c5fc0ba4/queue/52_meme_shop_song.mp4",
    "caption": "Dancers hearing their favourite song in a shop \ud83d\ude02 Nobody is fooled. Tag the friend who does this \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "skipped",
    "decided": 1798370503.9407516,
    "format": "meme"
   },
@@ -1027,6 +1027,14 @@
    "caption": "When someone says 'sing something' \ud83d\ude05 We all do. Tag the friend who does this \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
    "status": "waiting",
    "decided": 1798541936.8575644,
+   "format": "meme"
+  },
+  "08ecdf92c2626e23": {
+   "name": "52_meme_shop_song.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@6aab756e9c4a216b9b536ab9dcc1b1161049cd5b/queue/52_meme_shop_song.mp4",
+   "caption": "Dancers hearing their favourite song in a shop \ud83d\ude02 Nobody is fooled. Tag the friend who does this \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798542184.4319503,
    "format": "meme"
   }
  },
