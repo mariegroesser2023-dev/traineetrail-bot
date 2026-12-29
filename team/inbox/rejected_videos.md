@@ -2,3 +2,4 @@
 - 31_app_mistake.mp4: other there is a pause before the timer its too long
 - 32_app_surprise.mp4: other there is a pause before the timer its too long
 - 53_meme_warmup.mp4: content 
+- 09_lost_the_words.mp4: content 
