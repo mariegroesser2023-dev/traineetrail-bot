@@ -365,7 +365,7 @@ def choose(ready, posted):
 
 def post_next(state):
     now = time.time()
-    times = [v["posted"] for v in state["videos"].values() if "posted" in v]
+    times = [v["posted"] for v in state["videos"].values() if "posted" in v and not v.get("extra")]   # videos you asked for yourself do not use up a slot
     force = state.pop("force_send", False)
     if not force and (not slot_open(now, times) or posted_today(now, times) >= len(slot_hours(dt.datetime.fromtimestamp(now, TZ).date()))) or (os.environ.get("JARVIS_ANYTIME") and times and now - max(times) < 5 * 3600):
         return
@@ -394,6 +394,7 @@ def post_next(state):
             print("link send failed, uploading the file:", e, flush=True)
             tg_upload_video(ROOT / "queue" / video["name"], cap, mk)
         video.update(status="posted", posted=time.time())
+        if force: video["extra"] = True
         save(state)
         if len(ready) <= 5:
             say(f"⚠️ Only {len(ready) - 1} videos left in the queue. Message Claude: 'make a new batch'.")
