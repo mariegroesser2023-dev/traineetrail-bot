@@ -18,10 +18,12 @@ VACATIONS = [(dt.date(2026, 12, 21), dt.date(2027, 1, 8)), (dt.date(2027, 3, 29)
              (dt.date(2027, 7, 1), dt.date(2027, 8, 31)), (dt.date(2027, 10, 18), dt.date(2027, 10, 29)), (dt.date(2027, 12, 22), dt.date(2028, 1, 7))]
 
 def slot_hours(day):
-    """Berlin posting hours for a date: 08:00 and 17:00 on school days, 10:00 and 18:00 on weekends, holidays and vacations."""
+    """Berlin posting hours for a date: 08:00 and 17:00 on school days, 10:00 and 18:00 on weekends, 10:00/14:00/18:00 in school vacations, 1 video at 12:00 on public holidays."""
     if day in HOLIDAYS:
         return (12,)                      # public holiday: just 1 video
-    if day.weekday() >= 5 or any(a <= day <= b for a, b in VACATIONS):
+    if any(a <= day <= b for a, b in VACATIONS):
+        return (10, 14, 18)               # school vacation: most people are on their phones, so 3 videos
+    if day.weekday() >= 5:
         return (10, 18)
     return (8, 17)
 
