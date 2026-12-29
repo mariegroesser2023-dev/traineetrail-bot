@@ -3,3 +3,4 @@
 - 32_app_surprise.mp4: other there is a pause before the timer its too long
 - 53_meme_warmup.mp4: content 
 - 09_lost_the_words.mp4: content 
+- 12_freeze_auditions.mp4: other there is a small pause , and it doesn't really explain what traini trail does
