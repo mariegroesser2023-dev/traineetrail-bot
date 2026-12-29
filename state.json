@@ -1,5 +1,5 @@
 {
- "offset": 303885757,
+ "offset": 303885758,
  "videos": {
   "1bf266b43ddfdef5": {
    "name": "04_voice_crack.mp4",
@@ -297,9 +297,11 @@
    "name": "29_freestyle_now.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@08377a3a4854c03ddd812842b468eb009a1477ff/queue/29_freestyle_now.mp4",
    "caption": "Your friend says: freestyle right now. What do you do? Comment A, B or C \ud83c\udfa4\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "rework_text",
    "decided": 1798081677.8811345,
-   "format": "abc"
+   "format": "abc",
+   "liked": false,
+   "reason": "content"
   },
   "c76d800f845bc870": {
    "name": "15_slow_choreo.mp4",
