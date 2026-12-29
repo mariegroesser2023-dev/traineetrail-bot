@@ -593,7 +593,7 @@
    "name": "19_hold_the_e.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@4ffc9bf86ea78053f9380b84ddc40d895177e677/queue/19_hold_the_e.mp4",
    "caption": "10-second challenge: hold the note E with me. How long can you last? \ud83c\udfa4\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "skipped",
    "decided": 1798245082.074539,
    "format": "challenge"
   },
@@ -995,6 +995,14 @@
    "status": "waiting",
    "decided": 1798504873.0155785,
    "format": "rhyme"
+  },
+  "454968d140e91881": {
+   "name": "19_hold_the_e.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@2825534fd3abd5b57356e2c7e30c31d90100c637/queue/19_hold_the_e.mp4",
+   "caption": "10-second challenge: hold the note E with me. How long can you last? \ud83c\udfa4\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798505381.420254,
+   "format": "challenge"
   }
  },
  "secretary_day": "2026-12-28",
