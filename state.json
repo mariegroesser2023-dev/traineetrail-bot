@@ -1,5 +1,5 @@
 {
- "offset": 303885733,
+ "offset": 303885734,
  "videos": {
   "1bf266b43ddfdef5": {
    "name": "04_voice_crack.mp4",
@@ -1053,9 +1053,11 @@
    "name": "53_meme_warmup.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@90675f2bb734b23289909f8ed1a601296bef7633/queue/53_meme_warmup.mp4",
    "caption": "Warming up before the audition: mi mi mi mi. Yes, I'm that person \ud83d\ude05 Tag the friend who does this \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "rework_text",
    "decided": 1798542431.0406694,
-   "format": "meme"
+   "format": "meme",
+   "liked": false,
+   "reason": "content"
   },
   "16178ee7ca374c3b": {
    "name": "54_meme_one_line.mp4",
