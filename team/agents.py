@@ -363,6 +363,17 @@ class Boss(Agent):
                 else: problems.append("bug hunter: " + b)
             if changed: sf.write_text(json.dumps(st2, indent=1, ensure_ascii=False))
         except Exception as e: ok.append(f"(bug hunt skipped: {e})")
+        # two reviewers (no AI key needed): do the stories make sense, and where would people scroll away?
+        try:
+            from .reviewers import StoryReviewer, ScrollWatcher
+            ib = ROOT/"team"/"inbox"; ib.mkdir(exist_ok=True)
+            for ag, fn, title in ((StoryReviewer(), "review_findings.md", "fix these stories so they make sense (rewrite the text, re-render only that video)"),
+                                  (ScrollWatcher(), "scroll_risks.md", "these videos have moments where people scroll away: tighten them (shorter scenes, more movement, cut after the payoff)")):
+                fnd = ag.run(None, {}).data.get("found", []); pf = ib/fn
+                if fnd: pf.write_text(f"TASK: {title}\n" + "\n".join("- " + x for x in fnd) + "\n")
+                elif pf.exists(): pf.unlink()
+                if fnd: ok.append(f"{ag.name}: {len(fnd)} finding(s), written for Claude in team/inbox/{fn}")
+        except Exception as e: ok.append(f"(reviewers skipped: {e})")
         if problems:  # leave a note for Claude: say 'fix it' in the chat and it is handled
             (ROOT/"team"/"inbox"/"boss_problems.md").write_text("TASK (Boss found, could not fix alone):\n" + "\n".join("- " + x for x in problems) + "\n")
         elif (ROOT/"team"/"inbox"/"boss_problems.md").exists(): (ROOT/"team"/"inbox"/"boss_problems.md").unlink()
@@ -485,6 +496,8 @@ DEFAULT_SCHEDULE = {   # agent -> how it is started and how old its last run may
     "CommentHelper": {"how": "task:team_weekly", "every": "Monday 06:00", "max_age_min": 8*1440},
     "Summarizer": {"how": "task:team_weekly", "every": "Monday 06:00", "max_age_min": 8*1440},
     "BugHunter": {"how": "task:boss", "every": "every hour (the Boss runs it)", "max_age_min": 180},
+    "StoryReviewer": {"how": "task:boss", "every": "every hour (the Boss runs it)", "max_age_min": 180},
+    "ScrollWatcher": {"how": "task:boss", "every": "every hour (the Boss runs it)", "max_age_min": 180},
     "IdeasMeeting": {"how": "task:ideas_meeting", "every": "Thursday 16:00 and when videos run low", "max_age_min": 8*1440},
     "FactChecker": {"how": "render.yml", "every": "before every new video"}, "QualityChecker": {"how": "render.yml", "every": "after every new video"},
     "Director": {"how": "render.yml", "every": "before every new video"}, "HookTester": {"how": "render.yml", "every": "before every new video"},
