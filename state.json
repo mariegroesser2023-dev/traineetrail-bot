@@ -952,9 +952,10 @@
    "name": "65_annie_day1.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@3193865eb9d0e0ddee00d41ba17191176dbf0885/queue/65_annie_day1.mp4",
    "caption": "Annie trains with TraineeTrail (coming soon) \ud83c\udfa4 Day 1: do the 10 seconds with her. Come back for day 2!\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "posted",
    "decided": 1798417698.6209075,
-   "format": "challenge"
+   "format": "challenge",
+   "posted": 1798540640.9634936
   },
   "d85a8e821bd3c905": {
    "name": "61_plan_do_it_with_me.mp4",
@@ -1007,7 +1008,6 @@
  },
  "secretary_day": "2026-12-29",
  "plan": [
-  "21_rhyme_cat.mp4",
   "42_story_dare.mp4",
   "22_dance_challenge.mp4",
   "38_judges_five_seconds.mp4",
@@ -1023,7 +1023,5 @@
    "followers": 12,
    "views": 3040
   }
- ],
- "pick": "65",
- "force_send": true
+ ]
 }
