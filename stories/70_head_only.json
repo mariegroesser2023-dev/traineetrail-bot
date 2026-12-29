@@ -1,0 +1,53 @@
+{
+ "id": "70_head_only",
+ "sting": "none",
+ "bpm_q": 76,
+ "bpm_app": 108,
+ "melody": [
+  [
+   64,
+   0.45
+  ],
+  [
+   67,
+   0.45
+  ],
+  [
+   71,
+   0.5
+  ]
+ ],
+ "cta": "Head only. Go!",
+ "timer_label": "Head only",
+ "answer": null,
+ "format": "challenge",
+ "options": [],
+ "labels": [],
+ "beat": true,
+ "set": "stage",
+ "hook": "Head only. Tilt to the beat.",
+ "question": "Tilt your head to the side you see. Keep your shoulders still.",
+ "tag1": {
+  "text": "🙂 Head only",
+  "color": "#ff6b9d"
+ },
+ "tag2": {
+  "text": "🙂 Tilt L · R",
+  "color": "#6bd5ff"
+ },
+ "reveal": "Shoulders stayed still? Tell me below!",
+ "style": "dance",
+ "groove": "dance",
+ "key": 59,
+ "cam": "sway",
+ "look": {
+  "top": "#ffd166",
+  "pants": "#1b1b3a",
+  "hair": "#3a2a20"
+ },
+ "caption": "Head only, 10 seconds: tilt left, tilt right, shoulders still. Did you make it? Tell me below 👇 TraineeTrail is coming soon.",
+ "pattern": "LRLRLRLR",
+ "end_after_payoff": true,
+ "logo_flash": true,
+ "headonly": true
+}

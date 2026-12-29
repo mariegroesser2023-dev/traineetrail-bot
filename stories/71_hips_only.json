@@ -1,0 +1,53 @@
+{
+ "id": "71_hips_only",
+ "sting": "none",
+ "bpm_q": 76,
+ "bpm_app": 108,
+ "melody": [
+  [
+   64,
+   0.45
+  ],
+  [
+   67,
+   0.45
+  ],
+  [
+   71,
+   0.5
+  ]
+ ],
+ "cta": "Hips only. Go!",
+ "timer_label": "Hips only",
+ "answer": null,
+ "format": "challenge",
+ "options": [],
+ "labels": [],
+ "beat": true,
+ "set": "street",
+ "hook": "Hips only. Sway to the beat.",
+ "question": "Push your hips to the side you see. Upper body stays still.",
+ "tag1": {
+  "text": "💃 Hips only",
+  "color": "#b197fc"
+ },
+ "tag2": {
+  "text": "💃 Hips L · R",
+  "color": "#6bd5ff"
+ },
+ "reveal": "Upper body still? Tell me below!",
+ "style": "dance",
+ "groove": "dance",
+ "key": 59,
+ "cam": "sway",
+ "look": {
+  "top": "#ef476f",
+  "pants": "#2b2d42",
+  "hair": "#7b2cbf"
+ },
+ "caption": "Hips only, 10 seconds: left, right, upper body still. Did you make it? Tell me below 👇 TraineeTrail is coming soon.",
+ "pattern": "LRLRLRLR",
+ "end_after_payoff": true,
+ "logo_flash": true,
+ "hips": true
+}

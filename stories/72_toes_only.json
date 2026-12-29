@@ -1,0 +1,53 @@
+{
+ "id": "72_toes_only",
+ "sting": "none",
+ "bpm_q": 76,
+ "bpm_app": 108,
+ "melody": [
+  [
+   64,
+   0.45
+  ],
+  [
+   67,
+   0.45
+  ],
+  [
+   71,
+   0.5
+  ]
+ ],
+ "cta": "Toes only. Go!",
+ "timer_label": "Toes only",
+ "answer": null,
+ "format": "challenge",
+ "options": [],
+ "labels": [],
+ "beat": true,
+ "set": "bedroom",
+ "hook": "Toes only. Lift your heels to the beat.",
+ "question": "Rise on the toes you see: left, right or both.",
+ "tag1": {
+  "text": "🦶 Toes only",
+  "color": "#ffe14d"
+ },
+ "tag2": {
+  "text": "🦶 Heels L · R · both",
+  "color": "#6bd5ff"
+ },
+ "reveal": "Balanced? Tell me below!",
+ "style": "dance",
+ "groove": "dance",
+ "key": 59,
+ "cam": "sway",
+ "look": {
+  "top": "#8ecae6",
+  "pants": "#023047",
+  "hair": "#e5989b"
+ },
+ "caption": "Toes only, 10 seconds: left heel, right heel, both. Did you stay up? Tell me below 👇 TraineeTrail is coming soon.",
+ "pattern": "LRLRBLRB",
+ "end_after_payoff": true,
+ "logo_flash": true,
+ "toes": true
+}
