@@ -1,5 +1,5 @@
 {
- "offset": 303885755,
+ "offset": 303885756,
  "videos": {
   "1bf266b43ddfdef5": {
    "name": "04_voice_crack.mp4",
@@ -490,7 +490,9 @@
    "status": "waiting",
    "decided": 1798196540.570181,
    "format": "callout",
-   "liked": false
+   "liked": false,
+   "reason": "other",
+   "reason_text": "it doesn't explain the app properly and says the words twice"
   },
   "cdbc230e6ac242a8": {
    "name": "26_missed_note.mp4",
@@ -1196,6 +1198,5 @@
   "d85a8e821bd3c905",
   "8e7ee33673f0d48c",
   "e1c486f27ab25c33"
- ],
- "await_reason": "99bc77127002e900"
+ ]
 }
