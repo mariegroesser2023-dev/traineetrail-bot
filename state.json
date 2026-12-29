@@ -1,5 +1,5 @@
 {
- "offset": 303885730,
+ "offset": 303885731,
  "videos": {
   "1bf266b43ddfdef5": {
    "name": "04_voice_crack.mp4",
@@ -722,7 +722,9 @@
    "status": "waiting",
    "decided": 1798307047.02852,
    "format": "challenge",
-   "liked": false
+   "liked": false,
+   "reason": "other",
+   "reason_text": "there is a pause before the timer its too long"
   },
   "f513985e42296965": {
    "name": "33_app_lyrics.mp4",
@@ -1158,6 +1160,5 @@
   "d85a8e821bd3c905",
   "8e7ee33673f0d48c",
   "e1c486f27ab25c33"
- ],
- "await_reason": "465062728cfd2d62"
+ ]
 }
