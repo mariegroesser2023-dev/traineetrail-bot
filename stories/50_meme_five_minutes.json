@@ -38,5 +38,40 @@
   "pants": "#22223b",
   "hair": "#2d2d2d"
  },
- "explain": "Still on the same eight counts."
+ "explain": "Still on the same eight counts.",
+ "speak_q": "Two hours later.",
+ "sm": [
+  {
+   "moves": [
+    "stepL",
+    "stepR"
+   ],
+   "mood": "smile"
+  },
+  {
+   "moves": [
+    "stepL",
+    "stepR"
+   ],
+   "mood": "smile",
+   "fast": true
+  },
+  {
+   "moves": [
+    "stepL",
+    "stepR",
+    "stepL",
+    "stepR"
+   ],
+   "mood": "closed",
+   "fast": true
+  },
+  {
+   "moves": [
+    "bow",
+    "bow"
+   ],
+   "mood": "smile"
+  }
+ ]
 }

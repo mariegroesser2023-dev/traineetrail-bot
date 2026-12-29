@@ -38,5 +38,37 @@
   "pants": "#22223b",
   "hair": "#2d2d2d"
  },
- "explain": "Pretending my hands are not doing the choreo."
+ "explain": "Pretending my hands are not doing the choreo.",
+ "speak_q": "And me?",
+ "sm": [
+  {
+   "moves": [
+    "hips",
+    "stepL"
+   ],
+   "mood": "smile"
+  },
+  {
+   "moves": [
+    "hips",
+    "hips"
+   ],
+   "mood": "smile"
+  },
+  {
+   "moves": [
+    "hips",
+    "point"
+   ],
+   "mood": "closed",
+   "fast": true
+  },
+  {
+   "moves": [
+    "shrug",
+    "shrug"
+   ],
+   "mood": "smile"
+  }
+ ]
 }

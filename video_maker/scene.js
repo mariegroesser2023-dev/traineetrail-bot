@@ -66,7 +66,7 @@ const STYLE_BPM={pop:72,dance:108,rap:90,hype:120,chill:60,mix:84};
 const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),ease=t=>{t=cl(t);return t*t*(3-2*t)},lerp=(a,b,t)=>a+(b-a)*t;
 const mix=(a,b,t)=>{const o={};for(const k in a)o[k]=Array.isArray(a[k])?a[k].map((v,i)=>lerp(v,b[k][i],t)):lerp(a[k],b[k],t);return o};
 function person(pos,yaw,pose,o){
- const c=Math.cos(yaw),s=Math.sin(yaw),P=p=>[pos[0]+p[0]*c+p[2]*s,pos[1]+p[1],pos[2]-p[0]*s+p[2]*c];
+ const c=Math.cos(yaw),s=Math.sin(yaw),RL=o.roll||0,cr=Math.cos(RL),sr=Math.sin(RL),P=p=>{const x=p[0]*cr-p[1]*sr,y=p[0]*sr+p[1]*cr;return[pos[0]+x*c+p[2]*s,pos[1]+y,pos[2]-x*s+p[2]*c]};
  const cap2=(a,b,r0,r1,col,f)=>capsule(P(a),P(b),r0,r1,col,{spec:.08},f),
   sp=(p,r,col,e={})=>{const S=Array.isArray(r)?r:[r,r,r];put(sphere,basis([c*S[0],0,-s*S[0]],[0,S[1],0],[s*S[2],0,c*S[2]],P(p)),col,e)};
  const{skin='#f2bd97',top='#ff4f8b',pants='#2f2a66',hair='#2a1610',shoe='#f4f4fa',long=1,mic=0,mood='smile',t=0}=o;
@@ -132,6 +132,7 @@ function roomBedroom(T){env={key:[.95,.78,.72],amb:[.5,.4,.58],rim:[.9,.45,.7],f
  for(let i=0;i<22;i++){const x=-9+i*.85,y=8.2-Math.sin(i*.6)*.55;ball([x,y,-6.3],.1,['#ff6b9d','#ffe14d','#6bd5ff','#fff'][i%4],{em:1});ball([x,y,-6.3],.22,['#ff6b9d','#ffe14d','#6bd5ff','#fff'][i%4],{alpha:.07,em:1})}
  box([5.6,1.6,-5],[3,.2,1.6],'#7c5a3a');box([5.6,.75,-5],[.2,1.5,1.4],'#7c5a3a');ball([6.4,2.3,-5],[.25,.4,.25],'#ffd98a',{em:1});
  ball([-2.8,.45,-3],[.7,.45,.7],'#ff8cc0');ball([-3.5,.3,-2.5],[.45,.3,.45],'#8cd7ff')}
+function bigBed(){box([-4.6,.8,-3.2],[9.6,1.3,4.6],'#5a3d8f');box([-4.6,1.5,-3.2],[9.4,.3,4.4],'#f2d4e6');box([-8.2,1.9,-3.2],[1.7,.5,2],'#ffffff');box([-2.2,2.3,-2.9],[4.6,.9,3.2],'#6bd5ff',{spec:.1})}
 function roomStreet(T){env={key:[.62,.66,.9],amb:[.3,.32,.5],rim:[1,.45,.75],fog:hex('#0a0d24')};
  box([0,-.25,0],[60,.5,60],'#171822',{spec:.7});box([0,.02,-3],[60,.02,.12],'#d8d8e8');
  for(let b=0;b<7;b++){const x=-10+b*3.4,h=5+((b*37)%5)*1.6;box([x,h/2,-8],[3,h,2.6],['#1d1b3a','#241f45','#1a2142'][b%3]);
@@ -194,7 +195,8 @@ function rhymeBoard(i,t){const rows=STORY.rows,n=rows.length,beat=60/(STORY.bpm_
 function NOTE_NAME(n){const N=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'][n%12];return n==60?'Middle C':n<60?'Low '+N:'Note '+N}
 function snowfall(T){g.save();g.fillStyle='#fff';for(let k=0;k<90;k++){const sd=(k*7919%1000)/1000,sp=.06+(k*131%100)/1500,x=(sd*W+Math.sin(T*1.1+k)*35+W)%W,y=(((T*sp*H+(k*337%1000)/1000*H))%(H+40))-20,r=3+(k%5)*1.6;g.globalAlpha=.55+(k%4)*.1;g.beginPath();g.arc(x,y,r,0,TAU);g.fill()}g.restore()}
 function draw(T){let a=0,i=0;while(i<D.length-1&&T>=a+D[i]){a+=D[i];i++}const t=T-a;list=[];glows=[];
- room(T);const sty=STORY.style||'pop',seq=STORY.moves||STYLES[sty],beat=T*(STORY.tempo||STYLE_BPM[sty])/60,n=Math.floor(beat),SL=seq.length;
+ {const _s=STORY.set;if(STORY.lie&&i>=2)STORY.set='stage';room(T);STORY.set=_s;if(STORY.lie&&i<2)bigBed()}
+ const sty=STORY.style||'pop',seq=STORY.moves||STYLES[sty],beat=T*(STORY.tempo||STYLE_BPM[sty])/60,n=Math.floor(beat),SL=seq.length;
  let pose=mix(POSE[seq[(n>>1)%SL]],POSE[seq[((n>>1)+1)%SL]],ease(((beat/2)%1-.6)/.4));pose.bob=0;let mood=n%6<5?'sing':'closed',eye=[Math.sin(T*.12)*2.5,6,21],tg=[0,4.75,0],yaw=Math.sin(T*.35)*.18;
  const ABC=(STORY.format||'abc')=='abc',cam=STORY.cam||'sway';
  if(cam=='orbit'){eye=[Math.sin(T*.45)*8,5.6,20];yaw=-Math.sin(T*.45)*.3}else if(cam=='low'){eye=[Math.sin(T*.2)*3,2.6,18];tg=[0,5.2,0]}else if(cam=='push'){eye=[0,6,24-Math.min(T,12)*.6]}else if(cam=='high'){eye=[Math.sin(T*.3)*3,9,19];tg=[0,3.8,0]}
@@ -203,7 +205,15 @@ function draw(T){let a=0,i=0;while(i<D.length-1&&T>=a+D[i]){a+=D[i];i++}const t=
  if(ABC&&i==3){pose=mix(POSE.shock,POSE.belt,ease(t/.8));mood=t>1.5?'sing':'smile'}
  if(STORY.format=='challenge'&&i==2&&!STORY.beat){pose=POSE.sing;mood='sing'}
  if(!ABC&&i==3)mood='smile';
- person([0,.12,0],yaw,pose,{mic:1,mood,t:T,...(STORY.look||{})});if(i<4&&(STORY.set||'stage')=='stage')judges(5.4);
+ const SM=STORY.sm&&STORY.sm[i];if(SM){const sq=SM.moves,k=SM.fast?n:n>>1,bb=SM.fast?beat:beat/2;pose=mix(POSE[sq[k%sq.length]],POSE[sq[(k+1)%sq.length]],ease(((bb)%1-.6)/.4));pose.bob=0;if(SM.mood)mood=SM.mood}
+ let PP=[0,.12,0],RLL=0;
+ if(STORY.lie){PP=[-3.6,1.95,-3.2];RLL=Math.PI/2;yaw=0;pose=POSE.sing;mood='closed';pose={...pose,l:[.3,.7,.5],ll:[.05,0],rl:[.05,0],lean:0,tilt:0,bob:0};
+  if(i==0){eye=[-4.7,5,21];tg=[-4.7,2,-3.2]}
+  if(i==1){const z=ease(t/Math.max(.1,D[1]));eye=[-4.7-3.6*z,5-2.2*z,21-15*z];tg=[-4.7-3.7*z,2,-3.2]}
+  if(i>=2){PP=[0,.12,0];RLL=0;pose=mix(POSE.hips,POSE.armsup,ease(Math.sin(beat*Math.PI)*.5+.5));pose.bob=0;mood='sing';eye=[0,6,21];tg=[0,4.75,0]}
+  }
+
+ person(PP,yaw,pose,{roll:RLL,mic:STORY.lie?0:1,mood,t:T,...(STORY.look||{})});if(i<4&&(STORY.set||'stage')=='stage')judges(5.4);
  render(eye,tg);g.drawImage(gc,0,0);if(STORY.snow&&i<4)snowfall(T);
  if(i==0&&STORY.tag0)pill(STORY.tag0.text,540,STORY.tag0.color);if(i==1&&STORY.tag1)pill(STORY.tag1.text,540,STORY.tag1.color);
  if((i==1||i==2)&&STORY.options.length&&!(STORY.format||'abc').match(/challenge|myth|learn|meme/)){OPTS_().forEach((s,k)=>{if(i==1&&t<OPT_T[k])return;const pop=i==1?1+.12*Math.pow(1-cl((t-OPT_T[k])/.25),2):1;g.save();g.translate(540,410+k*102);g.scale(pop,pop);g.translate(-540,-410-k*102);pill(s,410+k*102,['#ff4f8b','#4fc3ff','#ffe14d'][k]);g.restore()})}

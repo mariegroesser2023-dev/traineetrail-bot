@@ -1,3 +1,4 @@
+import re
 import sys,base64,subprocess,os,io
 import numpy as np,soundfile as sf
 from scipy import signal
@@ -25,9 +26,10 @@ CAPS=[STORY["hook"],STORY["question"],(STORY.get("explain") if FMT in("myth","le
 # (scene, offset seconds, text). Options are separate clips with real gaps between them.
 k=Kokoro(KDIR+"/kokoro-v1.0.onnx",KDIR+"/voices-v1.0.bin")
 def say(text,sp=0.93):
+    text=re.sub(r"\bPOV\b:?","Point of view.",text);text=text.replace("R&B","R and B").replace("K-pop","K pop").replace("TraineeTrail","Trainee Trail")
     a,sr=k.create(text,voice="af_heart",speed=sp,lang="en-us")
     a=signal.resample_poly(a,SR,sr);return a/max(abs(a).max(),.01)*.9
-CLIPS={0:[STORY["hook"]],1:[STORY["question"]]+([STORY.get("speak","Option {L}.").replace("{L}",LET[i])+" "+o[0].upper()+o[1:]+"." for i,o in enumerate(STORY["options"])] if HASOPT else []),
+CLIPS={0:[STORY["hook"]],1:[STORY.get("speak_q",STORY["question"])]+([STORY.get("speak","Option {L}.").replace("{L}",LET[i])+" "+o[0].upper()+o[1:]+"." for i,o in enumerate(STORY["options"])] if HASOPT else []),
  2:[STORY.get("cta","Comment your answer!")] if TIMER else ([STORY["explain"]] if FMT in("myth","learn","meme") and STORY.get("explain") else []),3:[STORY["reveal"]],4:["Want to be ready for moments like this? This app trains you."] if LEGACY else [PITCH],
  5:["Film yourself. Get feedback on your singing, dancing or rapping."],6:["Want to audition one day? Train for that too."],7:["Coming soon. Follow!"]}
 if STORY.get("pitch","short")=="short":  # short pitch: people scroll away from long ads

@@ -38,5 +38,37 @@
   "pants": "#22223b",
   "hair": "#2d2d2d"
  },
- "explain": "Mi mi mi mi. Yes, I'm that person."
+ "explain": "Mi mi mi mi. Yes, I'm that person.",
+ "speak_q": "And me?",
+ "sm": [
+  {
+   "moves": [
+    "sing",
+    "heart"
+   ],
+   "mood": "smile"
+  },
+  {
+   "moves": [
+    "sing",
+    "belt"
+   ],
+   "mood": "sing"
+  },
+  {
+   "moves": [
+    "sing",
+    "belt"
+   ],
+   "mood": "sing",
+   "fast": true
+  },
+  {
+   "moves": [
+    "heart",
+    "wave"
+   ],
+   "mood": "smile"
+  }
+ ]
 }

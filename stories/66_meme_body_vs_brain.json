@@ -1,0 +1,45 @@
+{
+ "id": "66_meme_body_vs_brain",
+ "sting": "none",
+ "cta": "",
+ "timer_label": "",
+ "answer": null,
+ "bpm_q": 76,
+ "bpm_app": 96,
+ "melody": [
+  [
+   64,
+   0.45
+  ],
+  [
+   67,
+   0.45
+  ],
+  [
+   71,
+   0.5
+  ]
+ ],
+ "caption": "Rest day: my body vs. my brain 😅 Tag the friend who can't stop practising 👇",
+ "format": "meme",
+ "speak": "",
+ "labels": [],
+ "question": "My body: resting. Eyes closed.",
+ "reveal": "Still practising.",
+ "set": "bedroom",
+ "hook": "Rest day: my body vs. my brain.",
+ "options": [],
+ "style": "pop",
+ "groove": "pop",
+ "key": 62,
+ "cam": "orbit",
+ "look": {
+  "top": "#8ecae6",
+  "pants": "#023047",
+  "hair": "#e5989b"
+ },
+ "explain": "My brain:",
+ "end_after_payoff": true,
+ "lie": true,
+ "speak_q": "My body. Resting. Eyes closed."
+}

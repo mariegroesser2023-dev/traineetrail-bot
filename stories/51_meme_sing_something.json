@@ -38,5 +38,36 @@
   "pants": "#22223b",
   "hair": "#2d2d2d"
  },
- "explain": "Suddenly I forgot every song I know."
+ "explain": "Suddenly I forgot every song I know.",
+ "speak_q": "And me?",
+ "sm": [
+  {
+   "moves": [
+    "wave",
+    "clap"
+   ],
+   "mood": "smile"
+  },
+  {
+   "moves": [
+    "shock",
+    "shock"
+   ],
+   "mood": "shock"
+  },
+  {
+   "moves": [
+    "shock",
+    "shrug"
+   ],
+   "mood": "shock"
+  },
+  {
+   "moves": [
+    "shrug",
+    "heart"
+   ],
+   "mood": "smile"
+  }
+ ]
 }

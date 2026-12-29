@@ -38,5 +38,37 @@
   "pants": "#22223b",
   "hair": "#2d2d2d"
  },
- "explain": "Practising my audition song. Again."
+ "explain": "Practising my audition song. Again.",
+ "speak_q": "And me?",
+ "sm": [
+  {
+   "moves": [
+    "shrug",
+    "wave"
+   ],
+   "mood": "smile"
+  },
+  {
+   "moves": [
+    "heart",
+    "shrug"
+   ],
+   "mood": "smile"
+  },
+  {
+   "moves": [
+    "sing",
+    "belt"
+   ],
+   "mood": "sing",
+   "fast": true
+  },
+  {
+   "moves": [
+    "armsup",
+    "wave"
+   ],
+   "mood": "smile"
+  }
+ ]
 }

@@ -38,5 +38,36 @@
   "pants": "#22223b",
   "hair": "#2d2d2d"
  },
- "explain": "Heard nothing."
+ "explain": "Heard nothing.",
+ "speak_q": "Everyone else?",
+ "sm": [
+  {
+   "moves": [
+    "sing",
+    "belt"
+   ],
+   "mood": "sing"
+  },
+  {
+   "moves": [
+    "shock",
+    "shock"
+   ],
+   "mood": "shock"
+  },
+  {
+   "moves": [
+    "shrug",
+    "shrug"
+   ],
+   "mood": "smile"
+  },
+  {
+   "moves": [
+    "heart",
+    "armsup"
+   ],
+   "mood": "smile"
+  }
+ ]
 }

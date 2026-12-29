@@ -38,5 +38,36 @@
   "pants": "#22223b",
   "hair": "#2d2d2d"
  },
- "explain": "Please, not again."
+ "explain": "Please, not again.",
+ "speak_q": "Them?",
+ "sm": [
+  {
+   "moves": [
+    "sing",
+    "belt"
+   ],
+   "mood": "sing"
+  },
+  {
+   "moves": [
+    "shock",
+    "shock"
+   ],
+   "mood": "shock"
+  },
+  {
+   "moves": [
+    "shrug",
+    "shock"
+   ],
+   "mood": "shock"
+  },
+  {
+   "moves": [
+    "bow",
+    "wave"
+   ],
+   "mood": "smile"
+  }
+ ]
 }

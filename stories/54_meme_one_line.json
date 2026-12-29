@@ -38,5 +38,37 @@
   "pants": "#22223b",
   "hair": "#2d2d2d"
  },
- "explain": "Say it again, but louder."
+ "explain": "Say it again, but louder.",
+ "speak_q": "And me?",
+ "sm": [
+  {
+   "moves": [
+    "bang",
+    "point"
+   ],
+   "mood": "smile"
+  },
+  {
+   "moves": [
+    "point",
+    "point"
+   ],
+   "mood": "smile"
+  },
+  {
+   "moves": [
+    "bang",
+    "point"
+   ],
+   "mood": "sing",
+   "fast": true
+  },
+  {
+   "moves": [
+    "armsup",
+    "clap"
+   ],
+   "mood": "smile"
+  }
+ ]
 }
