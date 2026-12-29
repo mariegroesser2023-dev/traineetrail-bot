@@ -1,5 +1,5 @@
 {
- "offset": 303885739,
+ "offset": 303885740,
  "videos": {
   "1bf266b43ddfdef5": {
    "name": "04_voice_crack.mp4",
@@ -420,7 +420,9 @@
    "status": "waiting",
    "decided": 1798196531.046266,
    "format": "callout",
-   "liked": false
+   "liked": false,
+   "reason": "other",
+   "reason_text": "there is a small pause , and it doesn't really explain what traini trail does"
   },
   "245533a4d4ac323d": {
    "name": "13_new_choreo.mp4",
@@ -1162,6 +1164,5 @@
   "d85a8e821bd3c905",
   "8e7ee33673f0d48c",
   "e1c486f27ab25c33"
- ],
- "await_reason": "d59af6d9c1a5d566"
+ ]
 }
