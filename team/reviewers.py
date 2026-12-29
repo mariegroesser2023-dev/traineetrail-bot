@@ -36,6 +36,8 @@ class StoryReviewer(Agent):
             if re.search(r"\bpick (one|a|your)\b|\bchoose\b", hook, re.I) and fmt == "challenge": found.append(f"{n}: hook asks the viewer to choose, but a challenge shows one fixed task")
             if re.search(r"\bAnnie\b", allt) and not re.search(r"TraineeTrail", " ".join(str(d.get(k, "")) for k in ("hook","caption","question")) + json.dumps(d.get("tag1", {}))):
                 found.append(f"{n}: series video must say the character trains with TraineeTrail")
+            if re.search(r"\bAnnie\b", allt) and not re.search(r"\bfollow", str(d.get("reveal", "")) + " " + str(d.get("caption", "")), re.I):
+                found.append(f"{n}: Annie video must end with: follow to train with Annie again tomorrow")
             if fmt != "rhyme" and not d.get("caption"): found.append(f"{n}: no caption")
         return Result(not found, found[:20], {"found": found})
 

@@ -9,7 +9,7 @@
  "speak": "Step {L}.",
  "cta": "Sing ahh. Go!",
  "timer_label": "Day 1 with Annie",
- "reveal": "Day 1 done! Come back for Annie's day 2.",
+ "reveal": "Day 1 done! Follow to train with Annie again tomorrow.",
  "answer": null,
  "style": "pop",
  "bpm_q": 70,
@@ -49,7 +49,7 @@
    "#90e0ef"
   ]
  },
- "caption": "Annie trains with TraineeTrail (coming soon) 🎤 Day 1: do the 10 seconds with her. Come back for day 2!",
+ "caption": "Annie trains with TraineeTrail (coming soon) 🎤 Day 1: do the 10 seconds with her. Follow to train with Annie again tomorrow!",
  "tag1": {
   "text": "🎤 Annie · TraineeTrail · Day 1",
   "color": "#ff6b9d"
