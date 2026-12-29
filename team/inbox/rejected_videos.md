@@ -7,3 +7,4 @@
 - 14_no_teacher.mp4: other there is a pause
 - 25_too_shy.mp4: other it doesn't explain the app properly and says the words twice
 - 29_freestyle_now.mp4: content 
+- 33_app_lyrics.mp4: other pause
