@@ -1,5 +1,5 @@
 {
- "offset": 303885789,
+ "offset": 303885790,
  "videos": {
   "1bf266b43ddfdef5": {
    "name": "04_voice_crack.mp4",
@@ -1016,7 +1016,8 @@
    "decided": 1798417698.6209075,
    "format": "challenge",
    "posted": 1798540640.9634936,
-   "extra": true
+   "extra": true,
+   "confirmed": true
   },
   "d85a8e821bd3c905": {
    "name": "61_plan_do_it_with_me.mp4",
