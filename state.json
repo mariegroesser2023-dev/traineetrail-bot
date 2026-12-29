@@ -838,7 +838,7 @@
    "name": "50_meme_five_minutes.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@46334db75c9297d96ef484776bd4cb6b8c220549/queue/50_meme_five_minutes.mp4",
    "caption": "I'll practise for five minutes. Two hours later... \ud83d\ude05 Every dancer, ever. Tag the friend who does this \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "skipped",
    "decided": 1798369307.894149,
    "format": "meme"
   },
@@ -1011,6 +1011,14 @@
    "caption": "Everyone is going out tonight. Me: practising my audition song \ud83d\ude05 Tag the friend who does this \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
    "status": "waiting",
    "decided": 1798541195.733063,
+   "format": "meme"
+  },
+  "759612da4e18c473": {
+   "name": "50_meme_five_minutes.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@4e43d8b163d5965994d4f59e9768cff60fd117a2/queue/50_meme_five_minutes.mp4",
+   "caption": "I'll practise for five minutes. Two hours later... \ud83d\ude05 Every dancer, ever. Tag the friend who does this \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798541506.47373,
    "format": "meme"
   }
  },
