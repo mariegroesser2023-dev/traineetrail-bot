@@ -1,5 +1,5 @@
 {
- "offset": 303885783,
+ "offset": 303885786,
  "videos": {
   "1bf266b43ddfdef5": {
    "name": "04_voice_crack.mp4",
@@ -1084,9 +1084,11 @@
    "name": "50_meme_five_minutes.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@4e43d8b163d5965994d4f59e9768cff60fd117a2/queue/50_meme_five_minutes.mp4",
    "caption": "I'll practise for five minutes. Two hours later... \ud83d\ude05 Every dancer, ever. Tag the friend who does this \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "rework_text",
    "decided": 1798541506.47373,
-   "format": "meme"
+   "format": "meme",
+   "liked": false,
+   "reason": "content"
   },
   "d45f75fc1d075656": {
    "name": "51_meme_sing_something.mp4",
@@ -1102,9 +1104,11 @@
    "name": "52_meme_shop_song.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@6aab756e9c4a216b9b536ab9dcc1b1161049cd5b/queue/52_meme_shop_song.mp4",
    "caption": "Dancers hearing their favourite song in a shop \ud83d\ude02 Nobody is fooled. Tag the friend who does this \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "rework_text",
    "decided": 1798542184.4319503,
-   "format": "meme"
+   "format": "meme",
+   "liked": false,
+   "reason": "content"
   },
   "80132c5c7dcf6e77": {
    "name": "53_meme_warmup.mp4",
@@ -1120,9 +1124,11 @@
    "name": "54_meme_one_line.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@7d10a1bf9e087c1b70f2d4f33a2e287448911655/queue/54_meme_one_line.mp4",
    "caption": "Rappers after writing one good line \ud83d\ude0e Tag the friend who does this \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "rework_text",
    "decided": 1798542682.0988321,
-   "format": "meme"
+   "format": "meme",
+   "liked": false,
+   "reason": "content"
   },
   "1ba62254b8ebb6b3": {
    "name": "55_meme_neighbours.mp4",
