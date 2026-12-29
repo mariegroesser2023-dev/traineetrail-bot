@@ -1,5 +1,5 @@
 {
- "offset": 303885769,
+ "offset": 303885770,
  "videos": {
   "1bf266b43ddfdef5": {
    "name": "04_voice_crack.mp4",
@@ -605,7 +605,9 @@
    "status": "waiting",
    "decided": 1798243307.2049532,
    "format": "learn",
-   "liked": false
+   "liked": false,
+   "reason": "other",
+   "reason_text": "the video is perfect but the font is overlapping with the font in the video"
   },
   "bb252552338fa7e8": {
    "name": "38_judges_five_seconds.mp4",
@@ -1206,6 +1208,5 @@
   "d85a8e821bd3c905",
   "8e7ee33673f0d48c",
   "e1c486f27ab25c33"
- ],
- "await_reason": "44fb93cdd7cefa73"
+ ]
 }
