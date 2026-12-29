@@ -1,8 +1,7 @@
 ⚠️ Found:
-- videos need rewriting (your 👎 reasons): 09, 51, 53. Write 'fix it' to Claude.
+- videos need rewriting (your 👎 reasons): 29, 09, 50, 51, 52, 53, 54. Write 'fix it' to Claude.
 🔧 Fixed:
-- BugHunter is late (last run 82 h ago): ran it now
-- took 51_meme_sing_something.mp4 out of the plan (not ready)
-- took 53_meme_warmup.mp4 out of the plan (not ready)
+- started rendering: 68_knees_up, 69_knees_and_jump
+- BugHunter is late (last run 83 h ago): ran it now
 
-Checked: state.json readable; videos are being made; Jarvis is running; (video quality not checked here: no ffmpeg)
+Checked: state.json readable; Jarvis is running; (video quality not checked here: no ffmpeg)
