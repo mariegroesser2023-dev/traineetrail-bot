@@ -1,5 +1,5 @@
 {
- "offset": 303885718,
+ "offset": 303885719,
  "videos": {
   "1bf266b43ddfdef5": {
    "name": "04_voice_crack.mp4",
@@ -578,7 +578,9 @@
    "caption": "What judges notice in 5 seconds. Try the sound-off test \ud83d\udc40\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
    "status": "waiting",
    "decided": 1798244041.2990677,
-   "format": "learn"
+   "format": "learn",
+   "reviewed": true,
+   "liked": true
   },
   "6effc26894a9d019": {
    "name": "18_hold_low_note.mp4",
