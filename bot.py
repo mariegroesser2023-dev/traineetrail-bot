@@ -57,6 +57,7 @@ def http(url, data=None):
         raise RuntimeError(f"HTTP {e.code}: {e.read().decode(errors='replace')[:300]}") from None
 
 def tg(method, **params):
+    params = {k: (json.dumps(v) if isinstance(v, (dict, list)) else v) for k, v in params.items()}   # Telegram wants buttons as JSON text, not a Python dict
     return http(f"https://api.telegram.org/bot{os.environ['TELEGRAM_TOKEN']}/{method}", params)["result"]
 
 def tg_upload_video(path, caption, markup):
@@ -488,11 +489,10 @@ def collect_stats(state):
 
 def run():
     state = json.loads(STATE.read_text()) if STATE.exists() else {"offset": 0, "videos": {}}
-    read_taps(state)
-    send_new(state)
-    post_next(state)
-    collect_stats(state)
-    morning(state)
+    for step in (read_taps, send_new, post_next, collect_stats, morning):   # one failing step must never block the others or make a button tap repeat forever
+        try: step(state)
+        except Exception as e: print("step", step.__name__, "failed:", repr(e)[:300], flush=True)
+    save(state)
 
 POLLS = {  # a question for the comments (Umfrage). Jarvis shows it under every video: pin it as the first comment
     "challenge": ["Poll: how long did you hold it? Comment 5, 10 or 15+ seconds 👇", "Poll: easy or hard? Comment EASY or HARD 👇", "Poll: which note should we hold next? Comment LOW or HIGH 👇"],
