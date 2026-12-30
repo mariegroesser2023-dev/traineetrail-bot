@@ -1,0 +1,53 @@
+{
+ "id": "73_annie_day2",
+ "sting": "none",
+ "bpm_q": 76,
+ "bpm_app": 108,
+ "melody": [
+  [
+   64,
+   0.45
+  ],
+  [
+   67,
+   0.45
+  ],
+  [
+   71,
+   0.5
+  ]
+ ],
+ "cta": "Shoulders only. Go!",
+ "timer_label": "Shoulders only",
+ "answer": null,
+ "format": "challenge",
+ "options": [],
+ "labels": [],
+ "beat": true,
+ "set": "bedroom",
+ "hook": "Annie, day 2: a dance. Shoulders only.",
+ "question": "Annie trains with TraineeTrail. Lift the shoulder you see, on the beat.",
+ "tag1": {
+  "text": "💃 Shoulders only",
+  "color": "#6bd5ff"
+ },
+ "tag2": {
+  "text": "💃 L · R · both",
+  "color": "#6bd5ff"
+ },
+ "reveal": "28 days left. Will she make it? Follow to train with Annie tomorrow.",
+ "style": "dance",
+ "groove": "dance",
+ "key": 59,
+ "cam": "sway",
+ "look": {
+  "top": "#ff6b9d",
+  "pants": "#2a1b4a",
+  "hair": "#ffe14d"
+ },
+ "caption": "Annie lost a bet: 30 days to audition 😬 Day 2: shoulders only, 10 seconds. Keep your head still! She trains with TraineeTrail (coming soon) 🎤 Will she make it? Follow to train with Annie tomorrow!",
+ "shoulders": true,
+ "pattern": "LRLRBLRB",
+ "end_after_payoff": true,
+ "logo_flash": true
+}
