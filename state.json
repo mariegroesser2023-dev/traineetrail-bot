@@ -1206,6 +1206,14 @@
    "status": "waiting",
    "decided": 1798585887.7388618,
    "format": "challenge"
+  },
+  "54b40cb2f4e35570": {
+   "name": "68_knees_up.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@e3c4053b48eac77cce356728e80cd83421081ad3/queue/68_knees_up.mp4",
+   "caption": "Knees up, 10 seconds: left, right, never both. Keep the beat! Did you make it? Tell me below \ud83d\udc47 TraineeTrail is coming soon.\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798589537.5692225,
+   "format": "challenge"
   }
  },
  "secretary_day": "2026-12-29",
