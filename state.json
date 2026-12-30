@@ -1097,6 +1097,14 @@
    "status": "waiting",
    "decided": 1798620935.4679368,
    "format": "abc"
+  },
+  "d724451d621fcaa7": {
+   "name": "29_freestyle_now.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@bfe66b5d35780d2fb101f4092676e1bddc8e2b3d/queue/29_freestyle_now.mp4",
+   "caption": "Your friend says: freestyle right now. What do you do? Comment A, B or C \ud83c\udfa4\nRap flow practice is coming to TraineeTrail. Follow!\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798621263.3472047,
+   "format": "abc"
   }
  },
  "secretary_day": "2026-12-30",
