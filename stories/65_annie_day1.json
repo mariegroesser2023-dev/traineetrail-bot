@@ -1,15 +1,15 @@
 {
  "id": "65_annie_day1",
  "format": "challenge",
- "hook": "Annie trains with TraineeTrail. Day 1!",
+ "hook": "Annie lost a bet. She has 30 days to audition.",
  "sting": "none",
- "question": "Annie starts with one note. Sing ahh with her.",
+ "question": "Day 1: Annie trains with TraineeTrail. Sing ahh with her.",
  "options": [],
  "labels": [],
  "speak": "Step {L}.",
  "cta": "Sing ahh. Go!",
  "timer_label": "Day 1 with Annie",
- "reveal": "Day 1 done! Follow to train with Annie again tomorrow.",
+ "reveal": "29 days left. Will she make it? Follow to train with Annie tomorrow.",
  "answer": null,
  "style": "pop",
  "bpm_q": 70,
@@ -49,7 +49,7 @@
    "#90e0ef"
   ]
  },
- "caption": "Annie trains with TraineeTrail (coming soon) 🎤 Day 1: do the 10 seconds with her. Follow to train with Annie again tomorrow!",
+ "caption": "Annie lost a bet with her friends: 30 days to audition 😬 Every day she trains with TraineeTrail (coming soon) 🎤 Day 1: do the 10 seconds with her. Will she make it? Follow to train with Annie tomorrow!",
  "tag1": {
   "text": "🎤 Annie · TraineeTrail · Day 1",
   "color": "#ff6b9d"

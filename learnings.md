@@ -52,4 +52,11 @@ Every series video (e.g. Annie's training days) must say that the character trai
 ## Rap beats (user, Dec 29): 6 beats per line (7 felt too long; 4 was too fast). Default is now 6, tempo still <= 80 BPM. Rap flow practice IS in the app (user confirmed), so the line "TraineeTrail has rap flow practice on a beat" is allowed.
 Annie rule (user, Dec 29): every Annie video ends by asking to FOLLOW to train with Annie again tomorrow (in the reveal line AND the caption). StoryReviewer checks it.
 
-Daily rule (user, Dec 30): videos go out EVERY day, never a day with none (vacation 3/day, school days 2, weekends 2, holidays 1).
+
+Annie daily rule (user, Dec 30, corrected): ONLY the Annie series gets a new episode every day (not all videos).
+
+## Story structure for all videos (user, Dec 30): Stakes -> Big question -> False lead -> New hook
+1. Stakes: what is at risk? 2. Big question: the one thing viewers wait to find out. 3. False lead: it looks like one outcome, then it turns. 4. New hook: a new reason to come back/follow.
+
+## Annie story bible (user, Dec 30)
+Annie lost a bet with her friends: she has 1 month to audition (or something bad happens, e.g. she has to do the dare/loses). Every day she does one TraineeTrail exercise. Viewers watch her improve and train WITH her (do the small challenge too). Viewers sometimes decide what she does next (comment vote). Each episode: stakes (days left), question (will she make it?), a twist/false lead, new hook = follow to train with Annie tomorrow. Still must say she trains with TraineeTrail and ask to follow.
