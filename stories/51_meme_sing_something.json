@@ -20,14 +20,14 @@
    0.5
   ]
  ],
- "caption": "When someone says 'sing something' 😅 We all do. Tag the friend who does this 👇",
+ "caption": "Your friend says: sing something 😅 My brain deletes every song I know. Tag the friend who does this 👇",
  "format": "meme",
  "speak": "",
  "labels": [],
  "question": "Me:",
- "reveal": "We all do.",
+ "reveal": "Every singer. Every time.",
  "set": "stage",
- "hook": "When someone says: sing something.",
+ "hook": "Your friend says: sing something for us.",
  "options": [],
  "style": "pop",
  "groove": "pop",
@@ -38,7 +38,7 @@
   "pants": "#22223b",
   "hair": "#2d2d2d"
  },
- "explain": "Suddenly I forgot every song I know.",
+ "explain": "My brain deletes every song I know.",
  "speak_q": "And me?",
  "sm": [
   {

@@ -60,7 +60,7 @@ for j,a in enumerate(V[1]):
     if j: opt.append(t)
     t+=L(a)+(GAP if j else .2)
 NOTE_AT=t+.1
-if FMT=="challenge": t+=2.4
+if FMT=="challenge" and not STORY.get("beat"): t+=2.4   # the reference note only exists in note challenges; no dead wait before the timer in the others
 place[1]=pl;D.append(t+.1);OPT_T=opt
 D.append(TIMER if TIMER else (L(V[2][0])+.7 if V[2] else 0));place[2]=[.1]
 if FMT=="rhyme":
@@ -145,6 +145,7 @@ if FMT=="rhyme":
 if BEATCH:
     lay(0,starts[2]+1.3,.3,True)   # soft bed under the intro so there is never dead air
     lay(starts[2]+1.3,starts[2]+11.4,.8,False)
+    lay(starts[2]+11.4,starts[4],.5,True)   # keep the beat going under the reveal: no silent gap before the TraineeTrail part
 lay(starts[4],dur,.85,False)
 vo=mix["vo"];env=signal.sosfilt(signal.butter(1,6,fs=SR,output="sos"),np.abs(vo))
 duck=1-np.clip(env*6,0,1)*(.2 if FMT in("rhyme",) or BEATCH else .7)  # rap/beat challenges: keep the beat loud under the voice
