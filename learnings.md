@@ -60,3 +60,4 @@ Annie daily rule (user, Dec 30, corrected): ONLY the Annie series gets a new epi
 
 ## Annie story bible (user, Dec 30)
 Annie lost a bet with her friends: she has 1 month to audition (or something bad happens, e.g. she has to do the dare/loses). Every day she does one TraineeTrail exercise. Viewers watch her improve and train WITH her (do the small challenge too). Viewers sometimes decide what she does next (comment vote). Each episode: stakes (days left), question (will she make it?), a twist/false lead, new hook = follow to train with Annie tomorrow. Still must say she trains with TraineeTrail and ask to follow.
+Annie stakes (decided by Claude, user OK Dec 30): if she fails the audition, she must sing in front of her whole school. Viewers vote on what she trains next (comment A/B) in some episodes.
