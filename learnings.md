@@ -51,3 +51,5 @@ Every series video (e.g. Annie's training days) must say that the character trai
 
 ## Rap beats (user, Dec 29): 6 beats per line (7 felt too long; 4 was too fast). Default is now 6, tempo still <= 80 BPM. Rap flow practice IS in the app (user confirmed), so the line "TraineeTrail has rap flow practice on a beat" is allowed.
 Annie rule (user, Dec 29): every Annie video ends by asking to FOLLOW to train with Annie again tomorrow (in the reveal line AND the caption). StoryReviewer checks it.
+
+Daily rule (user, Dec 30): videos go out EVERY day, never a day with none (vacation 3/day, school days 2, weekends 2, holidays 1).
