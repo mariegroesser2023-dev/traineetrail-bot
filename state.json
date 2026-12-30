@@ -1,5 +1,5 @@
 {
- "offset": 303885800,
+ "offset": 303885802,
  "videos": {
   "1bf266b43ddfdef5": {
    "name": "04_voice_crack.mp4",
@@ -401,12 +401,14 @@
    "name": "13_new_choreo.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@e431afa0d435053a885d5272a11a45caf6d80bfe/queue/13_new_choreo.mp4",
    "caption": "Everyone knows the choreo. You don't. What would you do? Comment A, B or C \ud83c\udfa4\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "posted",
+   "status": "unposted",
    "decided": 1798196532.4308095,
    "format": "abc",
    "reviewed": true,
    "liked": true,
-   "posted": 1798624573.991574
+   "slot_used": 1798624573.991574,
+   "confirmed": false,
+   "unposted_day": "2026-12-30"
   },
   "898d0e051e6f0e8c": {
    "name": "15_slow_choreo.mp4",
@@ -421,10 +423,12 @@
    "name": "16_big_stage.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@e431afa0d435053a885d5272a11a45caf6d80bfe/queue/16_big_stage.mp4",
    "caption": "Myth: you need a big stage. Fact: your room is enough \ud83c\udfa4\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "posted",
+   "status": "unposted",
    "decided": 1798196536.5505445,
    "format": "myth",
-   "posted": 1798479938.405564
+   "slot_used": 1798479938.405564,
+   "confirmed": false,
+   "unposted_day": "2026-12-30"
   },
   "8413cc6be3dd0fc2": {
    "name": "23_belly_breathing.mp4",
