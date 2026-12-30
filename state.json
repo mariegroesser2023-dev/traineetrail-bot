@@ -1088,6 +1088,14 @@
    "status": "waiting",
    "decided": 1798590178.2981553,
    "format": "challenge"
+  },
+  "bd85662991c11317": {
+   "name": "09_lost_the_words.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@45d6040e8acebe656df074adccc52dd69e87cf39/queue/09_lost_the_words.mp4",
+   "caption": "Your song ran out of words mid-show. What would you do? Comment A, B or C \ud83c\udfa4\nTrain for moments like this with TraineeTrail. Coming soon, follow!\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798620935.4679368,
+   "format": "abc"
   }
  },
  "secretary_day": "2026-12-30",
