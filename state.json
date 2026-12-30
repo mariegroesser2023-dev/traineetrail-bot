@@ -1145,6 +1145,14 @@
    "status": "waiting",
    "decided": 1798622759.7009194,
    "format": "meme"
+  },
+  "6946560574775eac": {
+   "name": "12_freeze_auditions.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@54c83068b3f01d5e44b96878f3c250d68ccbf209/queue/12_freeze_auditions.mp4",
+   "caption": "Freeze at auditions? TraineeTrail gives you a weekly plan, video feedback and audition prep \ud83c\udfa4 Coming soon, follow!\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798623083.222535,
+   "format": "callout"
   }
  },
  "secretary_day": "2026-12-30",
