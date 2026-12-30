@@ -20,14 +20,14 @@
    0.5
   ]
  ],
- "caption": "Rappers after writing one good line 😎 Tag the friend who does this 👇",
+ "caption": "You just wrote one good line. So you say it again. Louder 😎 Tag a rapper who does this 👇",
  "format": "meme",
  "speak": "",
  "labels": [],
- "question": "Me:",
+ "question": "What do you do?",
  "reveal": "Okay, okay. Next line.",
  "set": "street",
- "hook": "Rappers after writing one good line:",
+ "hook": "You just wrote one good line.",
  "options": [],
  "style": "pop",
  "groove": "pop",
@@ -38,8 +38,8 @@
   "pants": "#22223b",
   "hair": "#2d2d2d"
  },
- "explain": "Say it again, but louder.",
- "speak_q": "And me?",
+ "explain": "Say it again. Louder.",
+ "speak_q": "What do you do?",
  "sm": [
   {
    "moves": [

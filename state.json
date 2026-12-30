@@ -293,16 +293,6 @@
    "decided": 1798081310.5373645,
    "format": "tip"
   },
-  "82ac94d4a0a1f7c9": {
-   "name": "29_freestyle_now.mp4",
-   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@08377a3a4854c03ddd812842b468eb009a1477ff/queue/29_freestyle_now.mp4",
-   "caption": "Your friend says: freestyle right now. What do you do? Comment A, B or C \ud83c\udfa4\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "rework_text",
-   "decided": 1798081677.8811345,
-   "format": "abc",
-   "liked": false,
-   "reason": "content"
-  },
   "c76d800f845bc870": {
    "name": "15_slow_choreo.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@48229f6f8f6646dc5e8006d43084539c9e9abb81/queue/15_slow_choreo.mp4",
@@ -396,16 +386,6 @@
    "posted": 1798294485.1979964,
    "note": "posted by hand earlier (seen on Instagram)"
   },
-  "3664183baeccc872": {
-   "name": "09_lost_the_words.mp4",
-   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@e431afa0d435053a885d5272a11a45caf6d80bfe/queue/09_lost_the_words.mp4",
-   "caption": "Your song ran out of words on stage. What would you do? Comment A, B or C \ud83c\udfa4\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "rework_text",
-   "decided": 1798196528.2429519,
-   "format": "abc",
-   "liked": false,
-   "reason": "content"
-  },
   "c679398bd1e8afe8": {
    "name": "10_mirror_only.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@e431afa0d435053a885d5272a11a45caf6d80bfe/queue/10_mirror_only.mp4",
@@ -414,17 +394,6 @@
    "decided": 1798196529.6569057,
    "format": "tip",
    "note": "posted by hand earlier (seen on Instagram)"
-  },
-  "d59af6d9c1a5d566": {
-   "name": "12_freeze_auditions.mp4",
-   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@e431afa0d435053a885d5272a11a45caf6d80bfe/queue/12_freeze_auditions.mp4",
-   "caption": "Freeze at auditions? TraineeTrail is made for you \ud83c\udfa4 Coming soon, follow!\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
-   "decided": 1798196531.046266,
-   "format": "callout",
-   "liked": false,
-   "reason": "other",
-   "reason_text": "there is a small pause , and it doesn't really explain what traini trail does"
   },
   "245533a4d4ac323d": {
    "name": "13_new_choreo.mp4",
@@ -435,17 +404,6 @@
    "format": "abc",
    "reviewed": true,
    "liked": true
-  },
-  "5d3cc34abb72b366": {
-   "name": "14_no_teacher.mp4",
-   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@e431afa0d435053a885d5272a11a45caf6d80bfe/queue/14_no_teacher.mp4",
-   "caption": "No teacher nearby? TraineeTrail is made for you \ud83c\udfa4 Coming soon, follow!\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
-   "decided": 1798196533.7551522,
-   "format": "callout",
-   "liked": false,
-   "reason": "other",
-   "reason_text": "there is a pause"
   },
   "898d0e051e6f0e8c": {
    "name": "15_slow_choreo.mp4",
@@ -484,17 +442,6 @@
    "format": "myth",
    "reviewed": true,
    "liked": true
-  },
-  "99bc77127002e900": {
-   "name": "25_too_shy.mp4",
-   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@e431afa0d435053a885d5272a11a45caf6d80bfe/queue/25_too_shy.mp4",
-   "caption": "Too shy to sing in front of people? TraineeTrail is made for you \ud83c\udfa4\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
-   "decided": 1798196540.570181,
-   "format": "callout",
-   "liked": false,
-   "reason": "other",
-   "reason_text": "it doesn't explain the app properly and says the words twice"
   },
   "cdbc230e6ac242a8": {
    "name": "26_missed_note.mp4",
@@ -576,17 +523,6 @@
    "format": "learn",
    "reviewed": true,
    "liked": true
-  },
-  "c42da914c6fe440e": {
-   "name": "35_genre_hiphop.mp4",
-   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@e53b37fdaa3613d93ef4f0ad76ccf568db91102b/queue/35_genre_hiphop.mp4",
-   "caption": "Genre of the week: hip hop. Flow means riding the beat \ud83c\udfa4\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
-   "decided": 1798242205.1770663,
-   "format": "learn",
-   "liked": false,
-   "reason": "other",
-   "reason_text": "it's good but the tip is making no set like i do know what to do"
   },
   "5f0008ed4c207d29": {
    "name": "36_genre_kpop.mp4",
@@ -755,28 +691,6 @@
    "reason": "other",
    "reason_text": "there is a pause before the timer its too long",
    "posted": 1798588322.9587107
-  },
-  "465062728cfd2d62": {
-   "name": "32_app_surprise.mp4",
-   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@f474a2538a766effb7fb11537c28b68776085b62/queue/32_app_surprise.mp4",
-   "caption": "A real exercise from the app: sing the alphabet like a pop star for 10 seconds \ud83c\udfa4 Do it and comment how it went \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
-   "decided": 1798307047.02852,
-   "format": "challenge",
-   "liked": false,
-   "reason": "other",
-   "reason_text": "there is a pause before the timer its too long"
-  },
-  "f513985e42296965": {
-   "name": "33_app_lyrics.mp4",
-   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@52e29a31fae4252fc7f6139b7c659dfec199500e/queue/33_app_lyrics.mp4",
-   "caption": "A real exercise from the app: write one lyric line about your day in 10 seconds \u270d\ufe0f Drop it in the comments \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
-   "decided": 1798307415.1186993,
-   "format": "challenge",
-   "liked": false,
-   "reason": "other",
-   "reason_text": "pause"
   },
   "e3172c231f41a5f3": {
    "name": "20_rhyme_win.mp4",
@@ -1083,56 +997,6 @@
    "format": "meme",
    "reviewed": true,
    "liked": true
-  },
-  "759612da4e18c473": {
-   "name": "50_meme_five_minutes.mp4",
-   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@4e43d8b163d5965994d4f59e9768cff60fd117a2/queue/50_meme_five_minutes.mp4",
-   "caption": "I'll practise for five minutes. Two hours later... \ud83d\ude05 Every dancer, ever. Tag the friend who does this \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "rework_text",
-   "decided": 1798541506.47373,
-   "format": "meme",
-   "liked": false,
-   "reason": "content"
-  },
-  "d45f75fc1d075656": {
-   "name": "51_meme_sing_something.mp4",
-   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@baa2dc605202791c5bfebdf388ac9ab72b0ea68e/queue/51_meme_sing_something.mp4",
-   "caption": "When someone says 'sing something' \ud83d\ude05 We all do. Tag the friend who does this \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "rework_text",
-   "decided": 1798541936.8575644,
-   "format": "meme",
-   "liked": false,
-   "reason": "content"
-  },
-  "08ecdf92c2626e23": {
-   "name": "52_meme_shop_song.mp4",
-   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@6aab756e9c4a216b9b536ab9dcc1b1161049cd5b/queue/52_meme_shop_song.mp4",
-   "caption": "Dancers hearing their favourite song in a shop \ud83d\ude02 Nobody is fooled. Tag the friend who does this \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "rework_text",
-   "decided": 1798542184.4319503,
-   "format": "meme",
-   "liked": false,
-   "reason": "content"
-  },
-  "80132c5c7dcf6e77": {
-   "name": "53_meme_warmup.mp4",
-   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@90675f2bb734b23289909f8ed1a601296bef7633/queue/53_meme_warmup.mp4",
-   "caption": "Warming up before the audition: mi mi mi mi. Yes, I'm that person \ud83d\ude05 Tag the friend who does this \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "rework_text",
-   "decided": 1798542431.0406694,
-   "format": "meme",
-   "liked": false,
-   "reason": "content"
-  },
-  "16178ee7ca374c3b": {
-   "name": "54_meme_one_line.mp4",
-   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@7d10a1bf9e087c1b70f2d4f33a2e287448911655/queue/54_meme_one_line.mp4",
-   "caption": "Rappers after writing one good line \ud83d\ude0e Tag the friend who does this \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "rework_text",
-   "decided": 1798542682.0988321,
-   "format": "meme",
-   "liked": false,
-   "reason": "content"
   },
   "1ba62254b8ebb6b3": {
    "name": "55_meme_neighbours.mp4",

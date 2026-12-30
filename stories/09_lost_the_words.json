@@ -1,7 +1,7 @@
 {
  "id": "09_lost_the_words",
  "format": "abc",
- "hook": "Your song ran out of words.",
+ "hook": "Your song ran out of words. Mid-show.",
  "sting": "oops",
  "question": "What would you do?",
  "options": [
@@ -10,7 +10,7 @@
   "make up new words"
  ],
  "answer": 2,
- "reveal": "It's C. Make it yours.",
+ "reveal": "It's C. Make up new words. Nobody knows the real ones.",
  "style": "rap",
  "bpm_q": 90,
  "bpm_app": 102,
@@ -35,7 +35,7 @@
    "#e63946"
   ]
  },
- "caption": "Your song ran out of words on stage. What would you do? Comment A, B or C 🎤",
+ "caption": "Your song ran out of words mid-show. What would you do? Comment A, B or C 🎤\nTrain for moments like this with TraineeTrail. Coming soon, follow!",
  "cam": "orbit",
  "groove": "rap",
  "key": 62,

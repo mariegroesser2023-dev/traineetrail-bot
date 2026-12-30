@@ -20,14 +20,14 @@
    0.5
   ]
  ],
- "caption": "Dancers hearing their favourite song in a shop 😂 Nobody is fooled. Tag the friend who does this 👇",
+ "caption": "Your favourite song plays in a shop. You pretend your hands are not dancing 😂 Tag a dancer who does this 👇",
  "format": "meme",
  "speak": "",
  "labels": [],
- "question": "Me:",
+ "question": "What do you do?",
  "reveal": "Nobody is fooled.",
  "set": "street",
- "hook": "Dancers hearing their favourite song in a shop:",
+ "hook": "Your favourite song plays in a shop.",
  "options": [],
  "style": "pop",
  "groove": "pop",
@@ -38,8 +38,8 @@
   "pants": "#22223b",
   "hair": "#2d2d2d"
  },
- "explain": "Pretending my hands are not doing the choreo.",
- "speak_q": "And me?",
+ "explain": "You pretend your hands are not dancing.",
+ "speak_q": "What do you do?",
  "sm": [
   {
    "moves": [
@@ -50,8 +50,8 @@
   },
   {
    "moves": [
-    "hips",
-    "hips"
+    "point",
+    "wave"
    ],
    "mood": "smile"
   },
