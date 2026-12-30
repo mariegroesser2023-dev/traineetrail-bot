@@ -401,11 +401,12 @@
    "name": "13_new_choreo.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@e431afa0d435053a885d5272a11a45caf6d80bfe/queue/13_new_choreo.mp4",
    "caption": "Everyone knows the choreo. You don't. What would you do? Comment A, B or C \ud83c\udfa4\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "posted",
    "decided": 1798196532.4308095,
    "format": "abc",
    "reviewed": true,
-   "liked": true
+   "liked": true,
+   "posted": 1798624573.991574
   },
   "898d0e051e6f0e8c": {
    "name": "15_slow_choreo.mp4",
