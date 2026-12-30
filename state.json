@@ -1,5 +1,5 @@
 {
- "offset": 303885804,
+ "offset": 303885808,
  "videos": {
   "1bf266b43ddfdef5": {
    "name": "04_voice_crack.mp4",
@@ -414,10 +414,12 @@
    "name": "15_slow_choreo.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@e431afa0d435053a885d5272a11a45caf6d80bfe/queue/15_slow_choreo.mp4",
    "caption": "Don't learn choreo at full speed. Do this instead \ud83c\udfa4\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "posted",
+   "status": "unposted",
    "decided": 1798196535.2710383,
    "format": "tip",
-   "posted": 1798448408.996856
+   "slot_used": 1798448408.996856,
+   "confirmed": false,
+   "unposted_day": "2026-12-30"
   },
   "30b8c434e592791e": {
    "name": "16_big_stage.mp4",
@@ -913,10 +915,12 @@
    "name": "39_rhyme_fire.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@73a4b4c19d443f952724a773dc77a49a6b467b67/queue/39_rhyme_fire.mp4",
    "caption": "Rap challenge! Rap a line that ends with the written word, on the beat. Comment your best line \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "posted",
+   "status": "unposted",
    "decided": 1798376746.9609816,
    "format": "rhyme",
-   "posted": 1798470491.9293447
+   "slot_used": 1798470491.9293447,
+   "confirmed": false,
+   "unposted_day": "2026-12-30"
   },
   "8e7ee33673f0d48c": {
    "name": "64_do_you_have_a_plan.mp4",
@@ -930,10 +934,12 @@
    "name": "63_meme_rest_day.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@3f8de0bbca038a52a05009e0dd01c1d90e964081/queue/63_meme_rest_day.mp4",
    "caption": "You on a rest day \ud83d\ude05 Tag the friend who can't stop practising \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "posted",
+   "status": "unposted",
    "decided": 1798417196.6454427,
    "format": "meme",
-   "posted": 1798467922.8711143
+   "slot_used": 1798467922.8711143,
+   "confirmed": false,
+   "unposted_day": "2026-12-30"
   },
   "759620a661d9816b": {
    "name": "65_annie_day1.mp4",
