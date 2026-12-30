@@ -366,13 +366,14 @@ def read_taps(state):
                 say("Sending video " + nn + " in a minute.")
             else:
                 say("Video " + nn + " is not waiting any more. Send 'menu' to see the list.")
-        elif data.startswith(("pd:", "np:")):   # did you really post it?
+        elif data.startswith(("pd:", "np:", "nw:")):   # did you really post it?
             answer, _, digest = data.partition(":")
             video = state["videos"].get(digest)
             if video:
                 try: tg("editMessageReplyMarkup", chat_id=cid, message_id=tap["message"].get("message_id", 0), reply_markup={"inline_keyboard": [[{"text": "✅ Posted" if answer == "pd" else "❌ Not posted", "callback_data": "x:" + digest}]]})
                 except RuntimeError: pass
                 say(mark_posted(state, video, answer == "pd"))
+                if answer == "nw": state["force_send"] = True; say("Sending you a different video in a minute.")
         else:
           answer, _, digest = data.partition(":")
           video = state["videos"].get(digest)
@@ -413,7 +414,7 @@ def choose(ready, posted):
 
 def post_next(state):
     now = time.time()
-    times = [v["posted"] for v in state["videos"].values() if "posted" in v and not v.get("extra")]   # videos you asked for yourself do not use up a slot
+    times = [v.get("posted") or v["slot_used"] for v in state["videos"].values() if ("posted" in v or "slot_used" in v) and not v.get("extra")]   # videos you asked for yourself do not use up a slot
     force = state.pop("force_send", False)
     if not force and (not slot_open(now, times) or posted_today(now, times) >= len(slot_hours(dt.datetime.fromtimestamp(now, TZ).date()))) or (os.environ.get("JARVIS_ANYTIME") and times and now - max(times) < 5 * 3600):
         return
@@ -436,7 +437,8 @@ def post_next(state):
         digest = next(d for d, v in state["videos"].items() if v is video)
         cap = ("🎬 VIDEO " + video["name"][:2] + "  ⏰ Time to post!\n\n" + video["caption"] + "\n\n📌 Pin this as your first comment:\n" + first_comment(video))[:1024]
         mk = json.dumps({"inline_keyboard": [[{"text": "👍 Good video", "callback_data": "ok:" + digest}, {"text": "👎 Bad video", "callback_data": "no:" + digest}],
-                                           [{"text": "✅ I posted it", "callback_data": "pd:" + digest}, {"text": "❌ Didn't post it", "callback_data": "np:" + digest}]]})
+                                           [{"text": "✅ I posted it", "callback_data": "pd:" + digest}, {"text": "❌ Didn't post it", "callback_data": "np:" + digest}],
+                                           [{"text": "🔄 Didn't post, send another video", "callback_data": "nw:" + digest}]]})
         try:
             tg("sendVideo", chat_id=os.environ["TELEGRAM_CHAT_ID"], video=video["url"], caption=cap, reply_markup=mk)
         except Exception as e:
@@ -513,8 +515,9 @@ def mark_posted(state, video, did):
     if did:
         video.update(status="posted", confirmed=True); video.setdefault("posted", time.time())
         return f"✅ Video {n} counted as posted."
+    if video.get("posted") and not video.get("extra"): video["slot_used"] = video["posted"]   # the slot stays used: no replacement video is sent
     video.pop("posted", None); video.update(status="unposted", confirmed=False, unposted_day=str(dt.datetime.now(TZ).date()))
-    return f"↩️ Video {n} was not posted. It does not count for today and comes back in the queue tomorrow."
+    return f"↩️ Video {n} was not posted. No new video is sent. It comes back in the queue tomorrow."
 
 def last_sent(state):
     sent = [v for v in state["videos"].values() if v.get("posted")]
