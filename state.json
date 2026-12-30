@@ -1172,6 +1172,14 @@
    "status": "waiting",
    "decided": 1798624242.5109503,
    "format": "challenge"
+  },
+  "39ad197342b44685": {
+   "name": "65_annie_day1.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@4862fbdb86fb70b8cd44ef765e02da76859cd4bd/queue/65_annie_day1.mp4",
+   "caption": "Annie lost a bet with her friends: 30 days to audition \ud83d\ude2c Every day she trains with TraineeTrail (coming soon) \ud83c\udfa4 Day 1: do the 10 seconds with her. Will she make it? Follow to train with Annie tomorrow!\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798625082.4483576,
+   "format": "challenge"
   }
  },
  "secretary_day": "2026-12-30",
