@@ -131,6 +131,19 @@ if FMT=="challenge" and not BEATCH:
 if FMT=="challenge":
     for j in range(10): put("fx",starts[2]+1.3+j,np.sin(2*np.pi*2400*tt)*np.exp(-tt*60)*.12)
     put("fx",starts[2]+11.3,np.sin(2*np.pi*1568*np.arange(int(.35*SR))/SR)*np.exp(-np.arange(int(.35*SR))/SR*9)*.3)
+# risers and impacts: a rising sweep into the reveal, a hit on the reveal and a soft hit on the hook
+def riser(d):
+    n=int(d*SR);t=np.arange(n)/SR;f=300*(2**(2.2*t/d));ph=2*np.pi*np.cumsum(f)/SR
+    nz=signal.sosfilt(signal.butter(2,[1500,7000],"bandpass",fs=SR,output="sos"),rng.standard_normal(n))
+    y=(np.sin(ph)*.5+nz*.8)*(t/d)**2.2;y[-int(.03*SR):]*=np.linspace(1,0,int(.03*SR));return y/abs(y).max()
+def impact(g=1.):
+    n=int(.9*SR);t=np.arange(n)/SR;f=45+90*np.exp(-t*14);y=np.sin(2*np.pi*np.cumsum(f)/SR)*np.exp(-t*4.5)
+    y+=signal.sosfilt(signal.butter(2,[800,6000],"bandpass",fs=SR,output="sos"),rng.standard_normal(n))*np.exp(-t*18)*.5
+    return y/abs(y).max()*g
+if FMT!="rhyme":
+    if starts[3]>1.4: put("fx",starts[3]-.9,riser(.9)*.22)
+    put("fx",starts[3],impact(.4))
+    put("fx",.02,impact(.22))
 # countdown ticks (3,2,1)
 tt=np.arange(int(.1*SR))/SR
 for j in range(3 if FMT=="abc" else 0): put("fx",starts[2]+j,np.sin(2*np.pi*(1500 if j<2 else 2000)*tt)*np.exp(-tt*45)*.3)
