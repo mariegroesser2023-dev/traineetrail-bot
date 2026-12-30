@@ -16,7 +16,7 @@ def ig(path, post=False, **p):
     if path == "box": return {"status_code": "FINISHED"}
     if path == "me/media_publish": published.append(p); return {"id": "m1"}
     return {"data": [{"name": "views", "values": [{"value": 5}]}]}
-bot.tg, bot.ig = tg, ig
+bot.tg, bot.ig = tg, ig; bot.slot_open = lambda now, times: True   # the test must not depend on the time of day
 load = lambda: json.loads(bot.STATE.read_text())
 def tap(i, chat, what, name):
     d = next(k for k, v in load()["videos"].items() if v["name"] == name)
