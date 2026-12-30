@@ -38,6 +38,8 @@ class StoryReviewer(Agent):
                 found.append(f"{n}: series video must say the character trains with TraineeTrail")
             if re.search(r"\bAnnie\b", allt) and not re.search(r"\bfollow", str(d.get("reveal", "")) + " " + str(d.get("caption", "")), re.I):
                 found.append(f"{n}: Annie video must end with: follow to train with Annie again tomorrow")
+            if re.search(r"\bAnnie\b", allt) and not re.search(r"\bbet\b", hook + " " + str(d.get("question", "")), re.I):
+                found.append(f"{n}: Annie video must say in the video that she lost the bet")
             if fmt != "rhyme" and not d.get("caption"): found.append(f"{n}: no caption")
         return Result(not found, found[:20], {"found": found})
 

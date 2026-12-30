@@ -25,7 +25,7 @@
  "labels": [],
  "beat": true,
  "set": "bedroom",
- "hook": "Annie, day 2: a dance. Shoulders only.",
+ "hook": "Annie lost a bet. Day 2: a dance.",
  "question": "Annie trains with TraineeTrail. Lift the shoulder you see, on the beat.",
  "tag1": {
   "text": "💃 Shoulders only",
@@ -35,7 +35,7 @@
   "text": "💃 L · R · both",
   "color": "#6bd5ff"
  },
- "reveal": "28 days left. Will she make it? Follow to train with Annie tomorrow.",
+ "reveal": "28 days left to audition. Will she make it? Follow to train with Annie tomorrow.",
  "style": "dance",
  "groove": "dance",
  "key": 59,

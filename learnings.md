@@ -63,3 +63,4 @@ Annie lost a bet with her friends: she has 1 month to audition (or something bad
 Annie stakes (decided by Claude, user OK Dec 30): if she fails the audition, she must sing in front of her whole school. Viewers vote on what she trains next (comment A/B) in some episodes.
 
 Annie variety rule (user, Dec 30): every Annie episode is a DIFFERENT kind of practice (day 1 hold a note, day 2 shoulders dance, then rap, rhythm, breathing, vote episode...). Never two same types in a row. If the user already posted a challenge today, the next Annie video must not be a challenge of the same type.
+Annie rule (user, Dec 30): EVERY Annie video must explain in the video (hook) that she lost a bet and has 30 days to audition. Checked by StoryReviewer.
