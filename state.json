@@ -1153,6 +1153,14 @@
    "status": "waiting",
    "decided": 1798623083.222535,
    "format": "callout"
+  },
+  "982ac7159858f11d": {
+   "name": "25_too_shy.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@4e2c2346dd4093a463098689a8f95339d6a18d40/queue/25_too_shy.mp4",
+   "caption": "Too shy to sing in front of people? TraineeTrail gives you a weekly plan and video feedback \ud83c\udfa4 Coming soon, follow!\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798623474.2858696,
+   "format": "callout"
   }
  },
  "secretary_day": "2026-12-30",
