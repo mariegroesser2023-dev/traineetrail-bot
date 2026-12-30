@@ -41,6 +41,7 @@ def slot_open(now, times):
         day = local.date() - dt.timedelta(days=back)
         passed += [dt.datetime(day.year, day.month, day.day, h, tzinfo=TZ) for h in slot_hours(day)]
     last = max(p for p in passed if p <= local)
+    if (local - last).total_seconds() > 3 * 3600: return False   # a missed slot is only caught up within 3 hours (no midnight messages)
     return not any(t >= last.timestamp() for t in times)
 
 def posted_today(now, times):

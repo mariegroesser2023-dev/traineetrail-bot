@@ -469,12 +469,14 @@
    "name": "27_skip_warmup.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@e431afa0d435053a885d5272a11a45caf6d80bfe/queue/27_skip_warmup.mp4",
    "caption": "Don't skip your warm-up. Do this instead \ud83c\udfa4\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "posted",
+   "status": "unposted",
    "decided": 1798196543.2753978,
    "format": "tip",
    "reviewed": true,
    "liked": true,
-   "posted": 1798671605.791756
+   "extra": true,
+   "confirmed": false,
+   "unposted_day": "2026-12-31"
   },
   "c11681c233b96b84": {
    "name": "28_perfect_pitch.mp4",
