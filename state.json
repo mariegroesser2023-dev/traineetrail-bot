@@ -1,5 +1,5 @@
 {
- "offset": 303885809,
+ "offset": 303885810,
  "videos": {
   "1bf266b43ddfdef5": {
    "name": "04_voice_crack.mp4",
@@ -1261,7 +1261,8 @@
    "decided": 1798642994.8342175,
    "format": "challenge",
    "posted": 1798643775.1546924,
-   "extra": true
+   "extra": true,
+   "confirmed": true
   }
  },
  "secretary_day": "2026-12-31",
