@@ -1,1 +1,1 @@
-{"render_at": 1798588705.0893278, "told_at": 1798672312.327733, "told": "bug hunter: test_bot.py fails: .run(); assert len(published) == 1, \"approved video posts once\"                                                                           ^^^^^^^^^^^^^^^^^^^ AssertionError: approved video posts once "}
+{"render_at": 1798588705.0893278, "told_at": 1798672312.327733}
