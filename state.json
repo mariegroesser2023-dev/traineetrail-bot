@@ -1180,7 +1180,7 @@
    "name": "25_too_shy.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@4e2c2346dd4093a463098689a8f95339d6a18d40/queue/25_too_shy.mp4",
    "caption": "Too shy to sing in front of people? TraineeTrail gives you a weekly plan and video feedback \ud83c\udfa4 Coming soon, follow!\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "skipped",
    "decided": 1798623474.2858696,
    "format": "callout"
   },
@@ -1264,6 +1264,14 @@
    "posted": 1798643775.1546924,
    "extra": true,
    "confirmed": true
+  },
+  "8a0f9dd1a573b7b6": {
+   "name": "25_too_shy.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@f33e8a5e929502cb0ea84566b03890dcd8415d75/queue/25_too_shy.mp4",
+   "caption": "Too shy to sing in front of people? TraineeTrail gives you a weekly plan and video feedback \ud83c\udfa4 Coming soon, follow!\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798716891.9665456,
+   "format": "callout"
   }
  },
  "secretary_day": "2026-12-31",
