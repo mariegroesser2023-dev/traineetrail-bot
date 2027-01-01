@@ -25,9 +25,9 @@ CAPS=[STORY["hook"],STORY["question"],(STORY.get("explain") if FMT in("myth","le
 "Want to be ready for moments like this?" if LEGACY else (PITCH_LINE if STORY.get("pitch","short")=="short" else PITCH),"Film yourself. Get feedback.","Want to audition one day? Train for that too.","Follow!" if STORY.get("pitch","short")=="short" else "Coming soon. Follow!"]
 # (scene, offset seconds, text). Options are separate clips with real gaps between them.
 k=Kokoro(KDIR+"/kokoro-v1.0.onnx",KDIR+"/voices-v1.0.bin")
-def say(text,sp=0.93):
+def say(text,sp=0.93,voice="af_heart"):
     text=re.sub(r"\bPOV\b:?","Point of view.",text);text=text.replace("R&B","R and B").replace("K-pop","K pop").replace("TraineeTrail","Trainee Trail")
-    a,sr=k.create(text,voice="af_heart",speed=sp,lang="en-us")
+    a,sr=k.create(text,voice=voice,speed=sp,lang="en-us")
     a=signal.resample_poly(a,SR,sr);return a/max(abs(a).max(),.01)*.9
 CLIPS={0:[STORY["hook"]],1:[STORY.get("speak_q",STORY["question"])]+([STORY.get("speak","Option {L}.").replace("{L}",LET[i])+" "+o[0].upper()+o[1:]+"." for i,o in enumerate(STORY["options"])] if HASOPT else []),
  2:[STORY.get("cta","Comment your answer!")] if TIMER else ([STORY["explain"]] if FMT in("myth","learn","meme") and STORY.get("explain") else []),3:[STORY["reveal"]],4:["Want to be ready for moments like this? This app trains you."] if LEGACY else [PITCH],
@@ -38,6 +38,9 @@ if STORY.get("end_after_payoff"):  # test: the video ends right after the payoff
     for _s in (4,5,6,7): CLIPS[_s]=[]
 if FMT=="rhyme":  # each word is its own clip, placed on the beat
     CLIPS[1]=[x for r in STORY["rows"] for x in (r["line"],r["w"])];CLIPS[2]=[]
+BEATS=STORY.get("beats")   # story mode: a list of short beats, each with its own text, voice, moves, camera and sounds
+VOICES={"n":("af_heart",1.08),"me":("af_bella",1.1),"f":("am_puck",1.12),"j":("bm_george",1.05)}   # narrator, main character, friend, judge
+if BEATS: CAPS=[b["t"] for b in BEATS];CLIPS={}
 V={s:[say(t,1.15 if (s==1 and FMT=="rhyme") else (1.12 if (s==1 and j) else .93)) for j,t in enumerate(ts)] for s,ts in CLIPS.items()}
 if FMT=="rhyme":
     def trim(a):
@@ -51,22 +54,33 @@ if FMT=="rhyme":
             _sp+=.1;V[1][_i]=trim(say(_t,_sp))
 L=lambda a:len(a)/SR
 
+def trim_(a):   # cut the silence Kokoro puts before and after a line, so there is no dead air between beats
+    w=np.where(np.abs(a)>.02)[0];return a[max(w[0]-int(.02*SR),0):min(w[-1]+int(.06*SR),len(a))]
 GAP=.2  # silence between the spoken options so each one is clear
 place={};D=[]
-D.append(max(2.4 if FMT!="abc" else 3.4,L(V[0][0])+.6,STORY.get("sting_at",1.4)+1.6 if FMT=="abc" else 0));place[0]=[.25]
-t=.25;pl=[];opt=[]
-for j,a in enumerate(V[1]):
-    pl.append(t)
-    if j: opt.append(t)
-    t+=L(a)+(GAP if j else .2)
-NOTE_AT=t+.1
-if FMT=="challenge" and not STORY.get("beat"): t+=2.4   # the reference note only exists in note challenges; no dead wait before the timer in the others
-place[1]=pl;D.append(t+.1);OPT_T=opt
-D.append(TIMER if TIMER else (L(V[2][0])+.7 if V[2] else 0));place[2]=[.1]
-if FMT=="rhyme":
-    BEAT=60/STORY.get("bpm_game",80);NR=len(STORY["rows"]);RB=STORY.get("beats_row",6);NB=RB*NR;place[1]=[(1+RB*k+o)*BEAT for k in range(NR) for o in (0,RB-1)];D[1]=(NB+2)*BEAT;D[2]=0   # one board only, no second 'your turn' scene
-D.append(max(2.6,L(V[3][0])+.6+(.7 if STORY.get("end_after_payoff") else 0)));place[3]=[.1]
-for s in (4,5,6,7): place[s]=[.2];D.append(L(V[s][0])+.45 if V[s] else 0)
+if BEATS:
+    OPT_T=[];TIMER=0
+    for s_,b_ in enumerate(BEATS):
+        v_=b_.get('v',b_['t']);vn,sp_=VOICES[b_.get('who','n')]
+        if b_.get('who')=='f' and STORY.get('fvoice'): vn=STORY['fvoice']
+        V[s_]=[trim_(say(v_,b_.get('sp',sp_),vn))] if v_ else [];place[s_]=[.06]
+        D.append(max(b_.get('d',0),(L(V[s_][0])+.06+b_.get('pad',.2)) if v_ else 0))
+    D[-1]+=.35
+else:
+    D.append(max(2.4 if FMT!="abc" else 3.4,L(V[0][0])+.6,STORY.get("sting_at",1.4)+1.6 if FMT=="abc" else 0));place[0]=[.25]
+    t=.25;pl=[];opt=[]
+    for j,a in enumerate(V[1]):
+        pl.append(t)
+        if j: opt.append(t)
+        t+=L(a)+(GAP if j else .2)
+    NOTE_AT=t+.1
+    if FMT=="challenge" and not STORY.get("beat"): t+=2.4   # the reference note only exists in note challenges; no dead wait before the timer in the others
+    place[1]=pl;D.append(t+.1);OPT_T=opt
+    D.append(TIMER if TIMER else (L(V[2][0])+.7 if V[2] else 0));place[2]=[.1]
+    if FMT=="rhyme":
+        BEAT=60/STORY.get("bpm_game",80);NR=len(STORY["rows"]);RB=STORY.get("beats_row",6);NB=RB*NR;place[1]=[(1+RB*k+o)*BEAT for k in range(NR) for o in (0,RB-1)];D[1]=(NB+2)*BEAT;D[2]=0   # one board only, no second 'your turn' scene
+    D.append(max(2.6,L(V[3][0])+.6+(.7 if STORY.get("end_after_payoff") else 0)));place[3]=[.1]
+    for s in (4,5,6,7): place[s]=[.2];D.append(L(V[s][0])+.45 if V[s] else 0)
 D=[round(d*FPS)/FPS for d in D];starts=list(np.cumsum([0]+D[:-1]));dur=float(sum(D));CR=STORY.get("sting_at",1.4)
 print("length",round(dur,1),"options at",[round(x,2) for x in OPT_T],flush=True)
 N=int(dur*SR)+SR;mix={n:np.zeros(N) for n in("vo","sing","fx","beat")}
@@ -92,6 +106,7 @@ def melody(notes,vib=.3):
     m=m+vib*np.sin(2*np.pi*5.6*t)*np.clip((t-.25)/.4,0,1)
     amp=np.minimum(t*14,1)*np.minimum((d-t)*10,1)*(.75+.25*np.sin(2*np.pi*.9*t));return m,amp
 m,amp=melody([tuple(x) for x in STORY.get("melody",[(64,.45),(67,.45),(71,.5)])])
+if BEATS: STORY["sting"]="none"
 if STORY["sting"]!="none": put("sing",starts[0],sing(hz(m),amp)[:int((CR+1.3 if STORY["sting"]=="music_stop" else 1.4)*SR)]*.55)
 # the crack: pitch flips up, wobbles, breaks into breath
 tc=np.arange(int(.55*SR))/SR;mc=np.where(tc<.09,83+rng.normal(0,.6,len(tc)),71-np.clip((tc-.09)*14,0,12)+rng.normal(0,.5,len(tc))*(tc>.09))
@@ -122,7 +137,7 @@ def applause(d):  # soft crowd wash, no sharp clicks
     c=np.convolve(imp,k)[:n];c=signal.sosfilt(signal.butter(2,[600,4500],"bandpass",fs=SR,output="sos"),c)
     t=np.arange(n)/SR;c=c*np.clip(t*3,0,1)*np.clip((d-t)*2.5,0,1);return c/abs(c).max()*.16
 tt=np.arange(int(.1*SR))/SR
-if FMT in("abc","challenge"): put("fx",starts[3]+(2.2 if FMT=="abc" else .6),applause(1.35))
+if FMT in("abc","challenge") and not BEATS: put("fx",starts[3]+(2.2 if FMT=="abc" else .6),applause(1.35))
 BEATCH=FMT=="challenge" and STORY.get("beat")
 if FMT=="challenge" and not BEATCH:
     # reference note (scene 1) and the long note to hold (scene 2): same pitch, steady, no big wobble
@@ -170,19 +185,38 @@ def sfx_named(name):
     return {"whoosh":lambda:whoosh(.5)*.35,"heartbeat":lambda:heartbeat(3,72)*.5,"trombone":lambda:trombone()*.3,"scratch":lambda:scratch()*.35,"boom":lambda:impact(.6),"riser":lambda:riser(1.0)*.25}[name]()
 # story-specific effects: "sfx":[[scene, seconds into the scene, "name"], ...]; abc quizzes get a heartbeat under the countdown
 for sc_,off_,nm_ in STORY.get("sfx",[]): put("fx",starts[sc_]+off_,sfx_named(nm_))
-if FMT=="abc" and "sfx" not in STORY: put("fx",starts[2]-.05,heartbeat(3.2,72)*.4)
-if FMT!="rhyme":
+if FMT=="abc" and "sfx" not in STORY and not BEATS: put("fx",starts[2]-.05,heartbeat(3.2,72)*.4)
+if FMT!="rhyme" and not BEATS:
     if starts[3]>1.4: put("fx",starts[3]-.9,riser(.9)*.22)
     put("fx",starts[3],impact(.4))
     put("fx",.02,impact(.22))
 # countdown ticks (3,2,1)
 tt=np.arange(int(.1*SR))/SR
-for j in range(3 if FMT=="abc" else 0): put("fx",starts[2]+j,np.sin(2*np.pi*(1500 if j<2 else 2000)*tt)*np.exp(-tt*45)*.3)
+for j in range(3 if FMT=="abc" and not BEATS else 0): put("fx",starts[2]+j,np.sin(2*np.pi*(1500 if j<2 else 2000)*tt)*np.exp(-tt*45)*.3)
 GS=STORY.get("groove",STORY.get("style","pop"));KEY=STORY.get("key",57)
 def lay(t0,t1,g,lite,bpm=None):
     if t1-t0<.5: return
     b_=bed(GS,bpm or (BPMA if not lite else BPMQ),t1-t0,SR,rng,KEY,lite);b_[:SR//20]*=np.linspace(0,1,SR//20);put("beat",t0,b_*g)
-if FMT in("myth","tip","callout","learn","meme"): lay(0,starts[4],.55,True)
+if BEATS:
+    def sung(notes,g=.6):
+        m_,a_=melody(notes);return sing(hz(m_),a_)*g
+    def crackv():   # a sung line that breaks, like in the very first video
+        x=sung([(64,.35),(67,.35),(71,.45)],.75);return np.concatenate([x[:-int(.08*SR)],cr*1.1])
+    def tick(): x=np.arange(int(.1*SR))/SR;return np.sin(2*np.pi*1500*x)*np.exp(-x*45)*.3
+    def ding(): x=np.arange(int(.6*SR))/SR;return (np.sin(2*np.pi*1319*x)+.5*np.sin(2*np.pi*1976*x))*np.exp(-x*7)*.25
+    XTRA={"crack":crackv,"sing":lambda:sung([(64,.3),(67,.3),(71,.3),(72,.7)],.7),"mimi":lambda:sung([(60,.28),(62,.28),(64,.28),(65,.28),(67,.5)],.6),"tick":tick,"ding":ding,"clap":lambda:applause(1.5)*1.6,"hit":lambda:impact(.38)}
+    for s_,b_ in enumerate(BEATS):
+        for o_,n_ in b_.get("sfx",[]):
+            if o_=="end": o_=(L(V[s_][0]) if V[s_] else 0)+.1   # right after the spoken line
+            put("sing" if n_ in("crack","sing","mimi") else "fx",starts[s_]+o_,XTRA[n_]() if n_ in XTRA else sfx_named(n_))
+        if b_.get("timer"):
+            for q_ in range(3): put("fx",starts[s_]+q_*D[s_]/3,tick())
+    seg=None   # music runs through the whole video, except in beats with "stop" (silence makes the moment bigger)
+    for s_,b_ in enumerate(BEATS+[{"stop":True}]):
+        if b_.get("stop"):
+            if seg is not None: lay(seg,starts[s_] if s_<len(BEATS) else dur,.6,False);seg=None
+        elif seg is None: seg=starts[s_]
+elif FMT in("myth","tip","callout","learn","meme"): lay(0,starts[4],.55,True)
 elif FMT=="abc": lay(starts[1],starts[4],.55,True)
 if FMT=="rhyme":
     _b=60/STORY.get("bpm_game",80);lay(0,max(starts[1]-3*_b,0),.5,True);lay(starts[1]-3*_b,starts[3],1.0,False,STORY.get("bpm_game",80))  # downbeat of the beat = start of first line
@@ -190,7 +224,7 @@ if BEATCH:
     lay(0,starts[2]+1.3,.3,True)   # soft bed under the intro so there is never dead air
     lay(starts[2]+1.3,starts[2]+11.4,.8,False)
     lay(starts[2]+11.4,starts[4],.5,True)   # keep the beat going under the reveal: no silent gap before the TraineeTrail part
-lay(starts[4],dur,.85,False)
+if not BEATS: lay(starts[4],dur,.85,False)
 vo=mix["vo"];env=signal.sosfilt(signal.butter(1,6,fs=SR,output="sos"),np.abs(vo))
 duck=1-np.clip(env*6,0,1)*(.2 if FMT in("rhyme",) or BEATCH else .7)  # rap/beat challenges: keep the beat loud under the voice
 x=vo*1.0+mix["sing"]*(1-np.clip(env*6,0,1)*.45)+mix["fx"]*.9+mix["beat"]*duck*.8
@@ -205,7 +239,7 @@ with sync_playwright() as p:
     b=p.chromium.launch(args=["--use-gl=angle","--use-angle=swiftshader","--enable-unsafe-swiftshader"]);pg=b.new_page();errs=[];pg.on("pageerror",lambda e:errs.append(str(e)))
     pg.set_content(html);pg.evaluate("document.fonts.load('40px PB')")
     if errs: sys.exit(str(errs))
-    pg.evaluate("([d,c,o,r,n,st])=>{D=d;CAPS=c;OPT_T=o;CR=r;APPNAME=n;STORY=st}",[D,CAPS,OPT_T,CR,NAME,STORY])
+    pg.evaluate("([d,c,o,r,n,st])=>{D=d.map(Number);CAPS=c;OPT_T=o;CR=r;APPNAME=n;STORY=st}",[D,CAPS,OPT_T,CR,NAME,STORY])
     if sys.argv[1]=="posesheet":
         from PIL import Image
         names=pg.evaluate("Object.keys(POSE)");cols=6;rows=(len(names)+cols-1)//cols;sheet=Image.new("RGB",(270*cols,480*rows))
@@ -214,9 +248,9 @@ with sync_playwright() as p:
         sheet.save("posesheet.png");print(names);sys.exit()
     if sys.argv[1]=="stills":
         from PIL import Image
-        sheet=Image.new("RGB",(360*4,640*2))
-        for i in range(8):
-            at=starts[i]+D[i]*.8 if i!=1 else starts[1]+(OPT_T[1]+.9 if len(OPT_T)>1 else D[1]*.7)
+        NB=len(D) if BEATS else 8;sheet=Image.new("RGB",(360*4,640*((NB+3)//4)))
+        for i in range(NB):
+            at=starts[i]+D[i]*.8 if i!=1 or BEATS else starts[1]+(OPT_T[1]+.9 if len(OPT_T)>1 else D[1]*.7)
             if os.environ.get("STILL_AT"): at=float(os.environ["STILL_AT"])+i*.12   # a burst of 8 frames to check one movement
             sheet.paste(Image.open(io.BytesIO(base64.b64decode(pg.evaluate(f"frame({at})")))).resize((360,640)),(i%4*360,i//4*640))
         sheet.save("stills.png")

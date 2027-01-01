@@ -1,0 +1,62 @@
+{
+ "id": "83_rhyme_night",
+ "format": "rhyme",
+ "sting": "none",
+ "options": [],
+ "labels": [],
+ "answer": null,
+ "cta": "",
+ "timer_label": "",
+ "melody": [
+  [
+   64,
+   0.45
+  ],
+  [
+   67,
+   0.45
+  ],
+  [
+   71,
+   0.5
+  ]
+ ],
+ "bpm_q": 76,
+ "bpm_app": 96,
+ "pitch_line": "TraineeTrail has rap flow practice on a beat. Coming soon.",
+ "style": "rap",
+ "set": "street",
+ "hook": "Rap challenge. End every line with the word.",
+ "question": "Rap a line. End it with the word.",
+ "rows": [
+  {
+   "line": "Rap a line that ends with the",
+   "w": "night"
+  },
+  {
+   "line": "Rap a line that ends with the",
+   "w": "light"
+  },
+  {
+   "line": "Rap a line that ends with the",
+   "w": "fight"
+  },
+  {
+   "line": "Rap a line that ends with the",
+   "w": "right"
+  }
+ ],
+ "reveal": "Nice! Comment your best line.",
+ "groove": "pop",
+ "bpm_game": 84,
+ "key": 59,
+ "cam": "high",
+ "look": {
+  "top": "#ffd166",
+  "pants": "#1d3557",
+  "hair": "#111111"
+ },
+ "caption": "Rap challenge: end every line with the word 🎤 night · light · fight · right. Comment your best line 👇",
+ "end_after_payoff": true,
+ "logo_flash": true
+}

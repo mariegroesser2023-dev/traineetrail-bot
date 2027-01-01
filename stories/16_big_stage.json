@@ -1,57 +1,114 @@
 {
  "id": "16_big_stage",
- "sting": "none",
- "cta": "",
- "timer_label": "",
- "answer": null,
- "bpm_q": 76,
- "bpm_app": 96,
- "melody": [
-  [
-   64,
-   0.45
-  ],
-  [
-   67,
-   0.45
-  ],
-  [
-   71,
-   0.5
-  ]
- ],
- "caption": "Myth: you need a big stage. Fact: your room is enough 🎤",
- "format": "myth",
- "set": "bedroom",
- "hook": "Need a big stage to improve? Nope.",
- "tag0": {
-  "text": "MYTH ❌",
-  "color": "#ff4f6a"
- },
- "question": "Fact: your room is enough.",
- "tag1": {
-  "text": "FACT ✅",
-  "color": "#3ee67a"
- },
- "options": [],
- "labels": [],
- "reveal": "Try this today: film one chorus on your phone.",
- "style": "pop",
- "groove": "pop",
- "key": 60,
- "cam": "high",
  "look": {
   "top": "#8ecae6",
   "pants": "#023047",
   "hair": "#e5989b"
  },
- "explain": "Progress comes from repeating small things, not from an audience. Watching yourself back helps most.",
- "tag2": {
-  "text": "💡 Why",
-  "color": "#ffd166"
- },
- "tag3": {
-  "text": "🎯 Try this",
-  "color": "#3ee67a"
- }
+ "set": "bedroom",
+ "style": "pop",
+ "groove": "pop",
+ "key": 60,
+ "format": "myth",
+ "sting": "none",
+ "bpm_q": 84,
+ "bpm_app": 96,
+ "cta": "",
+ "timer_label": "",
+ "options": [],
+ "answer": null,
+ "end_after_payoff": true,
+ "caption": "Myth: you need a big stage to get good. Where do you practise? 🎤",
+ "beats": [
+  {
+   "t": "You need a big stage to get good. Right?",
+   "moves": [
+    "wide",
+    "armsup"
+   ],
+   "fast": 1,
+   "cam": "wide",
+   "set": "stage",
+   "sfx": [
+    [
+     0,
+     "hit"
+    ]
+   ]
+  },
+  {
+   "t": "Wrong.",
+   "moves": [
+    "shrug"
+   ],
+   "cam": "close",
+   "stop": 1,
+   "sfx": [
+    [
+     0,
+     "scratch"
+    ]
+   ],
+   "pad": 0.35
+  },
+  {
+   "t": "This room is enough.",
+   "moves": [
+    "point",
+    "hips"
+   ],
+   "cam": "wide",
+   "set": "bedroom"
+  },
+  {
+   "t": "Because you get better by repeating, not by being watched.",
+   "moves": [
+    "stepL",
+    "clap",
+    "stepR",
+    "clap"
+   ],
+   "fast": 1,
+   "cam": "mid",
+   "set": "bedroom"
+  },
+  {
+   "t": "Film one chorus. Watch it once. Fix one thing.",
+   "moves": [
+    "sing",
+    "point"
+   ],
+   "mood": "sing",
+   "mic": 1,
+   "cam": "mid",
+   "set": "bedroom",
+   "list": [
+    "film one chorus",
+    "watch it once",
+    "fix one thing"
+   ]
+  },
+  {
+   "t": "TraineeTrail helps with video feedback.",
+   "moves": [
+    "heart",
+    "clap"
+   ],
+   "app": 1,
+   "set": "bedroom"
+  },
+  {
+   "t": "Where do you practise? Bedroom? Kitchen?",
+   "moves": [
+    "shrug",
+    "point"
+   ],
+   "cam": "close",
+   "set": "bedroom"
+  }
+ ],
+ "hook": "You need a big stage to get good. Right?",
+ "question": "Wrong.",
+ "explain": "Because you get better by repeating, not by being watched.",
+ "reveal": "Where do you practise? Bedroom? Kitchen?"
 }

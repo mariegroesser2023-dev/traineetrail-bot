@@ -1,43 +1,163 @@
 {
  "id": "26_missed_note",
- "sting": "gasp",
- "bpm_q": 76,
- "bpm_app": 96,
- "melody": [
-  [
-   64,
-   0.45
-  ],
-  [
-   67,
-   0.45
-  ],
-  [
-   71,
-   0.5
-  ]
- ],
- "cta": "Comment A, B or C!",
- "timer_label": "comment A, B or C",
- "answer": 1,
- "format": "abc",
- "set": "bedroom",
- "hook": "You missed the high note. Everyone heard.",
- "question": "What do you do?",
- "options": [
-  "stop and laugh it off",
-  "keep going",
-  "walk off the stage"
- ],
- "reveal": "It's B. Everyone misses notes. Keep going.",
- "style": "pop",
- "groove": "hype",
- "key": 59,
- "cam": "orbit",
  "look": {
   "top": "#74c0fc",
   "pants": "#343a40",
   "hair": "#6b4423"
  },
- "caption": "You missed the high note. Everyone heard. What do you do? Comment A, B or C 🎤"
+ "set": "stage",
+ "style": "pop",
+ "groove": "hype",
+ "key": 59,
+ "format": "abc",
+ "sting": "none",
+ "bpm_q": 84,
+ "bpm_app": 96,
+ "cta": "",
+ "timer_label": "",
+ "options": [
+  "stop and laugh it off",
+  "keep going",
+  "walk off the stage"
+ ],
+ "answer": 1,
+ "end_after_payoff": true,
+ "caption": "You missed the high note and everyone heard 😱\nTell me A, B or C 👇",
+ "beats": [
+  {
+   "t": "You missed the high note.",
+   "moves": [
+    "belt",
+    "reach"
+   ],
+   "v": "",
+   "d": 1.7,
+   "mood": "sing",
+   "mic": 1,
+   "cam": "close",
+   "stop": 1,
+   "sfx": [
+    [
+     0.05,
+     "crack"
+    ]
+   ]
+  },
+  {
+   "t": "You missed the high note. Everyone heard it.",
+   "moves": [
+    "shock"
+   ],
+   "mood": "shock",
+   "cam": "wide",
+   "judges": 1,
+   "stop": 1,
+   "sfx": [
+    [
+     0,
+     "hit"
+    ]
+   ]
+  },
+  {
+   "t": "What do you do?",
+   "v": "What do you do? A: stop and laugh it off. B: keep going. C: walk off the stage.",
+   "moves": [
+    "shrug",
+    "shock"
+   ],
+   "mood": "shock",
+   "cam": "mid",
+   "opts": [
+    "stop and laugh it off",
+    "keep going",
+    "walk off the stage"
+   ],
+   "optAt": 0.2
+  },
+  {
+   "t": "You have three seconds.",
+   "moves": [
+    "shrug",
+    "pointup"
+   ],
+   "cam": "close",
+   "opts": [
+    "stop and laugh it off",
+    "keep going",
+    "walk off the stage"
+   ],
+   "timer": 1,
+   "d": 3.0,
+   "sfx": [
+    [
+     0,
+     "heartbeat"
+    ]
+   ]
+  },
+  {
+   "t": "B! Keep going.",
+   "opts": [
+    "stop and laugh it off",
+    "keep going",
+    "walk off the stage"
+   ],
+   "pick": 1,
+   "all": 1,
+   "moves": [
+    "pointup",
+    "armsup"
+   ],
+   "fast": 1,
+   "cam": "mid",
+   "sfx": [
+    [
+     0,
+     "hit"
+    ],
+    [
+     0.1,
+     "ding"
+    ]
+   ]
+  },
+  {
+   "t": "The next line can still be great.",
+   "moves": [
+    "belt",
+    "armsup"
+   ],
+   "mood": "sing",
+   "mic": 1,
+   "cam": "low",
+   "sfx": [
+    [
+     0.1,
+     "sing"
+    ]
+   ]
+  },
+  {
+   "t": "Mistake recovery is in TraineeTrail.",
+   "moves": [
+    "heart",
+    "pointup"
+   ],
+   "pill": "TraineeTrail · coming soon",
+   "cam": "mid"
+  },
+  {
+   "t": "What would your friend pick? Send it to them.",
+   "moves": [
+    "point",
+    "heart"
+   ],
+   "cam": "wide"
+  }
+ ],
+ "hook": "You missed the high note.",
+ "question": "You missed the high note. Everyone heard it.",
+ "explain": "B! Keep going.",
+ "reveal": "What would your friend pick? Send it to them."
 }

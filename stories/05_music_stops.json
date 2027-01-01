@@ -1,20 +1,13 @@
 {
  "id": "05_music_stops",
- "hook": "The music stopped mid-song.",
- "sting": "music_stop",
- "question": "What would you do?",
- "options": [
-  "wait for the music",
-  "keep singing",
-  "walk off"
- ],
- "answer": 1,
- "reveal": "It's B. Keep singing.",
  "look": {
   "top": "#4fc3ff",
   "pants": "#222244",
   "hair": "#5a2a8a"
  },
+ "style": "pop",
+ "groove": "pop",
+ "key": 57,
  "stage": {
   "eq": [
    "#0f4c5c",
@@ -31,37 +24,155 @@
    "#7ae7c7"
   ]
  },
- "caption": "The music stopped mid-song. What would you do? Comment A, B or C 🎤",
- "melody": [
-  [
-   64,
-   0.5
-  ],
-  [
-   67,
-   0.5
-  ],
-  [
-   71,
-   0.5
-  ],
-  [
-   69,
-   0.5
-  ],
-  [
-   67,
-   0.6
-  ],
-  [
-   64,
-   0.6
-  ]
- ],
- "style": "pop",
- "sting_at": 2.6,
  "format": "abc",
- "cam": "push",
- "groove": "pop",
- "key": 57
+ "sting": "none",
+ "bpm_q": 84,
+ "bpm_app": 96,
+ "cta": "",
+ "timer_label": "",
+ "options": [
+  "wait for the music",
+  "keep singing",
+  "walk off"
+ ],
+ "answer": 1,
+ "end_after_payoff": true,
+ "caption": "The music died mid-song 😱 What do you do?\nTell me A, B or C 👇",
+ "beats": [
+  {
+   "t": "The music just died. Mid-song!",
+   "moves": [
+    "shock",
+    "shrug"
+   ],
+   "mood": "shock",
+   "fast": 1,
+   "cam": "wide",
+   "judges": 1,
+   "sfx": [
+    [
+     0,
+     "scratch"
+    ]
+   ],
+   "stop": 1
+  },
+  {
+   "t": "Everyone is staring at you.",
+   "moves": [
+    "shock"
+   ],
+   "mood": "shock",
+   "cam": "close",
+   "stop": 1,
+   "sfx": [
+    [
+     0,
+     "heartbeat"
+    ]
+   ]
+  },
+  {
+   "t": "What do you do?",
+   "v": "What do you do? A: wait for the music. B: keep singing. C: walk off.",
+   "moves": [
+    "shrug",
+    "shock"
+   ],
+   "mood": "shock",
+   "cam": "mid",
+   "opts": [
+    "wait for the music",
+    "keep singing",
+    "walk off"
+   ],
+   "optAt": 0.2
+  },
+  {
+   "t": "One of these saves the show.",
+   "moves": [
+    "shrug",
+    "pointup"
+   ],
+   "cam": "close",
+   "opts": [
+    "wait for the music",
+    "keep singing",
+    "walk off"
+   ],
+   "timer": 1,
+   "d": 3.0,
+   "sfx": [
+    [
+     0,
+     "heartbeat"
+    ]
+   ]
+  },
+  {
+   "t": "B! Keep singing.",
+   "opts": [
+    "wait for the music",
+    "keep singing",
+    "walk off"
+   ],
+   "pick": 1,
+   "all": 1,
+   "moves": [
+    "pointup",
+    "armsup"
+   ],
+   "fast": 1,
+   "cam": "mid",
+   "sfx": [
+    [
+     0,
+     "hit"
+    ],
+    [
+     0.1,
+     "ding"
+    ]
+   ]
+  },
+  {
+   "t": "No music? Now they only hear YOU.",
+   "moves": [
+    "belt",
+    "reach"
+   ],
+   "mood": "sing",
+   "mic": 1,
+   "cam": "low",
+   "sfx": [
+    [
+     0.1,
+     "sing"
+    ]
+   ]
+  },
+  {
+   "t": "Practise that moment in TraineeTrail.",
+   "moves": [
+    "heart",
+    "point"
+   ],
+   "pill": "TraineeTrail · coming soon",
+   "cam": "mid"
+  },
+  {
+   "t": "Did you pick B? Be honest!",
+   "moves": [
+    "point",
+    "shrug"
+   ],
+   "fast": 1,
+   "cam": "wide",
+   "judges": 1
+  }
+ ],
+ "hook": "The music just died. Mid-song!",
+ "question": "Everyone is staring at you.",
+ "explain": "B! Keep singing.",
+ "reveal": "Did you pick B? Be honest!"
 }

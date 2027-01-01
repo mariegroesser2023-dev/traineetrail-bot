@@ -1,43 +1,163 @@
 {
  "id": "46_story_surprise",
- "sting": "oops",
- "bpm_q": 76,
- "bpm_app": 96,
- "melody": [
-  [
-   64,
-   0.45
-  ],
-  [
-   67,
-   0.45
-  ],
-  [
-   71,
-   0.5
-  ]
- ],
- "cta": "Comment A, B or C!",
- "timer_label": "comment A, B or C",
- "answer": 1,
- "format": "abc",
- "set": "stage",
- "hook": "The judges say: do something, right now.",
- "question": "What does she do?",
- "options": [
-  "freeze",
-  "stay calm and try something",
-  "ask to leave"
- ],
- "reveal": "B. She'd practised surprise challenges in TraineeTrail.",
- "style": "pop",
- "groove": "pop",
- "key": 62,
- "cam": "low",
  "look": {
   "top": "#ffb703",
   "pants": "#22223b",
   "hair": "#111111"
  },
- "caption": "The judges say: do something, right now. What does she do? Comment A, B or C 🎤 (animated story)"
+ "set": "stage",
+ "style": "pop",
+ "groove": "pop",
+ "key": 62,
+ "format": "abc",
+ "sting": "none",
+ "bpm_q": 84,
+ "bpm_app": 96,
+ "cta": "",
+ "timer_label": "",
+ "options": [
+  "freeze",
+  "try something small",
+  "ask to leave"
+ ],
+ "answer": 1,
+ "end_after_payoff": true,
+ "caption": "The judges say: surprise us. Right now 😳 What does she do?\nTell me A, B or C 👇",
+ "beats": [
+  {
+   "t": "Okay. Surprise us. Right now.",
+   "moves": [
+    "shock",
+    "shrug"
+   ],
+   "who": "j",
+   "mood": "shock",
+   "cam": "wide",
+   "judges": 1,
+   "sfx": [
+    [
+     0,
+     "hit"
+    ]
+   ]
+  },
+  {
+   "t": "She has nothing prepared.",
+   "moves": [
+    "shock"
+   ],
+   "mood": "shock",
+   "cam": "close",
+   "stop": 1,
+   "sfx": [
+    [
+     0,
+     "heartbeat"
+    ]
+   ]
+  },
+  {
+   "t": "What does she do?",
+   "v": "What does she do? A: freeze. B: try something small. C: ask to leave.",
+   "moves": [
+    "shrug",
+    "shock"
+   ],
+   "mood": "shock",
+   "cam": "mid",
+   "opts": [
+    "freeze",
+    "try something small",
+    "ask to leave"
+   ],
+   "optAt": 0.2
+  },
+  {
+   "t": "The judges are waiting...",
+   "moves": [
+    "shrug",
+    "pointup"
+   ],
+   "cam": "close",
+   "opts": [
+    "freeze",
+    "try something small",
+    "ask to leave"
+   ],
+   "timer": 1,
+   "d": 3.0,
+   "sfx": [
+    [
+     0,
+     "heartbeat"
+    ]
+   ]
+  },
+  {
+   "t": "B! Try something small.",
+   "opts": [
+    "freeze",
+    "try something small",
+    "ask to leave"
+   ],
+   "pick": 1,
+   "all": 1,
+   "moves": [
+    "pointup",
+    "armsup"
+   ],
+   "fast": 1,
+   "cam": "mid",
+   "sfx": [
+    [
+     0,
+     "hit"
+    ],
+    [
+     0.1,
+     "ding"
+    ]
+   ]
+  },
+  {
+   "t": "She sings Happy Birthday... as a rap!",
+   "moves": [
+    "bang",
+    "chop"
+   ],
+   "fast": 1,
+   "mood": "sing",
+   "mic": 1,
+   "cam": "low"
+  },
+  {
+   "t": "Ha! I did not expect that.",
+   "moves": [
+    "bow",
+    "heart"
+   ],
+   "who": "j",
+   "cam": "wide",
+   "judges": 1,
+   "sfx": [
+    [
+     0,
+     "clap"
+    ]
+   ]
+  },
+  {
+   "t": "TraineeTrail has surprise challenges. What would YOU do?",
+   "moves": [
+    "point",
+    "shrug"
+   ],
+   "cam": "mid",
+   "pill": "TraineeTrail · coming soon"
+  }
+ ],
+ "hook": "Okay. Surprise us. Right now.",
+ "question": "She has nothing prepared.",
+ "explain": "B! Try something small.",
+ "reveal": "TraineeTrail has surprise challenges. What would YOU do?"
 }

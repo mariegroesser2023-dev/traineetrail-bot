@@ -1,80 +1,145 @@
 {
  "id": "51_meme_sing_something",
- "sting": "none",
- "cta": "",
- "timer_label": "",
- "answer": null,
- "bpm_q": 76,
- "bpm_app": 96,
- "melody": [
-  [
-   64,
-   0.45
-  ],
-  [
-   67,
-   0.45
-  ],
-  [
-   71,
-   0.5
-  ]
- ],
- "caption": "Your friend says: sing something 😅 My brain deletes every song I know. Tag the friend who does this 👇",
- "format": "meme",
- "speak": "",
- "labels": [],
- "question": "Me:",
- "reveal": "Every singer. Every time.",
- "set": "stage",
- "hook": "Your friend says: sing something for us.",
- "options": [],
- "style": "pop",
- "groove": "pop",
- "key": 62,
- "cam": "orbit",
  "look": {
   "top": "#ffb703",
   "pants": "#22223b",
   "hair": "#2d2d2d"
  },
- "explain": "My brain deletes every song I know.",
- "speak_q": "And me?",
- "sm": [
+ "set": "street",
+ "style": "pop",
+ "groove": "pop",
+ "key": 62,
+ "format": "meme",
+ "sting": "none",
+ "bpm_q": 84,
+ "bpm_app": 96,
+ "cta": "",
+ "timer_label": "",
+ "options": [],
+ "answer": null,
+ "end_after_payoff": true,
+ "caption": "\"You sing? Sing something!\" My brain: 😶 Which song would you pick? 👇",
+ "beats": [
   {
-   "moves": [
-    "wave",
-    "clap"
-   ],
-   "mood": "smile"
-  },
-  {
-   "moves": [
-    "shock",
-    "shock"
-   ],
-   "mood": "shock"
-  },
-  {
+   "t": "You sing? Sing something!",
    "moves": [
     "shock",
     "shrug"
    ],
-   "mood": "shock"
+   "who": "f",
+   "mood": "shock",
+   "friend": {
+    "moves": [
+     "point",
+     "clap"
+    ],
+    "fast": 1
+   },
+   "sfx": [
+    [
+     0,
+     "hit"
+    ]
+   ]
   },
   {
+   "t": "Every song I know: gone.",
+   "moves": [
+    "shock"
+   ],
+   "who": "me",
+   "mood": "shock",
+   "cam": "close",
+   "stop": 1,
+   "sfx": [
+    [
+     0,
+     "heartbeat"
+    ]
+   ]
+  },
+  {
+   "t": "Um... Happy Birthday?",
+   "moves": [
+    "sing",
+    "shrug"
+   ],
+   "who": "me",
+   "cam": "mid",
+   "stop": 1,
+   "sfx": [
+    [
+     "end",
+     "trombone"
+    ]
+   ],
+   "pad": 1.2
+  },
+  {
+   "t": "It's not my birthday.",
+   "moves": [
+    "crouch",
+    "shock"
+   ],
+   "who": "f",
+   "mood": "shock",
+   "friend": {
+    "moves": [
+     "shrug"
+    ],
+    "mood": "shock",
+    "fast": 1
+   },
+   "stop": 1
+  },
+  {
+   "t": "Ten minutes later, in the shower:",
+   "moves": [
+    "wave",
+    "hips"
+   ],
+   "cam": "wide",
+   "sfx": [
+    [
+     0,
+     "whoosh"
+    ]
+   ],
+   "set": "bath"
+  },
+  {
+   "t": "La la laaa!",
+   "moves": [
+    "belt",
+    "armsup",
+    "reach"
+   ],
+   "v": "",
+   "d": 1.9,
+   "fast": 1,
+   "mood": "sing",
+   "mic": 0,
+   "cam": "low",
+   "sfx": [
+    [
+     0.05,
+     "sing"
+    ]
+   ],
+   "set": "bath"
+  },
+  {
+   "t": "Every singer. Every time. Which song would you pick?",
    "moves": [
     "shrug",
-    "heart"
+    "point"
    ],
-   "mood": "smile"
+   "cam": "close"
   }
  ],
- "sfx": [
-  [
-   3,
-   0.3,
-   "trombone"
-  ]
- ]
+ "fname": "Your friend",
+ "hook": "You sing? Sing something!",
+ "question": "Every song I know: gone.",
+ "explain": "It's not my birthday.",
+ "reveal": "Every singer. Every time. Which song would you pick?"
 }

@@ -25,8 +25,8 @@
  "labels": [],
  "beat": true,
  "set": "bedroom",
- "hook": "A real exercise from TraineeTrail: the surprise challenge.",
- "question": "Sing the alphabet like a pop star. Go big.",
+ "hook": "Sing the alphabet like a pop star.",
+ "question": "Ten seconds. Big voice, big moves. All in!",
  "tag1": {
   "text": "📱 From the app",
   "color": "#ff8fab"
@@ -35,7 +35,7 @@
   "text": "📱 Surprise challenge",
   "color": "#ff8fab"
  },
- "reveal": "Nice! Auditions love a brave surprise.",
+ "reveal": "Which letter was your big finish?",
  "pitch_line": "Surprise challenges are part of the audition prep in TraineeTrail. Coming soon.",
  "style": "hype",
  "groove": "hype",
@@ -46,5 +46,7 @@
   "pants": "#1b1b3a",
   "hair": "#3a2a20"
  },
- "caption": "A real exercise from the app: sing the alphabet like a pop star for 10 seconds 🎤 Do it and comment how it went 👇"
+ "caption": "Sing the alphabet like a pop star 🎤 Which letter was your big finish? 👇 A surprise challenge like in TraineeTrail, coming soon.",
+ "end_after_payoff": true,
+ "logo_flash": true
 }

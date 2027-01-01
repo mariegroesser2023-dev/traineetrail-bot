@@ -1,0 +1,46 @@
+{
+ "id": "82_hold_the_a",
+ "format": "challenge",
+ "sting": "none",
+ "options": [],
+ "labels": [],
+ "answer": null,
+ "bpm_q": 76,
+ "bpm_app": 96,
+ "melody": [
+  [
+   60,
+   0.6
+  ],
+  [
+   64,
+   0.6
+  ],
+  [
+   67,
+   0.8
+  ]
+ ],
+ "tag1": {
+  "text": "♪ Note E · ahh",
+  "color": "#4fc3ff"
+ },
+ "cta": "Sing ahh. Go!",
+ "timer_label": "Hold A with me",
+ "reveal": "Low notes: easy or hard for you?",
+ "set": "bedroom",
+ "hook": "10-second challenge: hold the low note A.",
+ "question": "Listen. This is a low A. Sing ahh on it.",
+ "note": 57,
+ "cam": "high",
+ "groove": "dance",
+ "key": 59,
+ "look": {
+  "top": "#2ec4b6",
+  "pants": "#2b2d42",
+  "hair": "#e63946"
+ },
+ "caption": "Can you hold the low note A for 10 seconds? 🎤 Easy or hard? 👇",
+ "end_after_payoff": true,
+ "logo_flash": true
+}

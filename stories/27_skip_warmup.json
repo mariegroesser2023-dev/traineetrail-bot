@@ -1,53 +1,120 @@
 {
  "id": "27_skip_warmup",
- "sting": "none",
- "bpm_q": 76,
- "bpm_app": 96,
- "melody": [
-  [
-   64,
-   0.45
-  ],
-  [
-   67,
-   0.45
-  ],
-  [
-   71,
-   0.5
-  ]
- ],
- "cta": "",
- "timer_label": "",
- "answer": null,
- "format": "tip",
- "set": "stage",
- "hook": "You skipped your warm-up. Your voice pays.",
- "tag0": {
-  "text": "DON'T skip the warm-up",
-  "color": "#ff4f6a"
- },
- "question": "Do this instead.",
- "options": [
-  "hum for one minute",
-  "do lip trills",
-  "sip some water"
- ],
- "speak": "Step {L}.",
- "labels": [
-  "1",
-  "2",
-  "3"
- ],
- "reveal": "Warm voice. Safe voice.",
- "style": "hype",
- "groove": "dance",
- "key": 55,
- "cam": "push",
  "look": {
   "top": "#69db7c",
   "pants": "#343a40",
   "hair": "#c92a2a"
  },
- "caption": "Don't skip your warm-up. Do this instead 🎤"
+ "set": "stage",
+ "style": "hype",
+ "groove": "dance",
+ "key": 55,
+ "format": "tip",
+ "sting": "none",
+ "bpm_q": 84,
+ "bpm_app": 96,
+ "cta": "",
+ "timer_label": "",
+ "options": [],
+ "answer": null,
+ "end_after_payoff": true,
+ "caption": "Skip the warm-up and this can happen 😬 Three small things to do first 🎤",
+ "beats": [
+  {
+   "t": "You skip the warm-up. Then this happens.",
+   "moves": [
+    "belt",
+    "reach"
+   ],
+   "mood": "sing",
+   "mic": 1,
+   "cam": "mid",
+   "sfx": [
+    [
+     "end",
+     "crack"
+    ]
+   ],
+   "pad": 1.5
+  },
+  {
+   "t": "Ouch.",
+   "moves": [
+    "shock"
+   ],
+   "mood": "shock",
+   "cam": "close",
+   "stop": 1,
+   "sfx": [
+    [
+     0,
+     "hit"
+    ]
+   ],
+   "pad": 0.4
+  },
+  {
+   "t": "You don't need thirty minutes.",
+   "moves": [
+    "shrug",
+    "hips"
+   ],
+   "cam": "wide"
+  },
+  {
+   "t": "You need three small things.",
+   "moves": [
+    "pointup",
+    "clap"
+   ],
+   "fast": 1,
+   "cam": "low",
+   "sfx": [
+    [
+     0,
+     "ding"
+    ]
+   ]
+  },
+  {
+   "t": "Hum. Lip trills. A sip of water.",
+   "moves": [
+    "sing",
+    "heart"
+   ],
+   "mood": "closed",
+   "cam": "mid",
+   "list": [
+    "hum for a minute",
+    "lip trills",
+    "sip some water"
+   ],
+   "sfx": [
+    [
+     0.2,
+     "mimi"
+    ]
+   ]
+  },
+  {
+   "t": "TraineeTrail starts your singing plan with a warm-up.",
+   "moves": [
+    "heart",
+    "clap"
+   ],
+   "app": 0
+  },
+  {
+   "t": "Do you warm up? Be honest!",
+   "moves": [
+    "point",
+    "shrug"
+   ],
+   "cam": "close"
+  }
+ ],
+ "hook": "You skip the warm-up. Then this happens.",
+ "question": "Ouch.",
+ "explain": "You need three small things.",
+ "reveal": "Do you warm up? Be honest!"
 }

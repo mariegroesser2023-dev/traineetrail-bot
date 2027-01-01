@@ -1,74 +1,175 @@
 {
  "id": "53_meme_warmup",
- "sting": "none",
- "cta": "",
- "timer_label": "",
- "answer": null,
- "bpm_q": 76,
- "bpm_app": 96,
- "melody": [
-  [
-   64,
-   0.45
-  ],
-  [
-   67,
-   0.45
-  ],
-  [
-   71,
-   0.5
-  ]
- ],
- "caption": "Warm-up time before the audition: mi, mi, mi, mi. Yes, I'm that person 😅 Tag the friend who does this 👇",
- "format": "meme",
- "speak": "",
- "labels": [],
- "question": "Me:",
- "reveal": "Your voice will thank you.",
- "set": "bedroom",
- "hook": "Warm-up time before the audition.",
- "options": [],
- "style": "pop",
- "groove": "pop",
- "key": 62,
- "cam": "orbit",
  "look": {
   "top": "#8338ec",
   "pants": "#22223b",
   "hair": "#2d2d2d"
  },
- "explain": "Mi, mi, mi, mi. Yes, I'm that person.",
- "speak_q": "And me?",
- "sm": [
+ "set": "bedroom",
+ "style": "pop",
+ "groove": "pop",
+ "key": 62,
+ "format": "meme",
+ "sting": "none",
+ "bpm_q": 84,
+ "bpm_app": 96,
+ "cta": "",
+ "timer_label": "",
+ "options": [],
+ "answer": null,
+ "end_after_payoff": true,
+ "caption": "\"You sound like a goat\" 🐐 Who in your house makes this noise? 👇",
+ "beats": [
   {
+   "t": "What is that noise?!",
+   "moves": [
+    "sing"
+   ],
+   "who": "f",
+   "mood": "closed",
+   "friend": {
+    "moves": [
+     "shock",
+     "shrug"
+    ],
+    "mood": "shock",
+    "fast": 1
+   },
+   "sfx": [
+    [
+     "end",
+     "mimi"
+    ]
+   ],
+   "pad": 1.3
+  },
+  {
+   "t": "Mi mi mi mi miii!",
    "moves": [
     "sing",
+    "reach"
+   ],
+   "v": "",
+   "d": 1.7,
+   "mood": "sing",
+   "cam": "close",
+   "sfx": [
+    [
+     0.05,
+     "mimi"
+    ]
+   ]
+  },
+  {
+   "t": "My warm-up.",
+   "moves": [
+    "shrug",
     "heart"
    ],
-   "mood": "smile"
+   "who": "me",
+   "cam": "mid",
+   "stop": 1
   },
   {
+   "t": "You sound like a goat.",
    "moves": [
-    "sing",
-    "belt"
+    "shock",
+    "shrug"
    ],
-   "mood": "sing"
+   "who": "f",
+   "mood": "shock",
+   "friend": {
+    "moves": [
+     "shrug",
+     "point"
+    ],
+    "fast": 1
+   },
+   "stop": 1,
+   "sfx": [
+    [
+     0,
+     "scratch"
+    ]
+   ],
+   "pad": 0.35
   },
   {
+   "t": "Two minutes later:",
    "moves": [
-    "sing",
-    "belt"
+    "pointup",
+    "heart"
    ],
+   "cam": "wide",
+   "sfx": [
+    [
+     0,
+     "whoosh"
+    ]
+   ]
+  },
+  {
+   "t": "La la laaa!",
+   "moves": [
+    "belt",
+    "armsup"
+   ],
+   "v": "",
+   "d": 1.8,
    "mood": "sing",
-   "fast": true
+   "mic": 1,
+   "friend": {
+    "moves": [
+     "shock",
+     "clap"
+    ],
+    "mood": "shock",
+    "fast": 1
+   },
+   "sfx": [
+    [
+     0.05,
+     "sing"
+    ],
+    [
+     0.8,
+     "clap"
+    ]
+   ]
   },
   {
+   "t": "...Teach me the goat thing.",
    "moves": [
-    "heart",
-    "wave"
+    "bow",
+    "heart"
    ],
-   "mood": "smile"
+   "who": "f",
+   "friend": {
+    "moves": [
+     "heart",
+     "clap"
+    ],
+    "fast": 1
+   }
+  },
+  {
+   "t": "Who in your house makes this noise?",
+   "moves": [
+    "point",
+    "shrug"
+   ],
+   "cam": "mid"
   }
- ]
+ ],
+ "fname": "Your sister",
+ "hook": "What is that noise?!",
+ "question": "Mi mi mi mi miii!",
+ "explain": "Two minutes later:",
+ "reveal": "Who in your house makes this noise?",
+ "fvoice": "af_jessica",
+ "friend": {
+  "long": 1,
+  "top": "#ff9f1c",
+  "hair": "#3a1d10"
+ }
 }

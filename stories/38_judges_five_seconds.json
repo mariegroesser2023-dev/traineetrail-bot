@@ -1,54 +1,103 @@
 {
  "id": "38_judges_five_seconds",
- "sting": "none",
- "bpm_q": 76,
- "bpm_app": 96,
- "melody": [
-  [
-   64,
-   0.45
-  ],
-  [
-   67,
-   0.45
-  ],
-  [
-   71,
-   0.5
-  ]
- ],
- "cta": "",
- "timer_label": "",
- "answer": null,
- "format": "learn",
- "options": [],
- "labels": [],
- "tag2": {
-  "text": "💡 Why",
-  "color": "#ffd166"
- },
- "tag3": {
-  "text": "🎯 Try this",
-  "color": "#3ee67a"
- },
- "set": "stage",
- "hook": "What judges notice in the first five seconds.",
- "tag0": {
-  "text": "👀 AUDITION",
-  "color": "#4fc3ff"
- },
- "question": "Posture, eye contact and energy.",
- "explain": "Judges decide a lot before you sing a note. Standing tall and looking up shows confidence.",
- "reveal": "Try this today: film a five second intro, then watch it with the sound off.",
- "pitch_line": "TraineeTrail's video feedback helps you see what judges see. Coming soon.",
- "style": "hype",
- "groove": "hype",
- "key": 55,
- "cam": "push",
  "look": {
   "top": "#69db7c",
   "pants": "#343a40",
   "hair": "#c92a2a"
  },
- "caption": "What judges notice in 5 seconds. Try the sound-off test 👀"
+ "set": "stage",
+ "style": "hype",
+ "groove": "hype",
+ "key": 55,
+ "format": "learn",
+ "sting": "none",
+ "bpm_q": 84,
+ "bpm_app": 96,
+ "cta": "",
+ "timer_label": "",
+ "options": [],
+ "answer": null,
+ "end_after_payoff": true,
+ "caption": "They notice this before you sing one note 👀",
+ "beats": [
+  {
+   "t": "You haven't sung yet. They already noticed this.",
+   "moves": [
+    "wide",
+    "shock"
+   ],
+   "cam": "wide",
+   "judges": 1,
+   "mood": "shock",
+   "sfx": [
+    [
+     0,
+     "hit"
+    ]
+   ]
+  },
+  {
+   "t": "Hmm. Looking at the floor...",
+   "moves": [
+    "crouch",
+    "bow"
+   ],
+   "who": "j",
+   "mood": "closed",
+   "cam": "mid",
+   "judges": 1
+  },
+  {
+   "t": "Three things come before your voice.",
+   "moves": [
+    "pointup",
+    "shrug"
+   ],
+   "cam": "close"
+  },
+  {
+   "t": "Posture. Eyes. Energy.",
+   "moves": [
+    "wide",
+    "pointup",
+    "armsup"
+   ],
+   "fast": 1,
+   "cam": "mid",
+   "list": [
+    "stand tall",
+    "look up",
+    "bring energy"
+   ]
+  },
+  {
+   "t": "Try it: film your entrance, and watch it on mute.",
+   "moves": [
+    "wave",
+    "point"
+   ],
+   "cam": "low"
+  },
+  {
+   "t": "Would you pick you?",
+   "moves": [
+    "shrug"
+   ],
+   "cam": "close",
+   "stop": 1,
+   "pad": 0.4
+  },
+  {
+   "t": "Video feedback is in TraineeTrail. Try it today!",
+   "moves": [
+    "heart",
+    "point"
+   ],
+   "app": 1
+  }
+ ],
+ "hook": "You haven't sung yet. They already noticed this.",
+ "question": "Hmm. Looking at the floor...",
+ "explain": "Posture. Eyes. Energy.",
+ "reveal": "Video feedback is in TraineeTrail. Try it today!"
 }

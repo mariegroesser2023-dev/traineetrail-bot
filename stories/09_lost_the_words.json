@@ -1,24 +1,14 @@
 {
  "id": "09_lost_the_words",
- "format": "abc",
- "hook": "Your song ran out of words. Mid-show.",
- "sting": "oops",
- "question": "What would you do?",
- "options": [
-  "laugh and keep going",
-  "stop the song",
-  "make up new words"
- ],
- "answer": 2,
- "reveal": "It's C. Make up new words. Nobody knows the real ones.",
- "style": "rap",
- "bpm_q": 90,
- "bpm_app": 102,
  "look": {
   "top": "#e63946",
   "pants": "#1d3557",
   "hair": "#2d2d2d"
  },
+ "set": "street",
+ "style": "rap",
+ "groove": "rap",
+ "key": 62,
  "stage": {
   "eq": [
    "#1d3557",
@@ -35,9 +25,138 @@
    "#e63946"
   ]
  },
- "caption": "Your song ran out of words mid-show. What would you do? Comment A, B or C 🎤\nTrain for moments like this with TraineeTrail. Coming soon, follow!",
- "cam": "orbit",
- "groove": "rap",
- "key": 62,
- "set": "street"
+ "format": "abc",
+ "sting": "none",
+ "bpm_q": 84,
+ "bpm_app": 96,
+ "cta": "",
+ "timer_label": "",
+ "options": [
+  "laugh and keep going",
+  "stop the song",
+  "make up new words"
+ ],
+ "answer": 2,
+ "end_after_payoff": true,
+ "caption": "Your mind goes blank mid-rap 😬 What do you do?\nTell me A, B or C 👇",
+ "beats": [
+  {
+   "t": "Your mind goes blank. Mid-rap!",
+   "moves": [
+    "bang",
+    "shock"
+   ],
+   "mood": "shock",
+   "fast": 1,
+   "cam": "mid",
+   "sfx": [
+    [
+     0,
+     "scratch"
+    ]
+   ]
+  },
+  {
+   "t": "The beat doesn't stop for you.",
+   "moves": [
+    "shrug",
+    "shock"
+   ],
+   "mood": "shock",
+   "cam": "low"
+  },
+  {
+   "t": "What do you do?",
+   "v": "What do you do? A: laugh and keep going. B: stop the song. C: make up new words.",
+   "moves": [
+    "shrug",
+    "shock"
+   ],
+   "mood": "shock",
+   "cam": "mid",
+   "opts": [
+    "laugh and keep going",
+    "stop the song",
+    "make up new words"
+   ],
+   "optAt": 0.2
+  },
+  {
+   "t": "The beat is still running...",
+   "moves": [
+    "shrug",
+    "pointup"
+   ],
+   "cam": "close",
+   "opts": [
+    "laugh and keep going",
+    "stop the song",
+    "make up new words"
+   ],
+   "timer": 1,
+   "d": 3.0,
+   "sfx": [
+    [
+     0,
+     "heartbeat"
+    ]
+   ]
+  },
+  {
+   "t": "C! Make up new words.",
+   "opts": [
+    "laugh and keep going",
+    "stop the song",
+    "make up new words"
+   ],
+   "pick": 2,
+   "all": 1,
+   "moves": [
+    "pointup",
+    "armsup"
+   ],
+   "fast": 1,
+   "cam": "mid",
+   "sfx": [
+    [
+     0,
+     "hit"
+    ],
+    [
+     0.1,
+     "ding"
+    ]
+   ]
+  },
+  {
+   "t": "Most people don't know the real ones anyway.",
+   "moves": [
+    "chop",
+    "point"
+   ],
+   "fast": 1,
+   "cam": "wide"
+  },
+  {
+   "t": "Train your flow in TraineeTrail.",
+   "moves": [
+    "bang",
+    "point"
+   ],
+   "pill": "TraineeTrail · coming soon",
+   "cam": "mid"
+  },
+  {
+   "t": "What word would you rhyme first?",
+   "moves": [
+    "point",
+    "shrug"
+   ],
+   "cam": "close"
+  }
+ ],
+ "hook": "Your mind goes blank. Mid-rap!",
+ "question": "The beat doesn't stop for you.",
+ "explain": "C! Make up new words.",
+ "reveal": "What word would you rhyme first?"
 }

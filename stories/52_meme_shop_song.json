@@ -1,81 +1,127 @@
 {
  "id": "52_meme_shop_song",
- "sting": "none",
- "cta": "",
- "timer_label": "",
- "answer": null,
- "bpm_q": 76,
- "bpm_app": 96,
- "melody": [
-  [
-   64,
-   0.45
-  ],
-  [
-   67,
-   0.45
-  ],
-  [
-   71,
-   0.5
-  ]
- ],
- "caption": "Your favourite song plays in a shop. You pretend your hands are not dancing 😂 Tag a dancer who does this 👇",
- "format": "meme",
- "speak": "",
- "labels": [],
- "question": "What do you do?",
- "reveal": "Nobody is fooled.",
- "set": "street",
- "hook": "Your favourite song plays in a shop.",
- "options": [],
- "style": "pop",
- "groove": "pop",
- "key": 62,
- "cam": "orbit",
  "look": {
   "top": "#06d6a0",
   "pants": "#22223b",
   "hair": "#2d2d2d"
  },
- "explain": "You pretend your hands are not dancing.",
- "speak_q": "What do you do?",
- "sm": [
+ "set": "shop",
+ "style": "pop",
+ "groove": "pop",
+ "key": 62,
+ "format": "meme",
+ "sting": "none",
+ "bpm_q": 84,
+ "bpm_app": 96,
+ "cta": "",
+ "timer_label": "",
+ "options": [],
+ "answer": null,
+ "end_after_payoff": true,
+ "caption": "You're just buying milk. Then YOUR song plays 🥛💃 Which song does this to you? 👇",
+ "beats": [
   {
-   "moves": [
-    "hips",
-    "stepL"
-   ],
-   "mood": "smile"
-  },
-  {
-   "moves": [
-    "point",
-    "wave"
-   ],
-   "mood": "smile"
-  },
-  {
-   "moves": [
-    "hips",
-    "point"
-   ],
-   "mood": "closed",
-   "fast": true
-  },
-  {
+   "t": "You're just buying milk.",
    "moves": [
     "shrug",
+    "hips"
+   ],
+   "cam": "mid",
+   "sfx": [
+    [
+     0,
+     "hit"
+    ]
+   ]
+  },
+  {
+   "t": "Then YOUR song plays.",
+   "moves": [
+    "shock",
+    "hips"
+   ],
+   "mood": "shock",
+   "cam": "close",
+   "sfx": [
+    [
+     0,
+     "ding"
+    ]
+   ]
+  },
+  {
+   "t": "Don't dance. Don't dance. Don't dance.",
+   "moves": [
+    "hips",
     "shrug"
    ],
-   "mood": "smile"
+   "who": "me",
+   "mood": "closed",
+   "cam": "mid"
+  },
+  {
+   "t": "The shoulders: too late.",
+   "moves": [
+    "hips",
+    "stepL",
+    "stepR"
+   ],
+   "fast": 1,
+   "cam": "low",
+   "sfx": [
+    [
+     0,
+     "whoosh"
+    ]
+   ]
+  },
+  {
+   "t": "Full choreo. Next to the milk.",
+   "moves": [
+    "stepL",
+    "armsup",
+    "stepR",
+    "clap"
+   ],
+   "fast": 1,
+   "cam": "wide"
+  },
+  {
+   "t": "Um... can I get past?",
+   "moves": [
+    "shock"
+   ],
+   "who": "f",
+   "mood": "shock",
+   "friend": {
+    "moves": [
+     "shrug",
+     "point"
+    ],
+    "mood": "shock",
+    "fast": 1
+   },
+   "stop": 1,
+   "sfx": [
+    [
+     0,
+     "scratch"
+    ]
+   ]
+  },
+  {
+   "t": "Which song does this to you?",
+   "moves": [
+    "point",
+    "hips"
+   ],
+   "cam": "mid",
+   "fast": 1
   }
  ],
- "sfx": [
-  [
-   3,
-   0,
-   "scratch"
-  ]
- ]
+ "fname": "A stranger",
+ "hook": "You're just buying milk.",
+ "question": "Then YOUR song plays.",
+ "explain": "The shoulders: too late.",
+ "reveal": "Which song does this to you?"
 }

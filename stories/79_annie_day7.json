@@ -1,0 +1,151 @@
+{
+ "id": "79_annie_day7",
+ "format": "meme",
+ "fiction": true,
+ "sting": "none",
+ "style": "pop",
+ "groove": "pop",
+ "key": 57,
+ "bpm_q": 84,
+ "bpm_app": 96,
+ "set": "bedroom",
+ "look": {
+  "top": "#ff6b9d",
+  "pants": "#2a1b4a",
+  "hair": "#ffe14d"
+ },
+ "me": "Annie",
+ "fname": "Her friend",
+ "cta": "",
+ "timer_label": "",
+ "options": [],
+ "end_after_payoff": true,
+ "caption": "Annie lost a bet with her friends: she has to perform at the next school concert 😬 23 days left! What should she perform? A sing, B dance, C rap: YOU decide in the comments 👇 She trains with TraineeTrail (coming soon). Follow to train with Annie again tomorrow!",
+ "hook": "Annie lost a bet. School concert in 23 days.",
+ "question": "Day 7. So what are you performing?",
+ "explain": "You decide for her!",
+ "reveal": "Follow to train with Annie again tomorrow!",
+ "beats": [
+  {
+   "t": "Annie lost a bet. School concert in 23 days.",
+   "moves": [
+    "shock",
+    "shrug"
+   ],
+   "mood": "shock",
+   "fast": 1,
+   "cam": "mid",
+   "sfx": [
+    [
+     0,
+     "hit"
+    ]
+   ]
+  },
+  {
+   "t": "Day 7. So what are you performing?",
+   "moves": [
+    "shrug",
+    "heart"
+   ],
+   "who": "f",
+   "friend": {
+    "moves": [
+     "point",
+     "clap"
+    ],
+    "fast": 1
+   }
+  },
+  {
+   "t": "Performing? I thought I just... stand there?",
+   "moves": [
+    "shock",
+    "crouch"
+   ],
+   "who": "me",
+   "mood": "shock",
+   "cam": "close",
+   "stop": 1,
+   "sfx": [
+    [
+     0,
+     "scratch"
+    ]
+   ]
+  },
+  {
+   "t": "Annie!",
+   "moves": [
+    "shock"
+   ],
+   "who": "f",
+   "mood": "shock",
+   "friend": {
+    "moves": [
+     "shock",
+     "point"
+    ],
+    "mood": "shock",
+    "fast": 1
+   },
+   "stop": 1
+  },
+  {
+   "t": "You decide for her!",
+   "moves": [
+    "point",
+    "clap"
+   ],
+   "v": "You decide for her! A: she sings. B: she dances. C: she raps.",
+   "cam": "mid",
+   "opts": [
+    "she sings",
+    "she dances",
+    "she raps"
+   ],
+   "optAt": 0.25
+  },
+  {
+   "t": "TraineeTrail can train all three.",
+   "moves": [
+    "sing",
+    "stepL",
+    "bang"
+   ],
+   "fast": 1,
+   "app": 0
+  },
+  {
+   "t": "Comment A, B or C. Most votes win!",
+   "moves": [
+    "pointup",
+    "point"
+   ],
+   "cam": "wide",
+   "opts": [
+    "she sings",
+    "she dances",
+    "she raps"
+   ],
+   "all": 1,
+   "sfx": [
+    [
+     0,
+     "ding"
+    ]
+   ]
+  },
+  {
+   "t": "Follow to train with Annie again tomorrow!",
+   "moves": [
+    "wave",
+    "heart"
+   ],
+   "fast": 1,
+   "cam": "mid",
+   "pill": "+ follow",
+   "pillc": "#ffe14d"
+  }
+ ]
+}

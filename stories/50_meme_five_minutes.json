@@ -1,84 +1,147 @@
 {
  "id": "50_meme_five_minutes",
- "sting": "none",
- "cta": "",
- "timer_label": "",
- "answer": null,
- "bpm_q": 76,
- "bpm_app": 96,
- "melody": [
-  [
-   64,
-   0.45
-  ],
-  [
-   67,
-   0.45
-  ],
-  [
-   71,
-   0.5
-  ]
- ],
- "caption": "Five minutes of practice. Two hours later, still the same eight counts 😅 Tag a dancer who does this 👇",
- "format": "meme",
- "speak": "",
- "labels": [],
- "question": "Two hours later:",
- "reveal": "Every dancer. Every day.",
- "set": "studio",
- "hook": "You practise for five minutes.",
- "options": [],
- "style": "pop",
- "groove": "pop",
- "key": 62,
- "cam": "orbit",
  "look": {
   "top": "#f72585",
   "pants": "#22223b",
   "hair": "#2d2d2d"
  },
- "explain": "Still on the same eight counts.",
- "speak_q": "Two hours later.",
- "sm": [
+ "set": "bedroom",
+ "style": "pop",
+ "groove": "pop",
+ "key": 62,
+ "format": "meme",
+ "sting": "none",
+ "bpm_q": 84,
+ "bpm_app": 96,
+ "cta": "",
+ "timer_label": "",
+ "options": [],
+ "answer": null,
+ "end_after_payoff": true,
+ "caption": "\"Just five minutes\" 😅 Tag the friend who says: one more time 👇",
+ "beats": [
   {
+   "t": "Just five minutes of practice.",
+   "moves": [
+    "shrug",
+    "stepL"
+   ],
+   "who": "me",
+   "cam": "mid",
+   "sfx": [
+    [
+     0,
+     "hit"
+    ]
+   ]
+  },
+  {
+   "t": "Two hours later...",
    "moves": [
     "stepL",
     "stepR"
    ],
-   "mood": "smile"
+   "cam": "wide",
+   "sfx": [
+    [
+     0,
+     "whoosh"
+    ]
+   ]
   },
   {
+   "t": "No wait. ONE more time.",
    "moves": [
     "stepL",
-    "stepR"
-   ],
-   "mood": "smile",
-   "fast": true
-  },
-  {
-   "moves": [
-    "stepL",
+    "armsup",
     "stepR",
+    "clap"
+   ],
+   "who": "me",
+   "fast": 1,
+   "cam": "close"
+  },
+  {
+   "t": "It's midnight!",
+   "moves": [
+    "stepL",
+    "clap",
+    "stepR",
+    "armsup"
+   ],
+   "who": "f",
+   "friend": {
+    "moves": [
+     "shrug",
+     "point"
+    ],
+    "mood": "shock",
+    "fast": 1
+   },
+   "stop": 1,
+   "sfx": [
+    [
+     0,
+     "scratch"
+    ]
+   ]
+  },
+  {
+   "t": "But this foot is still wrong!",
+   "moves": [
+    "stepR",
+    "crouch"
+   ],
+   "who": "me",
+   "mood": "shock",
+   "fast": 1,
+   "cam": "low"
+  },
+  {
+   "t": "...Show me. Five minutes.",
+   "moves": [
     "stepL",
     "stepR"
    ],
-   "mood": "closed",
-   "fast": true
+   "who": "f",
+   "friend": {
+    "moves": [
+     "point",
+     "stepL"
+    ],
+    "fast": 1
+   },
+   "pad": 0.3
   },
   {
+   "t": "Tag the friend who says: one more time.",
    "moves": [
-    "bow",
-    "bow"
+    "stepL",
+    "armsup",
+    "stepR",
+    "clap"
    ],
-   "mood": "smile"
+   "fast": 1,
+   "friend": {
+    "moves": [
+     "stepL",
+     "armsup",
+     "stepR",
+     "clap"
+    ],
+    "fast": 1
+   },
+   "sfx": [
+    [
+     0,
+     "hit"
+    ]
+   ]
   }
  ],
- "sfx": [
-  [
-   1,
-   0,
-   "whoosh"
-  ]
- ]
+ "fname": "Your friend",
+ "hook": "Just five minutes of practice.",
+ "question": "Two hours later...",
+ "explain": "It's midnight!",
+ "reveal": "Tag the friend who says: one more time."
 }

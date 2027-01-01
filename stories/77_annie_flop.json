@@ -1,80 +1,197 @@
 {
  "id": "77_annie_flop",
- "sting": "none",
- "cta": "",
- "timer_label": "",
- "answer": null,
- "bpm_q": 76,
- "bpm_app": 96,
- "melody": [
-  [
-   64,
-   0.45
-  ],
-  [
-   67,
-   0.45
-  ],
-  [
-   71,
-   0.5
-  ]
- ],
- "caption": "Annie lost a bet with her friends: she has to perform at the next school concert 😬 25 days left! Day 5: her voice cracked when she showed her progress, then she remembered the TraineeTrail tip: if your voice cracks, just keep going 🎤 She trains with TraineeTrail (coming soon). Follow to train with Annie again tomorrow!",
  "format": "meme",
- "speak": "",
- "labels": [],
- "question": "Day 5. Her friend: show me your progress. Annie sings. Her voice cracks!",
- "reveal": "If your voice cracks, just keep going. Follow to train with Annie again tomorrow.",
- "set": "bedroom",
- "hook": "Annie lost a bet. School concert in 25 days.",
- "options": [],
+ "fiction": true,
+ "sting": "none",
  "style": "pop",
  "groove": "pop",
- "key": 62,
- "cam": "orbit",
+ "key": 57,
+ "bpm_q": 84,
+ "bpm_app": 96,
+ "set": "bedroom",
  "look": {
   "top": "#ff6b9d",
   "pants": "#2a1b4a",
   "hair": "#ffe14d"
  },
- "explain": "Panic. Then she remembers the TraineeTrail tip:",
- "speak_q": "Her voice cracks!",
- "sm": [
+ "me": "Annie",
+ "fname": "Her friend",
+ "cta": "",
+ "timer_label": "",
+ "options": [],
+ "end_after_payoff": true,
+ "caption": "Annie lost a bet with her friends: she has to perform at the next school concert 😬 25 days left! Day 5: her voice cracked in front of her friend. What would you do? She trains with TraineeTrail (coming soon) 🎤 Follow to train with Annie again tomorrow!",
+ "beats": [
   {
-   "moves": [
-    "wave",
-    "clap"
-   ],
-   "mood": "smile"
-  },
-  {
-   "moves": [
-    "point",
-    "shock"
-   ],
-   "mood": "shock"
-  },
-  {
+   "t": "Annie lost a bet. School concert in 25 days.",
    "moves": [
     "shock",
     "shrug"
    ],
-   "mood": "shock"
+   "mood": "shock",
+   "fast": 1,
+   "cam": "mid",
+   "sfx": [
+    [
+     0,
+     "hit"
+    ]
+   ]
   },
   {
+   "t": "Day 5. Show me what you've got!",
+   "who": "f",
    "moves": [
-    "clap",
+    "shrug",
     "heart"
    ],
-   "mood": "smile"
+   "friend": {
+    "moves": [
+     "point",
+     "clap"
+    ],
+    "fast": 1
+   }
+  },
+  {
+   "t": "She sings...",
+   "v": "",
+   "d": 1.75,
+   "moves": [
+    "sing",
+    "belt"
+   ],
+   "mood": "sing",
+   "mic": 1,
+   "cam": "close",
+   "stop": 1,
+   "sfx": [
+    [
+     0.05,
+     "crack"
+    ]
+   ]
+  },
+  {
+   "t": "Her voice cracked.",
+   "moves": [
+    "shock"
+   ],
+   "mood": "shock",
+   "cam": "close",
+   "stop": 1,
+   "shake": 1,
+   "pad": 0.45,
+   "sfx": [
+    [
+     0,
+     "hit"
+    ]
+   ]
+  },
+  {
+   "t": "Um... was that the song?",
+   "who": "f",
+   "stop": 1,
+   "moves": [
+    "shock",
+    "crouch"
+   ],
+   "mood": "shock",
+   "friend": {
+    "moves": [
+     "shrug"
+    ],
+    "mood": "shock"
+   },
+   "sfx": [
+    [
+     0,
+     "heartbeat"
+    ]
+   ]
+  },
+  {
+   "t": "Then she remembers her TraineeTrail tip:",
+   "moves": [
+    "pointup",
+    "heart"
+   ],
+   "cam": "low",
+   "pill": "TraineeTrail · coming soon",
+   "sfx": [
+    [
+     0,
+     "ding"
+    ]
+   ]
+  },
+  {
+   "t": "Voice cracks? Just keep going.",
+   "moves": [
+    "pointup",
+    "armsup"
+   ],
+   "mood": "smile",
+   "fast": 1,
+   "cam": "mid",
+   "pill": "Just keep going"
+  },
+  {
+   "t": "So she sings on!",
+   "moves": [
+    "belt",
+    "reach"
+   ],
+   "mood": "sing",
+   "mic": 1,
+   "d": 1.9,
+   "friend": {
+    "moves": [
+     "clap",
+     "armsup"
+    ],
+    "fast": 1
+   },
+   "sfx": [
+    [
+     0.1,
+     "sing"
+    ],
+    [
+     0.7,
+     "clap"
+    ]
+   ]
+  },
+  {
+   "t": "Okay... respect.",
+   "who": "f",
+   "moves": [
+    "bow",
+    "heart"
+   ],
+   "friend": {
+    "moves": [
+     "heart",
+     "clap"
+    ]
+   }
+  },
+  {
+   "t": "24 days to go. Follow to train with Annie again tomorrow!",
+   "moves": [
+    "wave",
+    "heart"
+   ],
+   "fast": 1,
+   "cam": "mid",
+   "pill": "+ follow",
+   "pillc": "#ffe14d"
   }
  ],
- "sfx": [
-  [
-   2,
-   0,
-   "heartbeat"
-  ]
- ]
+ "hook": "Annie lost a bet. School concert in 25 days.",
+ "question": "Day 5. Show me what you've got!",
+ "explain": "Voice cracks? Just keep going.",
+ "reveal": "24 days to go. Follow to train with Annie again tomorrow!"
 }

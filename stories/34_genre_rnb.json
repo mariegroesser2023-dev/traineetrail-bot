@@ -1,54 +1,111 @@
 {
  "id": "34_genre_rnb",
- "sting": "none",
- "bpm_q": 76,
- "bpm_app": 96,
- "melody": [
-  [
-   64,
-   0.45
-  ],
-  [
-   67,
-   0.45
-  ],
-  [
-   71,
-   0.5
-  ]
- ],
- "cta": "",
- "timer_label": "",
- "answer": null,
- "format": "learn",
- "options": [],
- "labels": [],
- "tag2": {
-  "text": "💡 Why",
-  "color": "#ffd166"
- },
- "tag3": {
-  "text": "🎯 Try this",
-  "color": "#3ee67a"
- },
- "set": "bedroom",
- "hook": "Sing R&B in 10 seconds. Here's the trick.",
- "tag0": {
-  "text": "🎵 GENRE",
-  "color": "#4fc3ff"
- },
- "question": "Smooth vocals, a slow groove and lots of feeling.",
- "explain": "R&B singers glide between notes and hold back their power. It's about control, not volume.",
- "reveal": "Try this today: sing one line slowly and let each note slide.",
- "pitch_line": "TraineeTrail has a genre of the week to explore. Coming soon.",
- "style": "chill",
- "groove": "chill",
- "key": 52,
- "cam": "sway",
  "look": {
   "top": "#8ecae6",
   "pants": "#023047",
   "hair": "#e5989b"
  },
- "caption": "Genre of the week: R&B. Try the tip and tell me how it felt 🎤"
+ "set": "bedroom",
+ "style": "chill",
+ "groove": "chill",
+ "key": 52,
+ "format": "learn",
+ "sting": "none",
+ "bpm_q": 84,
+ "bpm_app": 96,
+ "cta": "",
+ "timer_label": "",
+ "options": [],
+ "answer": null,
+ "end_after_payoff": true,
+ "caption": "The R&B trick: glide between the notes and hold back 🎶",
+ "beats": [
+  {
+   "t": "Sing it straight.",
+   "moves": [
+    "sing",
+    "reach"
+   ],
+   "v": "Same note. Sung straight.",
+   "mood": "sing",
+   "mic": 1,
+   "cam": "mid",
+   "sfx": [
+    [
+     "end",
+     "sing"
+    ]
+   ],
+   "pad": 1.5
+  },
+  {
+   "t": "Boring? Now let it slide.",
+   "moves": [
+    "hips",
+    "heart"
+   ],
+   "mood": "closed",
+   "mic": 1,
+   "cam": "close",
+   "sfx": [
+    [
+     0,
+     "hit"
+    ]
+   ]
+  },
+  {
+   "t": "That slide is a big part of R&B.",
+   "moves": [
+    "hips",
+    "shrug"
+   ],
+   "cam": "wide"
+  },
+  {
+   "t": "And the trick is holding back.",
+   "moves": [
+    "heart",
+    "sing"
+   ],
+   "mood": "closed",
+   "cam": "mid"
+  },
+  {
+   "t": "Pick one slow line. Glide from note to note.",
+   "moves": [
+    "reach",
+    "hips"
+   ],
+   "mood": "sing",
+   "mic": 1,
+   "cam": "low",
+   "list": [
+    "one slow line",
+    "glide, don't jump",
+    "keep it soft"
+   ]
+  },
+  {
+   "t": "TraineeTrail has a genre of the week.",
+   "moves": [
+    "heart",
+    "point"
+   ],
+   "pill": "TraineeTrail · coming soon",
+   "cam": "mid"
+  },
+  {
+   "t": "Which R&B song should I try?",
+   "moves": [
+    "shrug",
+    "point"
+   ],
+   "cam": "close"
+  }
+ ],
+ "hook": "Sing it straight.",
+ "question": "Boring? Now let it slide.",
+ "explain": "And the trick is holding back.",
+ "reveal": "Which R&B song should I try?"
 }

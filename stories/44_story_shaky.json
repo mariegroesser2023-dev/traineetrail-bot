@@ -1,43 +1,154 @@
 {
  "id": "44_story_shaky",
- "sting": "oops",
- "bpm_q": 76,
- "bpm_app": 96,
- "melody": [
-  [
-   64,
-   0.45
-  ],
-  [
-   67,
-   0.45
-  ],
-  [
-   71,
-   0.5
-  ]
- ],
- "cta": "Comment A, B or C!",
- "timer_label": "comment A, B or C",
- "answer": 2,
- "format": "abc",
- "set": "street",
- "hook": "Her hands shake before every audition.",
- "question": "What helps?",
- "options": [
-  "skip the audition",
-  "think about it all night",
-  "practise the first 10 seconds"
- ],
- "reveal": "C. She practised her opening in TraineeTrail's audition prep.",
- "style": "rap",
- "groove": "rap",
- "key": 62,
- "cam": "low",
  "look": {
   "top": "#e63946",
   "pants": "#1d3557",
   "hair": "#2d2d2d"
  },
- "caption": "Her hands shake before every audition. What helps? Comment A, B or C 🎤 (animated story)"
+ "set": "stage",
+ "style": "rap",
+ "groove": "rap",
+ "key": 62,
+ "format": "abc",
+ "sting": "none",
+ "bpm_q": 84,
+ "bpm_app": 96,
+ "cta": "",
+ "timer_label": "",
+ "options": [
+  "leave now",
+  "think about it all night",
+  "know your first 10 seconds"
+ ],
+ "answer": 2,
+ "end_after_payoff": true,
+ "caption": "Her hands shake before every audition 😰 What helps?\nTell me A, B or C 👇",
+ "beats": [
+  {
+   "t": "Her hands shake. It's almost her turn.",
+   "moves": [
+    "shock",
+    "crouch"
+   ],
+   "mood": "shock",
+   "fast": 1,
+   "cam": "close",
+   "sfx": [
+    [
+     0,
+     "heartbeat"
+    ]
+   ]
+  },
+  {
+   "t": "Next, please!",
+   "moves": [
+    "shock"
+   ],
+   "who": "j",
+   "mood": "shock",
+   "cam": "wide",
+   "judges": 1,
+   "sfx": [
+    [
+     0,
+     "hit"
+    ]
+   ]
+  },
+  {
+   "t": "What helps?",
+   "v": "What helps? A: leave now. B: think about it all night. C: know your first 10 seconds.",
+   "moves": [
+    "shrug",
+    "shock"
+   ],
+   "mood": "shock",
+   "cam": "mid",
+   "opts": [
+    "leave now",
+    "think about it all night",
+    "know your first 10 seconds"
+   ],
+   "optAt": 0.2
+  },
+  {
+   "t": "One of these helps most.",
+   "moves": [
+    "shrug",
+    "pointup"
+   ],
+   "cam": "close",
+   "opts": [
+    "leave now",
+    "think about it all night",
+    "know your first 10 seconds"
+   ],
+   "timer": 1,
+   "d": 3.0,
+   "sfx": [
+    [
+     0,
+     "heartbeat"
+    ]
+   ]
+  },
+  {
+   "t": "C! Know your first ten seconds.",
+   "opts": [
+    "leave now",
+    "think about it all night",
+    "know your first 10 seconds"
+   ],
+   "pick": 2,
+   "all": 1,
+   "moves": [
+    "pointup",
+    "armsup"
+   ],
+   "fast": 1,
+   "cam": "mid",
+   "sfx": [
+    [
+     0,
+     "hit"
+    ],
+    [
+     0.1,
+     "ding"
+    ]
+   ]
+  },
+  {
+   "t": "When the start feels safe, the rest gets easier.",
+   "moves": [
+    "sing",
+    "reach"
+   ],
+   "mood": "sing",
+   "mic": 1,
+   "cam": "mid"
+  },
+  {
+   "t": "She practised her opening in TraineeTrail.",
+   "moves": [
+    "pointup",
+    "heart"
+   ],
+   "cam": "mid",
+   "app": 2
+  },
+  {
+   "t": "Do your hands shake too? Tell me.",
+   "moves": [
+    "shrug",
+    "heart"
+   ],
+   "cam": "close"
+  }
+ ],
+ "hook": "Her hands shake. It's almost her turn.",
+ "question": "Next, please!",
+ "explain": "C! Know your first ten seconds.",
+ "reveal": "Do your hands shake too? Tell me."
 }

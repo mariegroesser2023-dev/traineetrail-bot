@@ -1221,7 +1221,7 @@
    "name": "43_story_open_audition.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@f9fdc410669c72f338a633faca9adbef11a25454/queue/43_story_open_audition.mp4",
    "caption": "She found an open audition. It's in two weeks. How does she prepare? Comment A, B or C \ud83c\udfa4 (animated story)\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "skipped",
    "decided": 1798804503.8875268,
    "format": "abc"
   },
@@ -1263,7 +1263,8 @@
    "decided": 1798823234.1620047,
    "format": "challenge",
    "posted": 1798823302.451676,
-   "extra": true
+   "extra": true,
+   "confirmed": true
   },
   "5e0c193fd1a97e98": {
    "name": "68_knees_up.mp4",

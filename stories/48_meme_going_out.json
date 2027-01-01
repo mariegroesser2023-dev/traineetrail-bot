@@ -1,74 +1,136 @@
 {
  "id": "48_meme_going_out",
- "sting": "none",
- "cta": "",
- "timer_label": "",
- "answer": null,
- "bpm_q": 76,
- "bpm_app": 96,
- "melody": [
-  [
-   64,
-   0.45
-  ],
-  [
-   67,
-   0.45
-  ],
-  [
-   71,
-   0.5
-  ]
- ],
- "caption": "Everyone is going out tonight. Me: practising my audition song 😅 Tag the friend who does this 👇",
- "format": "meme",
- "speak": "",
- "labels": [],
- "question": "Me:",
- "reveal": "Worth it.",
- "set": "bedroom",
- "hook": "Everyone is going out tonight.",
- "options": [],
- "style": "pop",
- "groove": "pop",
- "key": 62,
- "cam": "orbit",
  "look": {
   "top": "#ff8fab",
   "pants": "#22223b",
   "hair": "#2d2d2d"
  },
- "explain": "Practising my audition song. Again.",
- "speak_q": "And me?",
- "sm": [
+ "set": "bedroom",
+ "style": "pop",
+ "groove": "pop",
+ "key": 62,
+ "format": "meme",
+ "sting": "none",
+ "bpm_q": 84,
+ "bpm_app": 96,
+ "cta": "",
+ "timer_label": "",
+ "options": [],
+ "answer": null,
+ "end_after_payoff": true,
+ "caption": "\"I'm busy tonight\" 🎤 Send this to the friend who's always \"busy\" 👇",
+ "beats": [
   {
+   "t": "We're all going out tonight! Coming?",
    "moves": [
     "shrug",
-    "wave"
+    "sing"
    ],
-   "mood": "smile"
+   "who": "f",
+   "friend": {
+    "moves": [
+     "wave",
+     "armsup"
+    ],
+    "fast": 1
+   },
+   "sfx": [
+    [
+     0,
+     "hit"
+    ]
+   ]
   },
   {
+   "t": "Can't. I'm... busy.",
    "moves": [
-    "heart",
+    "shrug",
+    "heart"
+   ],
+   "who": "me",
+   "cam": "mid"
+  },
+  {
+   "t": "Busy with what?",
+   "moves": [
+    "shock",
     "shrug"
    ],
-   "mood": "smile"
+   "who": "f",
+   "friend": {
+    "moves": [
+     "shrug",
+     "point"
+    ],
+    "mood": "shock",
+    "fast": 1
+   },
+   "stop": 1
   },
   {
+   "t": "(nobody knows)",
    "moves": [
-    "sing",
-    "belt"
+    "belt",
+    "armsup"
    ],
+   "v": "",
+   "d": 1.9,
+   "t2": 1,
    "mood": "sing",
-   "fast": true
+   "mic": 1,
+   "fast": 1,
+   "cam": "low",
+   "sfx": [
+    [
+     0.1,
+     "sing"
+    ]
+   ]
   },
   {
+   "t": "The same chorus. Forty times.",
    "moves": [
-    "armsup",
-    "wave"
+    "belt",
+    "reach",
+    "bang"
    ],
-   "mood": "smile"
+   "fast": 1,
+   "mood": "sing",
+   "mic": 1,
+   "cam": "wide",
+   "sfx": [
+    [
+     0,
+     "whoosh"
+    ]
+   ]
+  },
+  {
+   "t": "And it was the best night ever.",
+   "moves": [
+    "heart",
+    "clap"
+   ],
+   "cam": "close",
+   "sfx": [
+    [
+     0,
+     "ding"
+    ]
+   ]
+  },
+  {
+   "t": "Send this to the friend who's always busy.",
+   "moves": [
+    "point",
+    "heart"
+   ],
+   "cam": "mid"
   }
- ]
+ ],
+ "fname": "Your friends",
+ "hook": "We're all going out tonight! Coming?",
+ "question": "Can't. I'm... busy.",
+ "explain": "Nobody saw that.",
+ "reveal": "Send this to the friend who's always busy."
 }

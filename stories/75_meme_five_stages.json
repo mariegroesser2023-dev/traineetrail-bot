@@ -1,80 +1,136 @@
 {
  "id": "75_meme_five_stages",
- "sting": "none",
- "cta": "",
- "timer_label": "",
- "answer": null,
- "bpm_q": 76,
- "bpm_app": 96,
- "melody": [
-  [
-   64,
-   0.45
-  ],
-  [
-   67,
-   0.45
-  ],
-  [
-   71,
-   0.5
-  ]
- ],
- "caption": "The 5 stages of learning a choreography 😅 Which stage are you at? Tell me below 👇",
- "format": "meme",
- "speak": "",
- "labels": [],
- "question": "Stage 1:",
- "reveal": "Stage 5: just vibe.",
- "set": "street",
- "hook": "5 stages of learning a choreography.",
- "options": [],
- "style": "pop",
- "groove": "pop",
- "key": 62,
- "cam": "orbit",
  "look": {
   "top": "#06d6a0",
   "pants": "#22223b",
   "hair": "#2d2d2d"
  },
- "explain": "This is easy. Stage 2: wait, which foot?",
- "speak_q": "Stage one.",
- "sm": [
+ "set": "studio",
+ "style": "pop",
+ "groove": "pop",
+ "key": 62,
+ "format": "meme",
+ "sting": "none",
+ "bpm_q": 84,
+ "bpm_app": 96,
+ "cta": "",
+ "timer_label": "",
+ "options": [],
+ "answer": null,
+ "end_after_payoff": true,
+ "caption": "The 5 stages of learning a dance 💃 Which stage are you in right now? 1 to 5 👇",
+ "beats": [
   {
-   "moves": [
-    "clap",
-    "point"
-   ],
-   "mood": "smile"
-  },
-  {
+   "t": "5 stages of learning a dance.",
    "moves": [
     "stepL",
-    "stepR"
+    "armsup",
+    "stepR",
+    "clap"
    ],
-   "mood": "smile"
+   "fast": 1,
+   "cam": "wide",
+   "sfx": [
+    [
+     0,
+     "hit"
+    ]
+   ]
   },
   {
+   "t": "Stage one: this is easy.",
    "moves": [
-    "shock",
+    "hips",
+    "clap"
+   ],
+   "cam": "mid",
+   "pill": "Stage 1"
+  },
+  {
+   "t": "Stage two: wait, which foot?",
+   "moves": [
+    "stepL",
+    "stepL",
+    "crouch"
+   ],
+   "mood": "shock",
+   "cam": "low",
+   "pill": "Stage 2",
+   "sfx": [
+    [
+     0,
+     "scratch"
+    ]
+   ]
+  },
+  {
+   "t": "Stage three: I hate this dance.",
+   "moves": [
+    "sit",
     "shrug"
    ],
-   "mood": "shock"
+   "who": "me",
+   "mood": "closed",
+   "cam": "close",
+   "pill": "Stage 3",
+   "stop": 1,
+   "sfx": [
+    [
+     "end",
+     "trombone"
+    ]
+   ],
+   "pad": 0.9
   },
   {
+   "t": "Stage four: one more time. At midnight.",
    "moves": [
-    "armsup",
-    "hips"
+    "stepL",
+    "clap",
+    "stepR",
+    "clap"
    ],
-   "mood": "smile"
+   "fast": 1,
+   "cam": "wide",
+   "pill": "Stage 4",
+   "sfx": [
+    [
+     0,
+     "whoosh"
+    ]
+   ]
+  },
+  {
+   "t": "Stage five: watch THIS!",
+   "moves": [
+    "stepL",
+    "armsup",
+    "stepR",
+    "clap"
+   ],
+   "who": "me",
+   "fast": 1,
+   "cam": "low",
+   "pill": "Stage 5",
+   "sfx": [
+    [
+     0,
+     "hit"
+    ]
+   ],
+   "pad": 0.9
+  },
+  {
+   "t": "Which stage are you in right now?",
+   "moves": [
+    "point",
+    "shrug"
+   ],
+   "cam": "close"
   }
  ],
- "sfx": [
-  [
-   1,
-   0,
-   "whoosh"
-  ]
- ]
+ "hook": "5 stages of learning a dance.",
+ "question": "Stage one: this is easy.",
+ "explain": "Stage three: I hate this dance.",
+ "reveal": "Which stage are you in right now?"
 }

@@ -1,49 +1,114 @@
 {
  "id": "14_no_teacher",
- "sting": "none",
- "cta": "",
- "timer_label": "",
- "answer": null,
- "bpm_q": 76,
- "bpm_app": 96,
- "melody": [
-  [
-   64,
-   0.45
-  ],
-  [
-   67,
-   0.45
-  ],
-  [
-   71,
-   0.5
-  ]
- ],
- "caption": "No teacher nearby? TraineeTrail is made for you 🎤 Coming soon, follow!",
- "format": "callout",
- "speak": "",
- "labels": [
-  "•",
-  "•",
-  "•"
- ],
- "question": "This is for you if you:",
- "reveal": "TraineeTrail is made for you.",
- "set": "street",
- "hook": "No teacher nearby?",
- "options": [
-  "practise alone at home",
-  "have no coach",
-  "want a clear plan"
- ],
- "style": "rap",
- "groove": "rap",
- "key": 62,
- "cam": "low",
  "look": {
   "top": "#06d6a0",
   "pants": "#22223b",
   "hair": "#111111"
- }
+ },
+ "set": "bedroom",
+ "style": "rap",
+ "groove": "rap",
+ "key": 62,
+ "format": "callout",
+ "sting": "none",
+ "bpm_q": 84,
+ "bpm_app": 96,
+ "cta": "",
+ "timer_label": "",
+ "options": [],
+ "answer": null,
+ "end_after_payoff": true,
+ "caption": "No teacher nearby? This is how you can start at home 🎤",
+ "beats": [
+  {
+   "t": "No teacher. No studio. No problem?",
+   "moves": [
+    "shrug",
+    "point"
+   ],
+   "fast": 1,
+   "cam": "mid",
+   "sfx": [
+    [
+     0,
+     "hit"
+    ]
+   ]
+  },
+  {
+   "t": "Where do I even start?",
+   "moves": [
+    "shock",
+    "shrug"
+   ],
+   "who": "me",
+   "mood": "shock",
+   "cam": "close"
+  },
+  {
+   "t": "You don't need five hours.",
+   "moves": [
+    "shrug",
+    "hips"
+   ],
+   "cam": "wide"
+  },
+  {
+   "t": "You need ten minutes, and an order.",
+   "moves": [
+    "pointup",
+    "clap"
+   ],
+   "fast": 1,
+   "cam": "low",
+   "sfx": [
+    [
+     0,
+     "ding"
+    ]
+   ]
+  },
+  {
+   "t": "Warm up. One small skill. Film it.",
+   "moves": [
+    "sing",
+    "stepL",
+    "armsup"
+   ],
+   "cam": "mid",
+   "list": [
+    "warm up",
+    "one small skill",
+    "film it once"
+   ]
+  },
+  {
+   "t": "Tomorrow you watch it, and fix one thing.",
+   "moves": [
+    "point",
+    "heart"
+   ],
+   "cam": "close"
+  },
+  {
+   "t": "TraineeTrail makes that weekly plan for you.",
+   "moves": [
+    "heart",
+    "clap"
+   ],
+   "app": 0
+  },
+  {
+   "t": "What are you training this week?",
+   "moves": [
+    "point",
+    "shrug"
+   ],
+   "cam": "wide"
+  }
+ ],
+ "hook": "No teacher. No studio. No problem?",
+ "question": "Where do I even start?",
+ "explain": "Warm up. One small skill. Film it.",
+ "reveal": "What are you training this week?"
 }

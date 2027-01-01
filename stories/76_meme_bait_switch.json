@@ -1,81 +1,139 @@
 {
  "id": "76_meme_bait_switch",
- "sting": "none",
- "cta": "",
- "timer_label": "",
- "answer": null,
- "bpm_q": 76,
- "bpm_app": 96,
- "melody": [
-  [
-   64,
-   0.45
-  ],
-  [
-   67,
-   0.45
-  ],
-  [
-   71,
-   0.5
-  ]
- ],
- "caption": "She looks like a pro... until the beat drops 😂 Tag a friend who danced like this in their first class 👇",
- "format": "meme",
- "speak": "",
- "labels": [],
- "question": "Then the beat drops.",
- "reveal": "Every dancer, first class.",
- "set": "street",
- "hook": "She looks like a pro.",
- "options": [],
- "style": "pop",
- "groove": "pop",
- "key": 62,
- "cam": "orbit",
  "look": {
   "top": "#06d6a0",
   "pants": "#22223b",
   "hair": "#2d2d2d"
  },
- "explain": "Left foot. Right foot. The same foot.",
- "speak_q": "Then the beat drops.",
- "sm": [
+ "set": "studio",
+ "style": "pop",
+ "groove": "pop",
+ "key": 62,
+ "format": "meme",
+ "sting": "none",
+ "bpm_q": 84,
+ "bpm_app": 96,
+ "cta": "",
+ "timer_label": "",
+ "options": [],
+ "answer": null,
+ "end_after_payoff": true,
+ "caption": "She looks like a pro... until the beat drops 😂 Who would you take to a first class? 👇",
+ "beats": [
   {
+   "t": "Look at her. She's a pro.",
    "moves": [
-    "point",
-    "armsup"
+    "wide",
+    "hips"
    ],
-   "mood": "smile"
+   "mood": "closed",
+   "cam": "low",
+   "set": "stage",
+   "sfx": [
+    [
+     0,
+     "hit"
+    ]
+   ]
   },
   {
+   "t": "The walk. The pose. The look.",
    "moves": [
     "hips",
-    "stepL"
+    "pointup",
+    "wide"
    ],
-   "mood": "smile"
+   "fast": 1,
+   "mood": "closed",
+   "cam": "close",
+   "set": "stage"
   },
   {
+   "t": "Then the beat drops...",
    "moves": [
-    "stepL",
-    "stepL"
+    "pointup"
    ],
-   "mood": "shock",
-   "fast": true
+   "mood": "closed",
+   "cam": "mid",
+   "set": "stage",
+   "stop": 1,
+   "sfx": [
+    [
+     0,
+     "riser"
+    ]
+   ]
   },
   {
+   "t": "Left foot! Left foot! Other left!",
+   "moves": [
+    "crouch",
+    "stepL",
+    "shock",
+    "stepL"
+   ],
+   "fast": 1,
+   "mood": "shock",
+   "cam": "wide",
+   "set": "stage",
+   "sfx": [
+    [
+     0,
+     "scratch"
+    ]
+   ]
+  },
+  {
+   "t": "It's my first class!",
    "moves": [
     "shrug",
     "heart"
    ],
-   "mood": "smile"
+   "who": "me",
+   "cam": "close",
+   "stop": 1
+  },
+  {
+   "t": "Same. I've been lost since minute one.",
+   "moves": [
+    "heart",
+    "clap"
+   ],
+   "who": "f",
+   "friend": {
+    "moves": [
+     "shrug",
+     "heart"
+    ],
+    "fast": 1
+   }
+  },
+  {
+   "t": "Who would you take to a first class?",
+   "moves": [
+    "stepL",
+    "armsup",
+    "stepR",
+    "clap"
+   ],
+   "fast": 1,
+   "friend": {
+    "moves": [
+     "stepR",
+     "armsup",
+     "stepL",
+     "clap"
+    ],
+    "fast": 1
+   }
   }
  ],
- "sfx": [
-  [
-   2,
-   0,
-   "scratch"
-  ]
- ]
+ "fname": "Her friend",
+ "hook": "Look at her. She's a pro.",
+ "question": "The walk. The pose. The look.",
+ "explain": "Left foot! Left foot! Other left!",
+ "reveal": "Who would you take to a first class?",
+ "friend": {
+  "top": "#ff9f1c"
+ }
 }

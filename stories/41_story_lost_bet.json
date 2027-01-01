@@ -1,43 +1,162 @@
 {
  "id": "41_story_lost_bet",
- "sting": "oops",
- "bpm_q": 76,
- "bpm_app": 96,
- "melody": [
-  [
-   64,
-   0.45
-  ],
-  [
-   67,
-   0.45
-  ],
-  [
-   71,
-   0.5
-  ]
- ],
- "cta": "Comment A, B or C!",
- "timer_label": "comment A, B or C",
- "answer": 2,
- "format": "abc",
- "set": "stage",
- "hook": "She lost a bet. Now she has to audition.",
- "question": "What should she do?",
- "options": [
-  "run away",
-  "wing it on the day",
-  "make a plan"
- ],
- "reveal": "C. She opened TraineeTrail and made a weekly plan.",
- "style": "pop",
- "groove": "pop",
- "key": 62,
- "cam": "low",
  "look": {
   "top": "#7209b7",
   "pants": "#22223b",
   "hair": "#2d2d2d"
  },
- "caption": "She lost a bet. Now she has to audition. What should she do? Comment A, B or C 🎤 (animated story)"
+ "set": "bedroom",
+ "style": "pop",
+ "groove": "pop",
+ "key": 62,
+ "format": "abc",
+ "sting": "none",
+ "bpm_q": 84,
+ "bpm_app": 96,
+ "cta": "",
+ "timer_label": "",
+ "options": [
+  "run away",
+  "wing it on the day",
+  "make a plan"
+ ],
+ "answer": 2,
+ "end_after_payoff": true,
+ "caption": "She lost a bet. Now she has to audition 😅 What should she do?\nTell me A, B or C 👇",
+ "beats": [
+  {
+   "t": "She lost a bet. Now she has to audition.",
+   "moves": [
+    "shock",
+    "shrug"
+   ],
+   "mood": "shock",
+   "fast": 1,
+   "cam": "mid",
+   "sfx": [
+    [
+     0,
+     "hit"
+    ]
+   ]
+  },
+  {
+   "t": "You said you'd do it! Two weeks!",
+   "moves": [
+    "shock",
+    "crouch"
+   ],
+   "who": "f",
+   "mood": "shock",
+   "friend": {
+    "moves": [
+     "point",
+     "clap"
+    ],
+    "fast": 1
+   }
+  },
+  {
+   "t": "What should she do?",
+   "v": "What should she do? A: run away. B: wing it on the day. C: make a plan.",
+   "moves": [
+    "shrug",
+    "shock"
+   ],
+   "mood": "shock",
+   "cam": "mid",
+   "opts": [
+    "run away",
+    "wing it on the day",
+    "make a plan"
+   ],
+   "optAt": 0.2
+  },
+  {
+   "t": "Only one of these works.",
+   "moves": [
+    "shrug",
+    "pointup"
+   ],
+   "cam": "close",
+   "opts": [
+    "run away",
+    "wing it on the day",
+    "make a plan"
+   ],
+   "timer": 1,
+   "d": 3.0,
+   "sfx": [
+    [
+     0,
+     "heartbeat"
+    ]
+   ]
+  },
+  {
+   "t": "C! She makes a plan.",
+   "opts": [
+    "run away",
+    "wing it on the day",
+    "make a plan"
+   ],
+   "pick": 2,
+   "all": 1,
+   "moves": [
+    "pointup",
+    "armsup"
+   ],
+   "fast": 1,
+   "cam": "mid",
+   "sfx": [
+    [
+     0,
+     "hit"
+    ],
+    [
+     0.1,
+     "ding"
+    ]
+   ]
+  },
+  {
+   "t": "One small task a day. In TraineeTrail.",
+   "moves": [
+    "pointup",
+    "heart"
+   ],
+   "cam": "mid",
+   "app": 0
+  },
+  {
+   "t": "Wait... you're actually doing it?",
+   "moves": [
+    "stepL",
+    "armsup"
+   ],
+   "who": "f",
+   "friend": {
+    "moves": [
+     "shock",
+     "shrug"
+    ],
+    "mood": "shock",
+    "fast": 1
+   }
+  },
+  {
+   "t": "Would you keep the bet? Yes or no?",
+   "moves": [
+    "point",
+    "shrug"
+   ],
+   "cam": "close"
+  }
+ ],
+ "me": "She",
+ "fname": "Her friend",
+ "hook": "She lost a bet. Now she has to audition.",
+ "question": "You said you'd do it! Two weeks!",
+ "explain": "C! She makes a plan.",
+ "reveal": "Would you keep the bet? Yes or no?"
 }

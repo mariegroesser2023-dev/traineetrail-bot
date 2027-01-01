@@ -1,43 +1,180 @@
 {
  "id": "42_story_dare",
- "sting": "oops",
- "bpm_q": 76,
- "bpm_app": 96,
- "melody": [
-  [
-   64,
-   0.45
-  ],
-  [
-   67,
-   0.45
-  ],
-  [
-   71,
-   0.5
-  ]
- ],
- "cta": "Comment A, B or C!",
- "timer_label": "comment A, B or C",
- "answer": 0,
- "format": "abc",
- "set": "studio",
- "hook": "Her friend dared her to sing in front of everyone.",
- "question": "What does she do?",
- "options": [
-  "warm up first",
-  "pretend it was a joke",
-  "sing without warming up"
- ],
- "reveal": "A. She did a warm-up from her TraineeTrail plan first.",
- "style": "pop",
- "groove": "pop",
- "key": 62,
- "cam": "orbit",
  "look": {
   "top": "#f72585",
   "pants": "#1d3557",
   "hair": "#3a2410"
  },
- "caption": "Her friend dared her to sing in front of everyone. What does she do? Comment A, B or C 🎤 (animated story)"
+ "set": "studio",
+ "style": "pop",
+ "groove": "pop",
+ "key": 62,
+ "format": "abc",
+ "sting": "none",
+ "bpm_q": 84,
+ "bpm_app": 96,
+ "cta": "",
+ "timer_label": "",
+ "options": [
+  "warm up first",
+  "pretend it was a joke",
+  "just scream the song"
+ ],
+ "answer": 0,
+ "end_after_payoff": true,
+ "caption": "Her friend dared her to sing in front of everyone 😳\nTell me A, B or C 👇",
+ "beats": [
+  {
+   "t": "I dare you to sing. In front of everyone.",
+   "moves": [
+    "shock",
+    "shrug"
+   ],
+   "who": "f",
+   "mood": "shock",
+   "friend": {
+    "moves": [
+     "point",
+     "clap"
+    ],
+    "fast": 1
+   },
+   "sfx": [
+    [
+     0,
+     "hit"
+    ]
+   ]
+  },
+  {
+   "t": "Right now? Without a warm-up?",
+   "moves": [
+    "shock",
+    "crouch"
+   ],
+   "who": "me",
+   "mood": "shock",
+   "cam": "close"
+  },
+  {
+   "t": "What does she do?",
+   "v": "What does she do? A: warm up first. B: pretend it was a joke. C: just scream the song.",
+   "moves": [
+    "shrug",
+    "shock"
+   ],
+   "mood": "shock",
+   "cam": "mid",
+   "opts": [
+    "warm up first",
+    "pretend it was a joke",
+    "just scream the song"
+   ],
+   "optAt": 0.2
+  },
+  {
+   "t": "One of these saves her voice.",
+   "moves": [
+    "shrug",
+    "pointup"
+   ],
+   "cam": "close",
+   "opts": [
+    "warm up first",
+    "pretend it was a joke",
+    "just scream the song"
+   ],
+   "timer": 1,
+   "d": 3.0,
+   "sfx": [
+    [
+     0,
+     "heartbeat"
+    ]
+   ]
+  },
+  {
+   "t": "A! Warm up first.",
+   "opts": [
+    "warm up first",
+    "pretend it was a joke",
+    "just scream the song"
+   ],
+   "pick": 0,
+   "all": 1,
+   "moves": [
+    "pointup",
+    "armsup"
+   ],
+   "fast": 1,
+   "cam": "mid",
+   "sfx": [
+    [
+     0,
+     "hit"
+    ],
+    [
+     0.1,
+     "ding"
+    ]
+   ]
+  },
+  {
+   "t": "One minute of humming is a start.",
+   "moves": [
+    "sing",
+    "heart"
+   ],
+   "mood": "closed",
+   "cam": "mid",
+   "sfx": [
+    [
+     0.1,
+     "mimi"
+    ]
+   ]
+  },
+  {
+   "t": "Then she sings it.",
+   "moves": [
+    "belt",
+    "reach"
+   ],
+   "mood": "sing",
+   "mic": 1,
+   "friend": {
+    "moves": [
+     "clap",
+     "armsup"
+    ],
+    "fast": 1
+   },
+   "sfx": [
+    [
+     0.1,
+     "sing"
+    ],
+    [
+     0.6,
+     "clap"
+    ]
+   ],
+   "d": 1.8
+  },
+  {
+   "t": "Warm-ups are in TraineeTrail. Who would you dare?",
+   "moves": [
+    "point",
+    "heart"
+   ],
+   "pill": "TraineeTrail · coming soon",
+   "cam": "wide"
+  }
+ ],
+ "me": "She",
+ "fname": "Her friend",
+ "hook": "I dare you to sing. In front of everyone.",
+ "question": "Right now? Without a warm-up?",
+ "explain": "A! Warm up first.",
+ "reveal": "Warm-ups are in TraineeTrail. Who would you dare?"
 }

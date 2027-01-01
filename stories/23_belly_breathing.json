@@ -1,53 +1,109 @@
 {
  "id": "23_belly_breathing",
- "sting": "none",
- "bpm_q": 76,
- "bpm_app": 96,
- "melody": [
-  [
-   64,
-   0.45
-  ],
-  [
-   67,
-   0.45
-  ],
-  [
-   71,
-   0.5
-  ]
- ],
- "cta": "",
- "timer_label": "",
- "answer": null,
- "format": "tip",
- "set": "bedroom",
- "hook": "Singing from your chest? Stop.",
- "tag0": {
-  "text": "DON'T breathe high",
-  "color": "#ff4f6a"
- },
- "question": "Do this instead.",
- "options": [
-  "put a hand on your belly",
-  "breathe in for four counts",
-  "sing out slowly"
- ],
- "speak": "Step {L}.",
- "labels": [
-  "1",
-  "2",
-  "3"
- ],
- "reveal": "Low breath. Strong voice.",
- "style": "chill",
- "groove": "chill",
- "key": 52,
- "cam": "sway",
  "look": {
   "top": "#8ecae6",
   "pants": "#023047",
   "hair": "#e5989b"
  },
- "caption": "Don't breathe from your chest when you sing. Do this instead 🎤"
+ "set": "bedroom",
+ "style": "chill",
+ "groove": "chill",
+ "key": 52,
+ "format": "tip",
+ "sting": "none",
+ "bpm_q": 84,
+ "bpm_app": 96,
+ "cta": "",
+ "timer_label": "",
+ "options": [],
+ "answer": null,
+ "end_after_payoff": true,
+ "caption": "Breathing test for singers: what moves first, your belly or your shoulders? 🎤",
+ "beats": [
+  {
+   "t": "Put your hand on your belly. Now breathe in.",
+   "moves": [
+    "sing",
+    "shrug"
+   ],
+   "mood": "closed",
+   "cam": "mid",
+   "sfx": [
+    [
+     0,
+     "hit"
+    ]
+   ]
+  },
+  {
+   "t": "Did your shoulders go up?",
+   "moves": [
+    "shrug",
+    "shock"
+   ],
+   "mood": "shock",
+   "fast": 1,
+   "cam": "close"
+  },
+  {
+   "t": "Then you breathe high. And you run out of air.",
+   "moves": [
+    "shock",
+    "crouch"
+   ],
+   "mood": "shock",
+   "cam": "wide"
+  },
+  {
+   "t": "Try again. Push the hand out. Shoulders stay down.",
+   "moves": [
+    "sing",
+    "heart"
+   ],
+   "mood": "closed",
+   "cam": "mid",
+   "list": [
+    "hand moves out",
+    "shoulders stay down",
+    "breathe out slowly"
+   ]
+  },
+  {
+   "t": "Now sing one long line.",
+   "moves": [
+    "belt",
+    "reach"
+   ],
+   "mood": "sing",
+   "mic": 1,
+   "cam": "low",
+   "sfx": [
+    [
+     0.1,
+     "sing"
+    ]
+   ],
+   "d": 1.9
+  },
+  {
+   "t": "TraineeTrail puts warm-ups into your weekly plan.",
+   "moves": [
+    "heart",
+    "clap"
+   ],
+   "app": 0
+  },
+  {
+   "t": "Hand or shoulders: what moved first?",
+   "moves": [
+    "point",
+    "shrug"
+   ],
+   "cam": "close"
+  }
+ ],
+ "hook": "Put your hand on your belly. Now breathe in.",
+ "question": "Did your shoulders go up?",
+ "explain": "Try again. Push the hand out. Shoulders stay down.",
+ "reveal": "Hand or shoulders: what moved first?"
 }

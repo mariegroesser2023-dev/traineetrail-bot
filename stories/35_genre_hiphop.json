@@ -1,54 +1,110 @@
 {
  "id": "35_genre_hiphop",
- "sting": "none",
- "bpm_q": 76,
- "bpm_app": 96,
- "melody": [
-  [
-   64,
-   0.45
-  ],
-  [
-   67,
-   0.45
-  ],
-  [
-   71,
-   0.5
-  ]
- ],
- "cta": "",
- "timer_label": "",
- "answer": null,
- "format": "learn",
- "options": [],
- "labels": [],
- "tag2": {
-  "text": "💡 Why",
-  "color": "#ffd166"
- },
- "tag3": {
-  "text": "🎯 Try this",
-  "color": "#3ee67a"
- },
- "set": "street",
- "hook": "Want better rap flow? Start here.",
- "tag0": {
-  "text": "🎵 GENRE",
-  "color": "#4fc3ff"
- },
- "question": "Rhythm first. The beat is your boss.",
- "explain": "Rappers choose where every word lands on the beat. Flow means your words ride the rhythm.",
- "reveal": "Do this today: pick one word. Say it on beat 1 and beat 3. Repeat four times.",
- "pitch_line": "TraineeTrail has a genre of the week to explore. Coming soon.",
- "style": "rap",
- "groove": "rap",
- "key": 62,
- "cam": "low",
  "look": {
   "top": "#06d6a0",
   "pants": "#22223b",
   "hair": "#111111"
  },
- "caption": "Genre of the week: hip hop. Flow means riding the beat 🎤"
+ "set": "street",
+ "style": "rap",
+ "groove": "rap",
+ "key": 62,
+ "format": "learn",
+ "sting": "none",
+ "bpm_q": 84,
+ "bpm_app": 96,
+ "cta": "",
+ "timer_label": "",
+ "options": [],
+ "answer": null,
+ "end_after_payoff": true,
+ "caption": "Flow is not speed. Try this with one word 🎤",
+ "beats": [
+  {
+   "t": "You rap too fast. And nobody feels it.",
+   "moves": [
+    "bang",
+    "chop"
+   ],
+   "fast": 1,
+   "cam": "mid",
+   "sfx": [
+    [
+     0,
+     "hit"
+    ]
+   ]
+  },
+  {
+   "t": "Flow is not speed.",
+   "moves": [
+    "shrug"
+   ],
+   "cam": "close",
+   "stop": 1,
+   "sfx": [
+    [
+     0,
+     "scratch"
+    ]
+   ],
+   "pad": 0.3
+  },
+  {
+   "t": "Flow is where your words land on the beat.",
+   "moves": [
+    "chop",
+    "point"
+   ],
+   "cam": "low"
+  },
+  {
+   "t": "Try it: clap four counts.",
+   "moves": [
+    "clap"
+   ],
+   "fast": 1,
+   "cam": "wide",
+   "pill": "1 · 2 · 3 · 4"
+  },
+  {
+   "t": "Now say one word. Only on one and three.",
+   "moves": [
+    "clap",
+    "bang"
+   ],
+   "fast": 1,
+   "cam": "mid",
+   "pill": "YO · 2 · YO · 4"
+  },
+  {
+   "t": "Feel that? That's flow.",
+   "moves": [
+    "bang",
+    "point",
+    "hips"
+   ],
+   "fast": 1,
+   "cam": "low",
+   "sfx": [
+    [
+     0,
+     "ding"
+    ]
+   ]
+  },
+  {
+   "t": "TraineeTrail has rap flow practice. What's your word?",
+   "moves": [
+    "point",
+    "chop"
+   ],
+   "cam": "close",
+   "pill": "TraineeTrail · coming soon"
+  }
+ ],
+ "hook": "You rap too fast. And nobody feels it.",
+ "question": "Flow is not speed.",
+ "explain": "Try it: clap four counts.",
+ "reveal": "TraineeTrail has rap flow practice. What's your word?"
 }

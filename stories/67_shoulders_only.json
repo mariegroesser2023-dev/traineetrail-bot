@@ -47,7 +47,7 @@
  },
  "caption": "Shoulders only, 10 seconds. Keep your head still! Did you make it? Tell me below 👇 TraineeTrail is coming soon.",
  "shoulders": true,
- "pattern": "LRLRBLRB",
+ "pattern": "LRRBLBRL",
  "end_after_payoff": true,
  "logo_flash": true,
  "tempo": 84

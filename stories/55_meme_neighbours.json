@@ -1,73 +1,175 @@
 {
  "id": "55_meme_neighbours",
- "sting": "none",
- "cta": "",
- "timer_label": "",
- "answer": null,
- "bpm_q": 76,
- "bpm_app": 96,
- "melody": [
-  [
-   64,
-   0.45
-  ],
-  [
-   67,
-   0.45
-  ],
-  [
-   71,
-   0.5
-  ]
- ],
- "caption": "Your neighbours when you rehearse the same line ten times 😂 Tag the friend who does this 👇",
- "format": "meme",
- "speak": "",
- "labels": [],
- "question": "Them:",
- "reveal": "Keep going. They'll be fine.",
- "set": "studio",
- "hook": "Your neighbours when you rehearse the same line ten times:",
- "options": [],
- "style": "pop",
- "groove": "pop",
- "key": 62,
- "cam": "orbit",
  "look": {
   "top": "#7209b7",
   "pants": "#22223b",
   "hair": "#2d2d2d"
  },
- "explain": "Please, not again.",
- "speak_q": "Them?",
- "sm": [
+ "set": "bedroom",
+ "style": "pop",
+ "groove": "pop",
+ "key": 62,
+ "format": "meme",
+ "sting": "none",
+ "bpm_q": 84,
+ "bpm_app": 96,
+ "cta": "",
+ "timer_label": "",
+ "options": [],
+ "answer": null,
+ "end_after_payoff": true,
+ "caption": "Your neighbours on day five 😩 Which line do they already know by heart? 👇",
+ "beats": [
   {
+   "t": "Day one. Your neighbours love it.",
    "moves": [
-    "sing",
-    "belt"
+    "belt",
+    "reach"
    ],
-   "mood": "sing"
+   "mood": "sing",
+   "mic": 1,
+   "friend": {
+    "moves": [
+     "clap",
+     "heart"
+    ],
+    "fast": 1
+   },
+   "sfx": [
+    [
+     0.1,
+     "sing"
+    ]
+   ]
   },
   {
+   "t": "Day two. Same line.",
    "moves": [
-    "shock",
+    "belt",
+    "reach"
+   ],
+   "mood": "sing",
+   "mic": 1,
+   "friend": {
+    "moves": [
+     "shrug",
+     "hips"
+    ],
+    "fast": 1
+   },
+   "sfx": [
+    [
+     0,
+     "whoosh"
+    ]
+   ]
+  },
+  {
+   "t": "Day five. Same. Line.",
+   "moves": [
+    "belt",
+    "reach"
+   ],
+   "mood": "sing",
+   "mic": 1,
+   "friend": {
+    "moves": [
+     "crouch",
+     "shock"
+    ],
+    "mood": "shock",
+    "fast": 1
+   },
+   "sfx": [
+    [
+     0,
+     "hit"
+    ]
+   ]
+  },
+  {
+   "t": "Knock knock. Please. Not. Again.",
+   "moves": [
     "shock"
    ],
-   "mood": "shock"
+   "who": "f",
+   "mood": "shock",
+   "friend": {
+    "moves": [
+     "point",
+     "shrug"
+    ],
+    "mood": "shock",
+    "fast": 1
+   },
+   "stop": 1,
+   "sfx": [
+    [
+     0,
+     "scratch"
+    ]
+   ]
   },
   {
-   "moves": [
-    "shrug",
-    "shock"
-   ],
-   "mood": "shock"
-  },
-  {
+   "t": "Okay, sorry! I'll stop.",
    "moves": [
     "bow",
-    "wave"
+    "shrug"
    ],
-   "mood": "smile"
+   "who": "me",
+   "cam": "close"
+  },
+  {
+   "t": "Next morning, through the wall:",
+   "moves": [
+    "shock",
+    "pointup"
+   ],
+   "mood": "shock",
+   "cam": "close",
+   "sfx": [
+    [
+     0,
+     "whoosh"
+    ]
+   ]
+  },
+  {
+   "t": "They're singing it!",
+   "moves": [
+    "shock",
+    "clap"
+   ],
+   "v": "They're singing it!",
+   "mood": "shock",
+   "friend": {
+    "moves": [
+     "belt",
+     "armsup"
+    ],
+    "mood": "sing",
+    "fast": 1
+   },
+   "sfx": [
+    [
+     0.1,
+     "sing"
+    ]
+   ],
+   "d": 1.9
+  },
+  {
+   "t": "Which line do your neighbours know by heart?",
+   "moves": [
+    "point",
+    "heart"
+   ],
+   "cam": "close"
   }
- ]
+ ],
+ "fname": "Your neighbour",
+ "hook": "Day one. Your neighbours love it.",
+ "question": "Day two. Same line.",
+ "explain": "Okay, sorry! I'll stop.",
+ "reveal": "Which line do your neighbours know by heart?"
 }

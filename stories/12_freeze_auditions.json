@@ -1,49 +1,117 @@
 {
  "id": "12_freeze_auditions",
- "sting": "none",
- "cta": "",
- "timer_label": "",
- "answer": null,
- "bpm_q": 76,
- "bpm_app": 96,
- "melody": [
-  [
-   64,
-   0.45
-  ],
-  [
-   67,
-   0.45
-  ],
-  [
-   71,
-   0.5
-  ]
- ],
- "caption": "Freeze at auditions? TraineeTrail gives you a weekly plan, video feedback and audition prep 🎤 Coming soon, follow!",
- "format": "callout",
- "speak": "",
- "labels": [
-  "•",
-  "•",
-  "•"
- ],
- "question": "This is for you if you:",
- "reveal": "TraineeTrail: a plan, video feedback and audition prep. Coming soon.",
- "set": "bedroom",
- "hook": "Do you freeze at auditions?",
- "options": [
-  "freeze when people watch",
-  "never get real feedback",
-  "don't know what to practise"
- ],
- "style": "chill",
- "groove": "chill",
- "key": 52,
- "cam": "sway",
  "look": {
   "top": "#ff8fab",
   "pants": "#3d2c6b",
   "hair": "#2b1b17"
- }
+ },
+ "set": "stage",
+ "style": "chill",
+ "groove": "chill",
+ "key": 52,
+ "format": "callout",
+ "sting": "none",
+ "bpm_q": 84,
+ "bpm_app": 96,
+ "cta": "",
+ "timer_label": "",
+ "options": [],
+ "answer": null,
+ "end_after_payoff": true,
+ "caption": "Do you freeze at auditions? Practise the first 10 seconds, not only the song 🎤",
+ "beats": [
+  {
+   "t": "Your turn. And your body just... stops.",
+   "moves": [
+    "shock"
+   ],
+   "mood": "shock",
+   "cam": "close",
+   "stop": 1,
+   "sfx": [
+    [
+     0,
+     "heartbeat"
+    ]
+   ]
+  },
+  {
+   "t": "Hello? Are you going to sing?",
+   "moves": [
+    "shock",
+    "crouch"
+   ],
+   "who": "j",
+   "mood": "shock",
+   "cam": "wide",
+   "judges": 1
+  },
+  {
+   "t": "Most people only practise the song.",
+   "moves": [
+    "sing",
+    "reach"
+   ],
+   "mood": "sing",
+   "mic": 1,
+   "cam": "mid"
+  },
+  {
+   "t": "But they never practise the start!",
+   "moves": [
+    "point",
+    "shrug"
+   ],
+   "fast": 1,
+   "cam": "low",
+   "sfx": [
+    [
+     0,
+     "hit"
+    ]
+   ]
+  },
+  {
+   "t": "So do this: walk in. Say your name. First line.",
+   "moves": [
+    "pointup",
+    "clap"
+   ],
+   "cam": "mid",
+   "list": [
+    "walk in",
+    "say your name",
+    "sing line one"
+   ]
+  },
+  {
+   "t": "Five times today. Only the start.",
+   "moves": [
+    "clap",
+    "armsup"
+   ],
+   "fast": 1,
+   "cam": "wide"
+  },
+  {
+   "t": "Audition prep like this is in TraineeTrail.",
+   "moves": [
+    "heart",
+    "point"
+   ],
+   "app": 2
+  },
+  {
+   "t": "Do you freeze too? Tell me.",
+   "moves": [
+    "shrug",
+    "heart"
+   ],
+   "cam": "close"
+  }
+ ],
+ "hook": "Your turn. And your body just... stops.",
+ "question": "Hello? Are you going to sing?",
+ "explain": "So do this: walk in. Say your name. First line.",
+ "reveal": "Do you freeze too? Tell me."
 }

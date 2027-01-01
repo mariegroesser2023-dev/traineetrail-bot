@@ -1,57 +1,127 @@
 {
  "id": "24_louder_is_better",
- "sting": "none",
- "bpm_q": 76,
- "bpm_app": 96,
- "melody": [
-  [
-   64,
-   0.45
-  ],
-  [
-   67,
-   0.45
-  ],
-  [
-   71,
-   0.5
-  ]
- ],
- "cta": "",
- "timer_label": "",
- "answer": null,
- "format": "myth",
- "set": "street",
- "hook": "Louder means better singing? Nope.",
- "tag0": {
-  "text": "MYTH ❌",
-  "color": "#ff4f6a"
- },
- "question": "Fact: control beats volume.",
- "tag1": {
-  "text": "FACT ✅",
-  "color": "#3ee67a"
- },
- "options": [],
- "labels": [],
- "reveal": "Try this today: sing your chorus at half volume, and keep the pitch clean.",
- "style": "pop",
- "groove": "pop",
- "key": 60,
- "cam": "low",
  "look": {
   "top": "#ff6b6b",
   "pants": "#2b2d42",
   "hair": "#3b2a20"
  },
- "caption": "Myth: louder is better. Fact: control matters more 🎤",
- "explain": "Shouting tires your voice and hurts your pitch. A steady, relaxed sound carries further.",
- "tag2": {
-  "text": "💡 Why",
-  "color": "#ffd166"
- },
- "tag3": {
-  "text": "🎯 Try this",
-  "color": "#3ee67a"
- }
+ "set": "studio",
+ "style": "pop",
+ "groove": "pop",
+ "key": 60,
+ "format": "myth",
+ "sting": "none",
+ "bpm_q": 84,
+ "bpm_app": 96,
+ "cta": "",
+ "timer_label": "",
+ "options": [],
+ "answer": null,
+ "end_after_payoff": true,
+ "caption": "Myth: louder is better. Test it: sing your chorus at half volume 🎤",
+ "beats": [
+  {
+   "t": "Sing louder! LOUDER!",
+   "moves": [
+    "belt",
+    "armsup"
+   ],
+   "who": "f",
+   "mood": "sing",
+   "mic": 1,
+   "friend": {
+    "moves": [
+     "armsup",
+     "point"
+    ],
+    "fast": 1
+   },
+   "sfx": [
+    [
+     0,
+     "hit"
+    ]
+   ]
+  },
+  {
+   "t": "Louder means better. Right? Nope.",
+   "moves": [
+    "shock",
+    "shrug"
+   ],
+   "mood": "shock",
+   "cam": "close",
+   "sfx": [
+    [
+     "end",
+     "scratch"
+    ]
+   ]
+  },
+  {
+   "t": "Shouting makes your voice tired.",
+   "moves": [
+    "crouch",
+    "shock"
+   ],
+   "mood": "shock",
+   "cam": "mid"
+  },
+  {
+   "t": "And it gets harder to hit the note.",
+   "moves": [
+    "belt",
+    "reach"
+   ],
+   "v": "And it gets harder to hit the note.",
+   "mood": "sing",
+   "mic": 1,
+   "cam": "low"
+  },
+  {
+   "t": "Test it: sing your chorus at half volume.",
+   "moves": [
+    "sing",
+    "heart"
+   ],
+   "mood": "sing",
+   "mic": 1,
+   "cam": "mid",
+   "pill": "half volume",
+   "sfx": [
+    [
+     0.2,
+     "sing"
+    ]
+   ]
+  },
+  {
+   "t": "Still clean? That's control.",
+   "moves": [
+    "pointup",
+    "heart"
+   ],
+   "cam": "wide",
+   "sfx": [
+    [
+     0,
+     "ding"
+    ]
+   ]
+  },
+  {
+   "t": "Train your voice with TraineeTrail. Loud or quiet: what's harder?",
+   "moves": [
+    "shrug",
+    "point"
+   ],
+   "cam": "close",
+   "pill": "TraineeTrail · coming soon"
+  }
+ ],
+ "fname": "Your friend",
+ "hook": "Sing louder! LOUDER!",
+ "question": "Louder means better. Right? Nope.",
+ "explain": "And it gets harder to hit the note.",
+ "reveal": "Train your voice with TraineeTrail. Loud or quiet: what's harder?"
 }

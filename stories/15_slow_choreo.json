@@ -1,53 +1,116 @@
 {
  "id": "15_slow_choreo",
- "sting": "none",
- "cta": "",
- "timer_label": "",
- "answer": null,
- "bpm_q": 76,
- "bpm_app": 96,
- "melody": [
-  [
-   64,
-   0.45
-  ],
-  [
-   67,
-   0.45
-  ],
-  [
-   71,
-   0.5
-  ]
- ],
- "caption": "Don't learn choreo at full speed. Do this instead 🎤",
- "format": "tip",
- "set": "studio",
- "hook": "Learning choreo too fast? Slow down.",
- "tag0": {
-  "text": "DON'T start at full speed",
-  "color": "#ff4f6a"
- },
- "question": "Do this instead.",
- "options": [
-  "slow it down",
-  "learn 8 counts",
-  "then add the music"
- ],
- "speak": "Step {L}.",
- "labels": [
-  "1",
-  "2",
-  "3"
- ],
- "reveal": "Slow first. Fast later.",
- "style": "hype",
- "groove": "hype",
- "key": 55,
- "cam": "push",
  "look": {
   "top": "#ef476f",
   "pants": "#2b2d42",
   "hair": "#7b2cbf"
- }
+ },
+ "set": "studio",
+ "style": "hype",
+ "groove": "hype",
+ "key": 55,
+ "format": "tip",
+ "sting": "none",
+ "bpm_q": 84,
+ "bpm_app": 96,
+ "cta": "",
+ "timer_label": "",
+ "options": [],
+ "answer": null,
+ "end_after_payoff": true,
+ "caption": "You learned the dance in one day, and the next morning it's gone? Do this instead 💃",
+ "beats": [
+  {
+   "t": "You learned the whole dance in one day.",
+   "moves": [
+    "armsup",
+    "stepL",
+    "clap"
+   ],
+   "fast": 1,
+   "cam": "wide",
+   "sfx": [
+    [
+     0,
+     "hit"
+    ]
+   ]
+  },
+  {
+   "t": "The next morning? All gone.",
+   "moves": [
+    "shock",
+    "shrug"
+   ],
+   "mood": "shock",
+   "cam": "close",
+   "stop": 1,
+   "sfx": [
+    [
+     0,
+     "trombone"
+    ]
+   ],
+   "pad": 0.5
+  },
+  {
+   "t": "You went too fast. Try it backwards:",
+   "moves": [
+    "pointup",
+    "shrug"
+   ],
+   "cam": "mid"
+  },
+  {
+   "t": "Only eight counts. Half speed.",
+   "moves": [
+    "stepL",
+    "stepR"
+   ],
+   "cam": "wide",
+   "list": [
+    "8 counts",
+    "half speed",
+    "then the music"
+   ]
+  },
+  {
+   "t": "Clean? Now add the music.",
+   "moves": [
+    "stepL",
+    "clap",
+    "stepR",
+    "armsup"
+   ],
+   "fast": 1,
+   "cam": "low",
+   "sfx": [
+    [
+     0,
+     "whoosh"
+    ]
+   ]
+  },
+  {
+   "t": "TraineeTrail has choreo for your level.",
+   "moves": [
+    "heart",
+    "clap"
+   ],
+   "pill": "TraineeTrail · coming soon",
+   "cam": "mid"
+  },
+  {
+   "t": "Which dance are you learning right now?",
+   "moves": [
+    "point",
+    "hips"
+   ],
+   "cam": "close"
+  }
+ ],
+ "hook": "You learned the whole dance in one day.",
+ "question": "The next morning? All gone.",
+ "explain": "Only eight counts. Half speed.",
+ "reveal": "Which dance are you learning right now?"
 }

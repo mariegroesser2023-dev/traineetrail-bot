@@ -1,43 +1,161 @@
 {
  "id": "45_story_cant_dance",
- "sting": "oops",
- "bpm_q": 76,
- "bpm_app": 96,
- "melody": [
-  [
-   64,
-   0.45
-  ],
-  [
-   67,
-   0.45
-  ],
-  [
-   71,
-   0.5
-  ]
- ],
- "cta": "Comment A, B or C!",
- "timer_label": "comment A, B or C",
- "answer": 0,
- "format": "abc",
- "set": "studio",
- "hook": "She can sing, but can't dance. Audition in a month.",
- "question": "What's her plan?",
- "options": [
-  "learn at her own level",
-  "leave out the dance",
-  "copy a video once"
- ],
- "reveal": "A. TraineeTrail has choreo for your level.",
- "style": "pop",
- "groove": "pop",
- "key": 62,
- "cam": "orbit",
  "look": {
   "top": "#4cc9f0",
   "pants": "#3a0ca3",
   "hair": "#5a3825"
  },
- "caption": "She can sing, but can't dance. Audition in a month. What's her plan? Comment A, B or C 🎤 (animated story)"
+ "set": "studio",
+ "style": "pop",
+ "groove": "pop",
+ "key": 62,
+ "format": "abc",
+ "sting": "none",
+ "bpm_q": 84,
+ "bpm_app": 96,
+ "cta": "",
+ "timer_label": "",
+ "options": [
+  "learn at her own level",
+  "leave out the dance",
+  "copy a hard video once"
+ ],
+ "answer": 0,
+ "end_after_payoff": true,
+ "caption": "She can sing but she can't dance 😅 Audition in a month. What's her plan?\nTell me A, B or C 👇",
+ "beats": [
+  {
+   "t": "She can sing. But watch her dance...",
+   "moves": [
+    "stepL",
+    "crouch"
+   ],
+   "fast": 1,
+   "cam": "wide",
+   "sfx": [
+    [
+     "end",
+     "scratch"
+    ]
+   ]
+  },
+  {
+   "t": "The audition is in a month. With dancing.",
+   "moves": [
+    "shock",
+    "shrug"
+   ],
+   "mood": "shock",
+   "cam": "close",
+   "sfx": [
+    [
+     0,
+     "hit"
+    ]
+   ]
+  },
+  {
+   "t": "What's her plan?",
+   "v": "What's her plan? A: learn at her own level. B: leave out the dance. C: copy a hard video once.",
+   "moves": [
+    "shrug",
+    "shock"
+   ],
+   "mood": "shock",
+   "cam": "mid",
+   "opts": [
+    "learn at her own level",
+    "leave out the dance",
+    "copy a hard video once"
+   ],
+   "optAt": 0.2
+  },
+  {
+   "t": "Two of these end badly.",
+   "moves": [
+    "shrug",
+    "pointup"
+   ],
+   "cam": "close",
+   "opts": [
+    "learn at her own level",
+    "leave out the dance",
+    "copy a hard video once"
+   ],
+   "timer": 1,
+   "d": 3.0,
+   "sfx": [
+    [
+     0,
+     "heartbeat"
+    ]
+   ]
+  },
+  {
+   "t": "A! Start at her own level.",
+   "opts": [
+    "learn at her own level",
+    "leave out the dance",
+    "copy a hard video once"
+   ],
+   "pick": 0,
+   "all": 1,
+   "moves": [
+    "pointup",
+    "armsup"
+   ],
+   "fast": 1,
+   "cam": "mid",
+   "sfx": [
+    [
+     0,
+     "hit"
+    ],
+    [
+     0.1,
+     "ding"
+    ]
+   ]
+  },
+  {
+   "t": "Week one: two steps.",
+   "moves": [
+    "stepL",
+    "stepR"
+   ],
+   "cam": "wide",
+   "pill": "Week 1"
+  },
+  {
+   "t": "Week four: this.",
+   "moves": [
+    "stepL",
+    "armsup",
+    "stepR",
+    "clap"
+   ],
+   "fast": 1,
+   "cam": "low",
+   "pill": "Week 4",
+   "sfx": [
+    [
+     0,
+     "whoosh"
+    ]
+   ]
+  },
+  {
+   "t": "TraineeTrail has choreo for your level. Singer or dancer?",
+   "moves": [
+    "heart",
+    "point"
+   ],
+   "cam": "mid",
+   "pill": "TraineeTrail · coming soon"
+  }
+ ],
+ "hook": "She can sing. But watch her dance...",
+ "question": "The audition is in a month. With dancing.",
+ "explain": "A! Start at her own level.",
+ "reveal": "TraineeTrail has choreo for your level. Singer or dancer?"
 }

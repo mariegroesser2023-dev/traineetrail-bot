@@ -1,45 +1,126 @@
 {
  "id": "66_meme_body_vs_brain",
- "sting": "none",
- "cta": "",
- "timer_label": "",
- "answer": null,
- "bpm_q": 76,
- "bpm_app": 96,
- "melody": [
-  [
-   64,
-   0.45
-  ],
-  [
-   67,
-   0.45
-  ],
-  [
-   71,
-   0.5
-  ]
- ],
- "caption": "Rest day: my body vs. my brain 😅 Tag the friend who can't stop practising 👇",
- "format": "meme",
- "speak": "",
- "labels": [],
- "question": "My body: resting. Eyes closed.",
- "reveal": "Still practising.",
- "set": "bedroom",
- "hook": "Rest day: my body vs. my brain.",
- "options": [],
- "style": "pop",
- "groove": "pop",
- "key": 62,
- "cam": "orbit",
  "look": {
   "top": "#8ecae6",
   "pants": "#023047",
   "hair": "#e5989b"
  },
- "explain": "My brain:",
+ "set": "bedroom",
+ "style": "pop",
+ "groove": "pop",
+ "key": 62,
+ "format": "meme",
+ "sting": "none",
+ "bpm_q": 84,
+ "bpm_app": 96,
+ "cta": "",
+ "timer_label": "",
+ "options": [],
+ "answer": null,
  "end_after_payoff": true,
- "lie": true,
- "speak_q": "My body. Resting. Eyes closed."
+ "caption": "Rest day, they said 😴 Whose brain does this too? 👇",
+ "beats": [
+  {
+   "t": "Rest day. Your body: asleep.",
+   "moves": [
+    "shrug",
+    "heart"
+   ],
+   "lie": 1,
+   "sfx": [
+    [
+     0,
+     "hit"
+    ]
+   ],
+   "pad": 0.3
+  },
+  {
+   "t": "Your brain: and five, six, seven, eight!",
+   "moves": [
+    "stepL",
+    "armsup",
+    "stepR",
+    "clap"
+   ],
+   "fast": 1,
+   "set": "stage",
+   "mood": "sing",
+   "cam": "wide",
+   "sfx": [
+    [
+     0,
+     "whoosh"
+    ]
+   ]
+  },
+  {
+   "t": "Body: please. Sleep.",
+   "moves": [
+    "shrug",
+    "heart"
+   ],
+   "lie": 2,
+   "stop": 1,
+   "pad": 0.3
+  },
+  {
+   "t": "Brain: one more chorus!",
+   "moves": [
+    "belt",
+    "armsup"
+   ],
+   "fast": 1,
+   "set": "stage",
+   "mood": "sing",
+   "mic": 1,
+   "cam": "low",
+   "sfx": [
+    [
+     0.1,
+     "sing"
+    ]
+   ]
+  },
+  {
+   "t": "Body: it's two in the morning.",
+   "moves": [
+    "shrug",
+    "heart"
+   ],
+   "lie": 1,
+   "stop": 1
+  },
+  {
+   "t": "Brain: what if the turn goes left?",
+   "moves": [
+    "stepL",
+    "wide",
+    "stepR",
+    "reach"
+   ],
+   "fast": 1,
+   "set": "stage",
+   "mood": "shock",
+   "cam": "mid",
+   "sfx": [
+    [
+     0,
+     "ding"
+    ]
+   ]
+  },
+  {
+   "t": "Rest day, they said. Whose brain does this?",
+   "moves": [
+    "shrug",
+    "point"
+   ],
+   "cam": "close"
+  }
+ ],
+ "hook": "Rest day. Your body: asleep.",
+ "question": "Your brain: and five, six, seven, eight!",
+ "explain": "Brain: one more chorus!",
+ "reveal": "Rest day, they said. Whose brain does this?"
 }

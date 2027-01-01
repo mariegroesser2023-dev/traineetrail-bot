@@ -25,8 +25,8 @@
  "labels": [],
  "beat": true,
  "set": "street",
- "hook": "A real exercise from TraineeTrail: write your own lyrics.",
- "question": "Write one line about your day. You only have ten seconds.",
+ "hook": "Write a song line in 10 seconds.",
+ "question": "One line about your day. Don't think. Go!",
  "tag1": {
   "text": "📱 From the app",
   "color": "#ff8fab"
@@ -35,7 +35,7 @@
   "text": "✍️ Write one line",
   "color": "#ff8fab"
  },
- "reveal": "Nice! Now make it rhyme tomorrow.",
+ "reveal": "Comment your line. I want to read it!",
  "pitch_line": "Writing sessions are part of the weekly plan in TraineeTrail. Coming soon.",
  "style": "rap",
  "groove": "rap",
@@ -46,5 +46,7 @@
   "pants": "#22223b",
   "hair": "#111111"
  },
- "caption": "A real exercise from the app: write one lyric line about your day in 10 seconds ✍️ Drop it in the comments 👇"
+ "caption": "Write a song line about your day in 10 seconds ✍️ Comment your line 👇 Writing sessions are in TraineeTrail, coming soon.",
+ "end_after_payoff": true,
+ "logo_flash": true
 }

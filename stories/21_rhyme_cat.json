@@ -46,7 +46,7 @@
    "w": "flat"
   }
  ],
- "reveal": "Nice! Now go faster.",
+ "reveal": "Nice! Comment your best line.",
  "groove": "hype",
  "bpm_game": 92,
  "key": 55,
@@ -56,5 +56,7 @@
   "pants": "#1b1b3a",
   "hair": "#3a2a20"
  },
- "caption": "Rap challenge! Rap a line that ends with the written word, on the beat. Comment your best line 👇"
+ "caption": "Rap challenge! Rap a line that ends with the written word, on the beat. Comment your best line 👇",
+ "end_after_payoff": true,
+ "logo_flash": true
 }

@@ -85,3 +85,8 @@ Annie (user, Jan 1): no plain flops. Story arc: she tries -> voice cracks -> pan
 - Story ladder: facts -> hooks (misdirection: lean one way, snap back) -> STAKES (Annie's bet) -> arcs and loops (tension up/down, small open-and-close subplots) -> clarity -> our own signature.
 - Annie countdown: from day 4 on, days left = 30 - day number (day 4 = 26 left, day 5 = 25, ...). Viewers saw Day 1 = 30, Day 2 = 28, Day 4 = 26. Checked by StoryReviewer.
 - Idea: story audit: compare winners vs losers by word patterns (verbs) in hooks using Instagram numbers (ask the user to say 'analyse').
+
+## Story mode (Jan 1): stories can have "beats" (see stories/77_annie_flop.json). Use it for every non-challenge video.
+Each beat: t text, v voice (""=silent), who n/me/f/j, moves, mood, cam, friend, set (stage/studio/bedroom/street/shop/bath), opts, list, app 0-2, pill, sfx [[sec or "end", name]], stop (music off). 7-10 beats, 11-21 s, no ad at the end, last beat = a question people can answer. The picture must show what the words say: always check the stills.
+Instagram, Jan 1 (real views): rap challenge 3,355; hold C 2,664; hold E 2,527; rap myth 980; Annie day 2 630; myth perfect pitch 592; Annie 3rd 526; Annie day 1 385; story quiz 267; tips 168-173; self intro 131. Hold-a-note and rap-the-word win clearly.
+Annie posted so far: Day 1, Day 2, and "26 days" (Day 4). Next: 77 = day 5 (25 left), 78 = day 6 (24), 79 = day 7 (23, viewers vote). Day 8 must follow the vote.

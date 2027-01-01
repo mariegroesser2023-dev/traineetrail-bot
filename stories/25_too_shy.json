@@ -1,49 +1,126 @@
 {
  "id": "25_too_shy",
- "sting": "none",
- "bpm_q": 76,
- "bpm_app": 96,
- "melody": [
-  [
-   64,
-   0.45
-  ],
-  [
-   67,
-   0.45
-  ],
-  [
-   71,
-   0.5
-  ]
- ],
- "cta": "",
- "timer_label": "",
- "answer": null,
- "format": "callout",
- "set": "studio",
- "speak": "",
- "labels": [
-  "•",
-  "•",
-  "•"
- ],
- "hook": "Too shy to sing in front of people?",
- "question": "This is for you if you:",
- "options": [
-  "only sing alone at home",
-  "hate how you sound on video",
-  "don't know where to start"
- ],
- "reveal": "TraineeTrail: a plan and video feedback. Coming soon.",
- "style": "chill",
- "groove": "chill",
- "key": 57,
- "cam": "push",
  "look": {
   "top": "#b197fc",
   "pants": "#495057",
   "hair": "#1b1b1b"
  },
- "caption": "Too shy to sing in front of people? TraineeTrail gives you a weekly plan and video feedback 🎤 Coming soon, follow!"
+ "set": "studio",
+ "style": "chill",
+ "groove": "chill",
+ "key": 57,
+ "format": "callout",
+ "sting": "none",
+ "bpm_q": 84,
+ "bpm_app": 96,
+ "cta": "",
+ "timer_label": "",
+ "options": [],
+ "answer": null,
+ "end_after_payoff": true,
+ "caption": "Too shy to sing in front of people? Start with these 3 steps 🎤",
+ "beats": [
+  {
+   "t": "You sing great... until someone walks in.",
+   "moves": [
+    "belt",
+    "reach"
+   ],
+   "mood": "sing",
+   "mic": 1,
+   "cam": "mid",
+   "sfx": [
+    [
+     0.1,
+     "sing"
+    ]
+   ]
+  },
+  {
+   "t": "Was that YOU?",
+   "moves": [
+    "shock",
+    "crouch"
+   ],
+   "who": "f",
+   "mood": "shock",
+   "friend": {
+    "moves": [
+     "shock",
+     "point"
+    ],
+    "mood": "shock",
+    "fast": 1
+   },
+   "stop": 1,
+   "sfx": [
+    [
+     0,
+     "scratch"
+    ]
+   ]
+  },
+  {
+   "t": "No. That was... the radio.",
+   "moves": [
+    "shrug",
+    "shock"
+   ],
+   "who": "me",
+   "cam": "close",
+   "stop": 1
+  },
+  {
+   "t": "Shy is normal. So start tiny.",
+   "moves": [
+    "heart",
+    "shrug"
+   ],
+   "cam": "mid"
+  },
+  {
+   "t": "First sing for your phone. Then for one friend.",
+   "moves": [
+    "sing",
+    "reach"
+   ],
+   "mood": "sing",
+   "mic": 1,
+   "cam": "wide",
+   "list": [
+    "your phone",
+    "one friend",
+    "three friends"
+   ]
+  },
+  {
+   "t": "One step at a time, not a full stage.",
+   "moves": [
+    "stepL",
+    "stepR"
+   ],
+   "cam": "low"
+  },
+  {
+   "t": "TraineeTrail gives you video feedback. The videos stay on your phone.",
+   "moves": [
+    "heart",
+    "point"
+   ],
+   "app": 1
+  },
+  {
+   "t": "Who has heard you sing? Nobody? Tell me.",
+   "moves": [
+    "shrug",
+    "point"
+   ],
+   "cam": "close"
+  }
+ ],
+ "fname": "Your friend",
+ "hook": "You sing great... until someone walks in.",
+ "question": "Was that YOU?",
+ "explain": "First sing for your phone. Then for one friend.",
+ "reveal": "Who has heard you sing? Nobody? Tell me."
 }

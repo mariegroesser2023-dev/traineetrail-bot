@@ -192,6 +192,8 @@ def send_new(state):
         note = video.with_suffix(".txt")
         caption = note.read_text().strip() if note.exists() else ""
         url = video_url(commit, video.name)
+        if any(v["name"] == video.name and v["status"] == "posted" and v.get("confirmed") for v in state["videos"].values()):   # you already posted this one: a new render is never sent again by itself
+            state["videos"][digest] = {"name": video.name, "url": url, "caption": caption, "status": "skipped", "decided": time.time()}; save(state); continue
         if manual:  # no approval step: the video is simply queued and sent at the next 08:00 / 17:00 slot
             fmt_file = video.with_suffix(".fmt")
             state["videos"][digest] = {"name": video.name, "url": url, "caption": caption, "status": "waiting", "decided": time.time(),
@@ -445,6 +447,7 @@ def post_next(state):
         if not any("annie" in v["name"] and v.get("posted", 0) >= today0 for v in state["videos"].values()):
             annie = sorted((v["name"] for v in state["videos"].values() if "annie" in v["name"] and v["status"] in ("waiting", "approved")))
             if annie: state["pick"] = annie[0][:2]; force = True
+            if len(annie) == 1: say("👱‍♀️ This is the last finished Annie episode. Write to Claude: 'more Annie'.")
     if not force and (not slot_open(now, times) or posted_today(now, times) >= len(slot_hours(dt.datetime.fromtimestamp(now, TZ).date()))) or (os.environ.get("JARVIS_ANYTIME") and times and now - max(times) < 5 * 3600):
         return
     ok_status = ("approved", "waiting") if not os.environ.get("IG_TOKEN") else ("approved",)

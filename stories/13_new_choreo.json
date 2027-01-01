@@ -1,43 +1,170 @@
 {
  "id": "13_new_choreo",
- "sting": "gasp",
- "cta": "Comment A, B or C!",
- "timer_label": "comment A, B or C",
- "answer": 0,
- "bpm_q": 76,
- "bpm_app": 96,
- "melody": [
-  [
-   64,
-   0.45
-  ],
-  [
-   67,
-   0.45
-  ],
-  [
-   71,
-   0.5
-  ]
- ],
- "caption": "Everyone knows the choreo. You don't. What would you do? Comment A, B or C 🎤",
- "format": "abc",
+ "look": {
+  "top": "#ffd166",
+  "pants": "#1b1b3a",
+  "hair": "#3a2a20"
+ },
  "set": "studio",
- "hook": "Everyone knows the choreo. You don't.",
- "question": "What would you do?",
+ "style": "dance",
+ "groove": "dance",
+ "key": 59,
+ "format": "abc",
+ "sting": "none",
+ "bpm_q": 84,
+ "bpm_app": 96,
+ "cta": "",
+ "timer_label": "",
  "options": [
   "ask for a slower run",
   "copy the person next to you",
   "walk out"
  ],
- "reveal": "It's A. Ask. Everyone starts somewhere.",
- "style": "dance",
- "groove": "dance",
- "key": 59,
- "cam": "orbit",
- "look": {
-  "top": "#ffd166",
-  "pants": "#1b1b3a",
-  "hair": "#3a2a20"
- }
+ "answer": 0,
+ "end_after_payoff": true,
+ "caption": "Everyone knows the choreo except you 😳 What do you do?\nTell me A, B or C 👇",
+ "beats": [
+  {
+   "t": "Everyone knows the choreo. Except you.",
+   "moves": [
+    "shock",
+    "shrug"
+   ],
+   "mood": "shock",
+   "friend": {
+    "moves": [
+     "stepL",
+     "stepR"
+    ],
+    "fast": 1
+   },
+   "sfx": [
+    [
+     0,
+     "hit"
+    ]
+   ]
+  },
+  {
+   "t": "Five, six, seven, eight!",
+   "moves": [
+    "crouch",
+    "shock"
+   ],
+   "mood": "shock",
+   "who": "f",
+   "friend": {
+    "moves": [
+     "armsup",
+     "stepL",
+     "clap",
+     "stepR"
+    ],
+    "fast": 1
+   }
+  },
+  {
+   "t": "What do you do?",
+   "v": "What do you do? A: ask for a slower run. B: copy the person next to you. C: walk out.",
+   "moves": [
+    "shrug",
+    "shock"
+   ],
+   "mood": "shock",
+   "cam": "mid",
+   "opts": [
+    "ask for a slower run",
+    "copy the person next to you",
+    "walk out"
+   ],
+   "optAt": 0.2
+  },
+  {
+   "t": "Two of these make it worse.",
+   "moves": [
+    "shrug",
+    "pointup"
+   ],
+   "cam": "close",
+   "opts": [
+    "ask for a slower run",
+    "copy the person next to you",
+    "walk out"
+   ],
+   "timer": 1,
+   "d": 3.0,
+   "sfx": [
+    [
+     0,
+     "heartbeat"
+    ]
+   ]
+  },
+  {
+   "t": "A! Just ask.",
+   "opts": [
+    "ask for a slower run",
+    "copy the person next to you",
+    "walk out"
+   ],
+   "pick": 0,
+   "all": 1,
+   "moves": [
+    "pointup",
+    "armsup"
+   ],
+   "fast": 1,
+   "cam": "mid",
+   "sfx": [
+    [
+     0,
+     "hit"
+    ],
+    [
+     0.1,
+     "ding"
+    ]
+   ]
+  },
+  {
+   "t": "Sure! I was lost last week too.",
+   "moves": [
+    "heart",
+    "clap"
+   ],
+   "who": "f",
+   "friend": {
+    "moves": [
+     "heart",
+     "clap"
+    ],
+    "fast": 1
+   }
+  },
+  {
+   "t": "Slow first. Then up to speed.",
+   "moves": [
+    "stepL",
+    "clap",
+    "stepR",
+    "armsup"
+   ],
+   "fast": 1,
+   "cam": "wide",
+   "pill": "TraineeTrail: choreo for your level"
+  },
+  {
+   "t": "Be honest: do you ask, or copy?",
+   "moves": [
+    "shrug",
+    "point"
+   ],
+   "cam": "mid"
+  }
+ ],
+ "hook": "Everyone knows the choreo. Except you.",
+ "question": "Five, six, seven, eight!",
+ "explain": "A! Just ask.",
+ "reveal": "Be honest: do you ask, or copy?",
+ "fvoice": "am_michael"
 }

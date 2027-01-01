@@ -1,43 +1,170 @@
 {
  "id": "29_freestyle_now",
- "sting": "oops",
- "bpm_q": 76,
- "bpm_app": 96,
- "melody": [
-  [
-   64,
-   0.45
-  ],
-  [
-   67,
-   0.45
-  ],
-  [
-   71,
-   0.5
-  ]
- ],
- "cta": "Comment A, B or C!",
- "timer_label": "comment A, B or C",
- "answer": 1,
- "format": "abc",
- "set": "street",
- "hook": "Your friend says: freestyle right now.",
- "question": "What do you do?",
- "options": [
-  "say no",
-  "pick something you see and rhyme",
-  "wait for a perfect beat"
- ],
- "reveal": "It's B. Look around. Say what you see. Rhyme the last word.",
- "style": "rap",
- "groove": "rap",
- "key": 62,
- "cam": "low",
  "look": {
   "top": "#06d6a0",
   "pants": "#22223b",
   "hair": "#111111"
  },
- "caption": "Your friend says: freestyle right now. What do you do? Comment A, B or C 🎤\nRap flow practice is coming to TraineeTrail. Follow!"
+ "set": "street",
+ "style": "rap",
+ "groove": "rap",
+ "key": 62,
+ "format": "abc",
+ "sting": "none",
+ "bpm_q": 84,
+ "bpm_app": 96,
+ "cta": "",
+ "timer_label": "",
+ "options": [
+  "say no",
+  "rhyme something you see",
+  "wait for a perfect beat"
+ ],
+ "answer": 1,
+ "end_after_payoff": true,
+ "caption": "Your friend says: freestyle. Right now 🎤 What do you do?\nTell me A, B or C 👇",
+ "beats": [
+  {
+   "t": "Freestyle. Right now. Go!",
+   "moves": [
+    "shock",
+    "shrug"
+   ],
+   "who": "f",
+   "mood": "shock",
+   "friend": {
+    "moves": [
+     "point",
+     "clap"
+    ],
+    "fast": 1
+   },
+   "sfx": [
+    [
+     0,
+     "hit"
+    ]
+   ]
+  },
+  {
+   "t": "Uh... yo... uh...",
+   "moves": [
+    "shrug",
+    "shock"
+   ],
+   "who": "me",
+   "mood": "shock",
+   "cam": "close",
+   "stop": 1
+  },
+  {
+   "t": "What do you do?",
+   "v": "What do you do? A: say no. B: rhyme something you see. C: wait for a perfect beat.",
+   "moves": [
+    "shrug",
+    "shock"
+   ],
+   "mood": "shock",
+   "cam": "mid",
+   "opts": [
+    "say no",
+    "rhyme something you see",
+    "wait for a perfect beat"
+   ],
+   "optAt": 0.2
+  },
+  {
+   "t": "Everyone is waiting...",
+   "moves": [
+    "shrug",
+    "pointup"
+   ],
+   "cam": "close",
+   "opts": [
+    "say no",
+    "rhyme something you see",
+    "wait for a perfect beat"
+   ],
+   "timer": 1,
+   "d": 3.0,
+   "sfx": [
+    [
+     0,
+     "heartbeat"
+    ]
+   ]
+  },
+  {
+   "t": "B! Look around and rhyme.",
+   "opts": [
+    "say no",
+    "rhyme something you see",
+    "wait for a perfect beat"
+   ],
+   "pick": 1,
+   "all": 1,
+   "moves": [
+    "pointup",
+    "armsup"
+   ],
+   "fast": 1,
+   "cam": "mid",
+   "sfx": [
+    [
+     0,
+     "hit"
+    ],
+    [
+     0.1,
+     "ding"
+    ]
+   ]
+  },
+  {
+   "t": "I see a light, so I rap all night!",
+   "moves": [
+    "bang",
+    "chop",
+    "point"
+   ],
+   "who": "me",
+   "sp": 1.2,
+   "fast": 1,
+   "cam": "low"
+  },
+  {
+   "t": "Ohhh! Okay!",
+   "moves": [
+    "bang",
+    "point"
+   ],
+   "who": "f",
+   "friend": {
+    "moves": [
+     "armsup",
+     "clap"
+    ],
+    "fast": 1
+   },
+   "sfx": [
+    [
+     0,
+     "clap"
+    ]
+   ]
+  },
+  {
+   "t": "What do you see right now? Rhyme it below.",
+   "moves": [
+    "point",
+    "chop"
+   ],
+   "cam": "mid",
+   "pill": "TraineeTrail: rap flow practice"
+  }
+ ],
+ "hook": "Freestyle. Right now. Go!",
+ "question": "Uh... yo... uh...",
+ "explain": "B! Look around and rhyme.",
+ "reveal": "What do you see right now? Rhyme it below."
 }

@@ -1,54 +1,113 @@
 {
  "id": "36_genre_kpop",
- "sting": "none",
- "bpm_q": 76,
- "bpm_app": 96,
- "melody": [
-  [
-   64,
-   0.45
-  ],
-  [
-   67,
-   0.45
-  ],
-  [
-   71,
-   0.5
-  ]
- ],
- "cta": "",
- "timer_label": "",
- "answer": null,
- "format": "learn",
- "options": [],
- "labels": [],
- "tag2": {
-  "text": "💡 Why",
-  "color": "#ffd166"
- },
- "tag3": {
-  "text": "🎯 Try this",
-  "color": "#3ee67a"
- },
- "set": "studio",
- "hook": "Sing and dance like K-pop? Start here.",
- "tag0": {
-  "text": "🎵 GENRE",
-  "color": "#4fc3ff"
- },
- "question": "Catchy songs, sharp dancing and strong visuals.",
- "explain": "K-pop mixes singing, rap and group choreography in one performance. Everyone moves in sync.",
- "reveal": "Try this today: learn four counts of a dance, then add singing on top.",
- "pitch_line": "TraineeTrail has a genre of the week to explore. Coming soon.",
- "style": "dance",
- "groove": "dance",
- "key": 59,
- "cam": "orbit",
  "look": {
   "top": "#ef476f",
   "pants": "#2b2d42",
   "hair": "#7b2cbf"
  },
- "caption": "Genre of the week: K-pop. Sing and dance at the same time 💃"
+ "set": "studio",
+ "style": "dance",
+ "groove": "dance",
+ "key": 59,
+ "format": "learn",
+ "sting": "none",
+ "bpm_q": 84,
+ "bpm_app": 96,
+ "cta": "",
+ "timer_label": "",
+ "options": [],
+ "answer": null,
+ "end_after_payoff": true,
+ "caption": "Singing and dancing like K-pop? Learn it in layers 💃🎤",
+ "beats": [
+  {
+   "t": "Sing. AND dance. At the same time.",
+   "moves": [
+    "stepL",
+    "armsup",
+    "stepR",
+    "clap"
+   ],
+   "fast": 1,
+   "mood": "sing",
+   "mic": 1,
+   "cam": "wide",
+   "sfx": [
+    [
+     0,
+     "hit"
+    ]
+   ]
+  },
+  {
+   "t": "Most people try both at once. And lose both.",
+   "moves": [
+    "crouch",
+    "shock"
+   ],
+   "mood": "shock",
+   "cam": "close",
+   "sfx": [
+    [
+     "end",
+     "scratch"
+    ]
+   ]
+  },
+  {
+   "t": "Learn them in layers.",
+   "moves": [
+    "pointup",
+    "shrug"
+   ],
+   "cam": "mid"
+  },
+  {
+   "t": "Dance first. Until you don't think.",
+   "moves": [
+    "stepL",
+    "clap",
+    "stepR",
+    "clap"
+   ],
+   "fast": 1,
+   "cam": "wide",
+   "list": [
+    "dance only",
+    "add speaking",
+    "then sing"
+   ]
+  },
+  {
+   "t": "Then speak the words. Then sing them.",
+   "moves": [
+    "stepL",
+    "armsup"
+   ],
+   "fast": 1,
+   "mood": "sing",
+   "mic": 1,
+   "cam": "low"
+  },
+  {
+   "t": "TraineeTrail has singing, dance and rap in one plan.",
+   "moves": [
+    "heart",
+    "point"
+   ],
+   "app": 0
+  },
+  {
+   "t": "What falls apart first: voice or steps?",
+   "moves": [
+    "shrug",
+    "point"
+   ],
+   "cam": "close"
+  }
+ ],
+ "hook": "Sing. AND dance. At the same time.",
+ "question": "Most people try both at once. And lose both.",
+ "explain": "Dance first. Until you don't think.",
+ "reveal": "What falls apart first: voice or steps?"
 }

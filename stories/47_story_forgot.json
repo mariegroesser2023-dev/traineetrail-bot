@@ -1,43 +1,157 @@
 {
  "id": "47_story_forgot",
- "sting": "oops",
- "bpm_q": 76,
- "bpm_app": 96,
- "melody": [
-  [
-   64,
-   0.45
-  ],
-  [
-   67,
-   0.45
-  ],
-  [
-   71,
-   0.5
-  ]
- ],
- "cta": "Comment A, B or C!",
- "timer_label": "comment A, B or C",
- "answer": 1,
- "format": "abc",
- "set": "street",
- "hook": "She forgot her words in the middle of the song.",
- "question": "What now?",
- "options": [
-  "stop and say sorry",
-  "laugh and keep going",
-  "start over"
- ],
- "reveal": "B. Keep going. TraineeTrail trains mistake recovery.",
- "style": "rap",
- "groove": "rap",
- "key": 62,
- "cam": "orbit",
  "look": {
   "top": "#8338ec",
   "pants": "#22223b",
   "hair": "#3a2410"
  },
- "caption": "She forgot her words in the middle of the song. What now? Comment A, B or C 🎤 (animated story)"
+ "set": "stage",
+ "style": "rap",
+ "groove": "rap",
+ "key": 62,
+ "format": "abc",
+ "sting": "none",
+ "bpm_q": 84,
+ "bpm_app": 96,
+ "cta": "",
+ "timer_label": "",
+ "options": [
+  "stop and say sorry",
+  "smile and keep going",
+  "start over"
+ ],
+ "answer": 1,
+ "end_after_payoff": true,
+ "caption": "She forgot her words on stage 😱 What now?\nTell me A, B or C 👇",
+ "beats": [
+  {
+   "t": "She forgot her words. On stage.",
+   "moves": [
+    "belt",
+    "reach"
+   ],
+   "mood": "sing",
+   "mic": 1,
+   "cam": "wide",
+   "judges": 1,
+   "sfx": [
+    [
+     "end",
+     "scratch"
+    ]
+   ]
+  },
+  {
+   "t": "La la... something... la?",
+   "moves": [
+    "shock",
+    "shrug"
+   ],
+   "who": "me",
+   "mood": "shock",
+   "cam": "close",
+   "stop": 1
+  },
+  {
+   "t": "What now?",
+   "v": "What now? A: stop and say sorry. B: smile and keep going. C: start over.",
+   "moves": [
+    "shrug",
+    "shock"
+   ],
+   "mood": "shock",
+   "cam": "mid",
+   "opts": [
+    "stop and say sorry",
+    "smile and keep going",
+    "start over"
+   ],
+   "optAt": 0.2
+  },
+  {
+   "t": "The clock is ticking...",
+   "moves": [
+    "shrug",
+    "pointup"
+   ],
+   "cam": "close",
+   "opts": [
+    "stop and say sorry",
+    "smile and keep going",
+    "start over"
+   ],
+   "timer": 1,
+   "d": 3.0,
+   "sfx": [
+    [
+     0,
+     "heartbeat"
+    ]
+   ]
+  },
+  {
+   "t": "B! Smile and keep going.",
+   "opts": [
+    "stop and say sorry",
+    "smile and keep going",
+    "start over"
+   ],
+   "pick": 1,
+   "all": 1,
+   "moves": [
+    "pointup",
+    "armsup"
+   ],
+   "fast": 1,
+   "cam": "mid",
+   "sfx": [
+    [
+     0,
+     "hit"
+    ],
+    [
+     0.1,
+     "ding"
+    ]
+   ]
+  },
+  {
+   "t": "Hum it, la-la it, just don't stop.",
+   "moves": [
+    "sing",
+    "hips"
+   ],
+   "mood": "sing",
+   "mic": 1,
+   "cam": "mid",
+   "sfx": [
+    [
+     0.1,
+     "sing"
+    ]
+   ]
+  },
+  {
+   "t": "TraineeTrail trains mistake recovery.",
+   "moves": [
+    "heart",
+    "pointup"
+   ],
+   "cam": "mid",
+   "app": 2
+  },
+  {
+   "t": "Which song do you always forget?",
+   "moves": [
+    "point",
+    "shrug"
+   ],
+   "cam": "wide"
+  }
+ ],
+ "me": "She",
+ "hook": "She forgot her words. On stage.",
+ "question": "La la... something... la?",
+ "explain": "B! Smile and keep going.",
+ "reveal": "Which song do you always forget?"
 }

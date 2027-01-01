@@ -1,0 +1,46 @@
+{
+ "id": "81_hold_the_f",
+ "format": "challenge",
+ "sting": "none",
+ "options": [],
+ "labels": [],
+ "answer": null,
+ "bpm_q": 76,
+ "bpm_app": 96,
+ "melody": [
+  [
+   60,
+   0.6
+  ],
+  [
+   64,
+   0.6
+  ],
+  [
+   67,
+   0.8
+  ]
+ ],
+ "tag1": {
+  "text": "♪ Note E · ahh",
+  "color": "#4fc3ff"
+ },
+ "cta": "Sing ahh. Go!",
+ "timer_label": "Hold F with me",
+ "reveal": "Did you make it to the end? Be honest!",
+ "set": "stage",
+ "hook": "10-second challenge: hold the note F.",
+ "question": "Listen. This is F. Sing ahh on it.",
+ "note": 65,
+ "cam": "high",
+ "groove": "dance",
+ "key": 59,
+ "look": {
+  "top": "#ff9f1c",
+  "pants": "#22223b",
+  "hair": "#7b2cbf"
+ },
+ "caption": "Can you hold the note F for 10 seconds? 🎤 Tell me how long you made it 👇",
+ "end_after_payoff": true,
+ "logo_flash": true
+}

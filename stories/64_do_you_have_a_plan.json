@@ -1,54 +1,114 @@
 {
  "id": "64_do_you_have_a_plan",
- "sting": "none",
- "bpm_q": 76,
- "bpm_app": 96,
- "melody": [
-  [
-   64,
-   0.45
-  ],
-  [
-   67,
-   0.45
-  ],
-  [
-   71,
-   0.5
-  ]
- ],
- "cta": "",
- "timer_label": "",
- "answer": null,
- "format": "learn",
- "options": [],
- "labels": [],
- "tag2": {
-  "text": "💡 Why",
-  "color": "#ffd166"
- },
- "tag3": {
-  "text": "🎯 Try this",
-  "color": "#3ee67a"
- },
- "set": "street",
- "hook": "You want to train. Then: \"I'll do it later.\"",
- "tag0": {
-  "text": "📋 YOUR PLAN",
-  "color": "#ff6b9d"
- },
- "question": "Monday: later. Wednesday: later. Sunday: the week is over.",
- "explain": "Without a plan, it's easy to skip a day. Then another one.",
- "reveal": "A plan with reminders. That's TraineeTrail. Coming soon.",
- "style": "hype",
- "groove": "hype",
- "key": 55,
- "cam": "push",
  "look": {
   "top": "#ffd166",
   "pants": "#1b1b3a",
   "hair": "#3a2a20"
  },
- "caption": "\"I'll do it later\" ... and the week is over 😅 A plan with reminders: that's TraineeTrail, coming soon. Comment the day you'll start 👇",
- "end_after_payoff": true
+ "set": "bedroom",
+ "style": "hype",
+ "groove": "hype",
+ "key": 55,
+ "format": "learn",
+ "sting": "none",
+ "bpm_q": 84,
+ "bpm_app": 96,
+ "cta": "",
+ "timer_label": "",
+ "options": [],
+ "answer": null,
+ "end_after_payoff": true,
+ "caption": "Monday: tomorrow. Wednesday: tomorrow. Sunday: oh no 😅 Which day do you choose?",
+ "beats": [
+  {
+   "t": "Monday: I'll train tomorrow.",
+   "moves": [
+    "shrug",
+    "sit"
+   ],
+   "who": "me",
+   "cam": "mid",
+   "sfx": [
+    [
+     0,
+     "hit"
+    ]
+   ]
+  },
+  {
+   "t": "Wednesday: definitely tomorrow.",
+   "moves": [
+    "shrug",
+    "hips"
+   ],
+   "who": "me",
+   "cam": "close",
+   "sfx": [
+    [
+     0,
+     "whoosh"
+    ]
+   ]
+  },
+  {
+   "t": "Sunday: where did the week go?!",
+   "moves": [
+    "shock",
+    "crouch"
+   ],
+   "who": "me",
+   "mood": "shock",
+   "fast": 1,
+   "cam": "low",
+   "stop": 1,
+   "sfx": [
+    [
+     0,
+     "scratch"
+    ]
+   ]
+  },
+  {
+   "t": "You're not lazy. You just had no plan.",
+   "moves": [
+    "heart",
+    "shrug"
+   ],
+   "cam": "mid"
+  },
+  {
+   "t": "Pick one day and one tiny task. Write it down now.",
+   "moves": [
+    "pointup",
+    "point"
+   ],
+   "cam": "wide",
+   "list": [
+    "one day",
+    "one tiny task",
+    "write it down"
+   ]
+  },
+  {
+   "t": "Or let TraineeTrail plan it, with reminders.",
+   "moves": [
+    "heart",
+    "clap"
+   ],
+   "app": 0
+  },
+  {
+   "t": "Which day do you choose?",
+   "moves": [
+    "point",
+    "shrug"
+   ],
+   "cam": "close",
+   "pill": "TraineeTrail · coming soon"
+  }
+ ],
+ "hook": "Monday: I'll train tomorrow.",
+ "question": "Wednesday: definitely tomorrow.",
+ "explain": "You're not lazy. You just had no plan.",
+ "reveal": "Which day do you choose?"
 }
