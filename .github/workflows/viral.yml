@@ -1,0 +1,27 @@
+name: Viral scout
+on:
+  schedule:
+    - cron: "17 4 * * 1"   # every Monday morning
+  workflow_dispatch:
+    inputs:
+      days:
+        description: "Look back this many days"
+        default: "30"
+permissions:
+  contents: read
+jobs:
+  scout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 team/viral_scout.py
+        env:
+          YT_API_KEY: ${{ secrets.YT_API_KEY }}
+          DAYS: ${{ github.event.inputs.days }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: viral
+          path: viral_out
+          if-no-files-found: ignore
+          retention-days: 7
