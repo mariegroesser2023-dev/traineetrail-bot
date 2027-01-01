@@ -1633,6 +1633,14 @@
    "status": "waiting",
    "decided": 1798841053.0940583,
    "format": "challenge"
+  },
+  "780d9f8df6f941da": {
+   "name": "83_rhyme_night.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@84a1d632df20d0608d9b740ab0c300ab0d4a1d18/queue/83_rhyme_night.mp4",
+   "caption": "Rap challenge: end every line with the word \ud83c\udfa4 night \u00b7 light \u00b7 fight \u00b7 right. Comment your best line \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798841054.4808865,
+   "format": "rhyme"
   }
  },
  "secretary_day": "2027-01-01",
