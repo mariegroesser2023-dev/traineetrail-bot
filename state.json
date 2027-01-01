@@ -1537,6 +1537,14 @@
    "status": "waiting",
    "decided": 1798841035.5974033,
    "format": "abc"
+  },
+  "c8b6c130f86a3542": {
+   "name": "35_genre_hiphop.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@84a1d632df20d0608d9b740ab0c300ab0d4a1d18/queue/35_genre_hiphop.mp4",
+   "caption": "Flow is not speed. Try this with one word \ud83c\udfa4\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798841037.1236308,
+   "format": "learn"
   }
  },
  "secretary_day": "2027-01-01",
