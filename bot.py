@@ -437,6 +437,9 @@ def post_next(state):
     now = time.time()
     times = [v.get("posted") or v["slot_used"] for v in state["videos"].values() if ("posted" in v or "slot_used" in v) and not v.get("extra")]   # videos you asked for yourself do not use up a slot
     force = state.pop("force_send", False)
+    if not force and not state.get("pick") and dt.datetime.now(TZ).hour >= 17:   # safety net: by 17:00 at least one video must have reached you today
+        _t0 = dt.datetime.now(TZ).replace(hour=0, minute=0, second=0, microsecond=0).timestamp()
+        if not any(v.get("posted", 0) >= _t0 for v in state["videos"].values()): force = True
     if not force and not state.get("pick") and dt.datetime.now(TZ).hour >= 9:   # Annie series: one new episode EVERY day, independent of the posting slots, from 09:00 on
         today0 = dt.datetime.now(TZ).replace(hour=0, minute=0, second=0, microsecond=0).timestamp()
         if not any("annie" in v["name"] and v.get("posted", 0) >= today0 for v in state["videos"].values()):
@@ -456,9 +459,6 @@ def post_next(state):
         hit = [v for v in ready if v["name"] == nm]
         state["plan"].remove(nm)
         if hit: video = hit[0]; break
-    if not force and not state.get("pick") and dt.datetime.now(TZ).hour >= 17:   # safety net: by 17:00 at least one video must have reached you today
-        _t0 = dt.datetime.now(TZ).replace(hour=0, minute=0, second=0, microsecond=0).timestamp()
-        if not any(v.get("posted", 0) >= _t0 for v in state["videos"].values()): force = True
     pick = state.pop("pick", None)
     if pick:
         chosen = [v for v in state["videos"].values() if v["name"].startswith(pick) and v["status"] in ("waiting", "approved")]
