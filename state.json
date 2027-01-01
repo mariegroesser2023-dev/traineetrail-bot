@@ -1,5 +1,5 @@
 {
- "offset": 303885820,
+ "offset": 303885822,
  "videos": {
   "1bf266b43ddfdef5": {
    "name": "04_voice_crack.mp4",
@@ -1271,11 +1271,12 @@
    "name": "69_knees_and_jump.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@c6285b5990378a11ca8c7ac1a90936fb3a45035e/queue/69_knees_and_jump.mp4",
    "caption": "Knee, knee, jump: 10 seconds on the beat. Out of breath yet? Tell me below \ud83d\udc47 TraineeTrail is coming soon.\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "posted",
+   "status": "skipped",
    "decided": 1798820931.1514647,
    "format": "challenge",
-   "posted": 1798822537.271021,
-   "extra": true
+   "extra": true,
+   "liked": false,
+   "confirmed": false
   },
   "5010af1a47b5f891": {
    "name": "74_annie_day3.mp4",
