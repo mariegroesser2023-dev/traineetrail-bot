@@ -2,7 +2,7 @@
  "id": "69_knees_and_jump",
  "sting": "none",
  "bpm_q": 76,
- "bpm_app": 108,
+ "bpm_app": 84,
  "melody": [
   [
    64,
@@ -49,5 +49,6 @@
  "pattern": "LLRJRJLR",
  "end_after_payoff": true,
  "logo_flash": true,
- "knees": true
+ "knees": true,
+ "tempo": 84
 }

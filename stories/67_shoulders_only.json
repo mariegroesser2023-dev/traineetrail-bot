@@ -2,7 +2,7 @@
  "id": "67_shoulders_only",
  "sting": "none",
  "bpm_q": 76,
- "bpm_app": 108,
+ "bpm_app": 84,
  "melody": [
   [
    64,
@@ -49,5 +49,6 @@
  "shoulders": true,
  "pattern": "LRLRBLRB",
  "end_after_payoff": true,
- "logo_flash": true
+ "logo_flash": true,
+ "tempo": 84
 }
