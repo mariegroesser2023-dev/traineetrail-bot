@@ -65,3 +65,5 @@ Annie stakes (decided by Claude, user OK Dec 30): if she fails the audition, she
 Annie variety rule (user, Dec 30): every Annie episode is a DIFFERENT kind of practice (day 1 hold a note, day 2 shoulders dance, then rap, rhythm, breathing, vote episode...). Never two same types in a row. If the user already posted a challenge today, the next Annie video must not be a challenge of the same type.
 Annie rule (user, Dec 30): EVERY Annie video must explain in the video (hook) that she lost a bet and has 30 days to audition. Checked by StoryReviewer.
 Annie story update (user, Dec 30 15:51): Annie lost a bet with her friends: she must PERFORM AT THE NEXT SCHOOL CONCERT (30 days away; day 1 said audition). Each video: say the bet + days left, say she trains with TraineeTrail, name the exercise (e.g. shoulder isolation), ask to follow.
+
+Body-part challenges (user, Jan 1): patterns must not be a plain L,R,L,R loop; mix L, R and jumps in uneven order. Not only isolations.

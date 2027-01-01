@@ -25,8 +25,8 @@
  "labels": [],
  "beat": true,
  "set": "studio",
- "hook": "Knees up. One at a time. On the beat.",
- "question": "Lift the knee you see: left or right. Never both.",
+ "hook": "Knees up. Random order. On the beat.",
+ "question": "Lift the knee you see. Jump when it says jump.",
  "tag1": {
   "text": "🦵 Knees up",
   "color": "#ff6b9d"
@@ -45,8 +45,8 @@
   "pants": "#2a1b4a",
   "hair": "#ffe14d"
  },
- "caption": "Knees up, 10 seconds: left, right, never both. Keep the beat! Did you make it? Tell me below 👇 TraineeTrail is coming soon.",
- "pattern": "LRLRLRLR",
+ "caption": "Knees up, 10 seconds: left, right, and a jump! Keep the beat. Did you make it? Tell me below 👇 TraineeTrail is coming soon.",
+ "pattern": "LRRLJRLJ",
  "end_after_payoff": true,
  "logo_flash": true,
  "knees": true
