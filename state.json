@@ -1098,7 +1098,7 @@
    "name": "54_meme_one_line.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@d9a14a04792d0a47387c373977b094856f6b9f20/queue/54_meme_one_line.mp4",
    "caption": "You just wrote one good line. So you say it again. Louder \ud83d\ude0e Tag a rapper who does this \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "skipped",
    "decided": 1798622759.7009194,
    "format": "meme"
   },
@@ -1712,6 +1712,14 @@
    "caption": "\"I'm busy tonight\" \ud83c\udfa4 Send this to the friend who's always \"busy\" \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
    "status": "waiting",
    "decided": 1798846200.7180665,
+   "format": "meme"
+  },
+  "599dc3e7dd946415": {
+   "name": "54_meme_one_line.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@58996225ed9f1fb2703c5ce7b4c679e0bedeb2ea/queue/54_meme_one_line.mp4",
+   "caption": "You wrote ONE good line \ud83d\ude0e Help: what's the next line? \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798846455.0660446,
    "format": "meme"
   }
  },
