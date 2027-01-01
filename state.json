@@ -1350,7 +1350,7 @@
    "name": "75_meme_five_stages.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@bcaf38ed04a9abcf3cf73614b7e2ec9aa3906c8e/queue/75_meme_five_stages.mp4",
    "caption": "The 5 stages of learning a choreography \ud83d\ude05 Which stage are you at? Tell me below \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "skipped",
    "decided": 1798828883.760853,
    "format": "meme"
   },
@@ -1424,6 +1424,14 @@
    "caption": "You're just buying milk. Then YOUR song plays \ud83e\udd5b\ud83d\udc83 Which song does this to you? \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
    "status": "waiting",
    "decided": 1798835932.4431086,
+   "format": "meme"
+  },
+  "32496410024836e6": {
+   "name": "75_meme_five_stages.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@4194ce21217d1b5442c21cc64d53ed8af09abf42/queue/75_meme_five_stages.mp4",
+   "caption": "The 5 stages of learning a dance \ud83d\udc83 Which stage are you in right now? 1 to 5 \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798836381.446025,
    "format": "meme"
   }
  },
