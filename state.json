@@ -1106,7 +1106,7 @@
    "name": "12_freeze_auditions.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@54c83068b3f01d5e44b96878f3c250d68ccbf209/queue/12_freeze_auditions.mp4",
    "caption": "Freeze at auditions? TraineeTrail gives you a weekly plan, video feedback and audition prep \ud83c\udfa4 Coming soon, follow!\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "skipped",
    "decided": 1798623083.222535,
    "format": "callout"
   },
@@ -1681,6 +1681,14 @@
    "status": "waiting",
    "decided": 1798844182.5728285,
    "format": "challenge"
+  },
+  "431d4311aa5178b3": {
+   "name": "12_freeze_auditions.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@de471ac5a2836524afd8d798076fcee58b06efe6/queue/12_freeze_auditions.mp4",
+   "caption": "Do you freeze at auditions? Practise the first 10 seconds, not only the song \ud83c\udfa4\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798844875.0855672,
+   "format": "callout"
   }
  },
  "secretary_day": "2027-01-01",
