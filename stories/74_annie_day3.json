@@ -25,8 +25,8 @@
  "labels": [],
  "beat": true,
  "set": "bedroom",
- "hook": "Annie lost a bet. School concert in 27 days.",
- "question": "She trains with TraineeTrail. Day 3: knees up. Lift the knee you see, never both.",
+ "hook": "Annie lost a bet. School concert in 26 days.",
+ "question": "She trains with TraineeTrail. Day 4: knees up and jumps. Move when it falls.",
  "tag1": {
   "text": "🦵 Knees up",
   "color": "#ff6b9d"
@@ -35,7 +35,7 @@
   "text": "🦵 Left · Right",
   "color": "#6bd5ff"
  },
- "reveal": "Day 3 done. Follow to train with Annie again tomorrow.",
+ "reveal": "Day 4 done. Follow to train with Annie again tomorrow.",
  "style": "dance",
  "groove": "dance",
  "key": 59,
@@ -45,7 +45,7 @@
   "pants": "#2a1b4a",
   "hair": "#ffe14d"
  },
- "caption": "Annie lost a bet with her friends: she has to perform at the next school concert 😬 27 days left! She trains with TraineeTrail (coming soon) 🎤 Day 3: knees up, 10 seconds. Left, right, never both! Follow to train with Annie again tomorrow!",
+ "caption": "Annie lost a bet with her friends: she has to perform at the next school concert 😬 26 days left! She trains with TraineeTrail (coming soon) 🎤 Day 4: knees up and jumps, 10 seconds. Move when it lands on the line! Follow to train with Annie again tomorrow!",
  "pattern": "LRRLJRLJ",
  "end_after_payoff": true,
  "logo_flash": true,
