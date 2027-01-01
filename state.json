@@ -1433,6 +1433,14 @@
    "status": "waiting",
    "decided": 1798836381.446025,
    "format": "meme"
+  },
+  "aa1e212d09e7616f": {
+   "name": "82_hold_the_a.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@6e98de65de7e9c806e90536d2938e449a580884c/queue/82_hold_the_a.mp4",
+   "caption": "Can you hold the low note A for 10 seconds? \ud83c\udfa4 Easy or hard? \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798836955.846673,
+   "format": "challenge"
   }
  },
  "secretary_day": "2027-01-01",
