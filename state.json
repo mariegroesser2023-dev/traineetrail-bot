@@ -1066,7 +1066,7 @@
    "name": "66_meme_body_vs_brain.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@d39162a6a33c42ef73dfb11ffeb857fd060d7b1c/queue/66_meme_body_vs_brain.mp4",
    "caption": "Rest day: my body vs. my brain \ud83d\ude05 Tag the friend who can't stop practising \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "skipped",
    "decided": 1798560365.4052355,
    "format": "meme"
   },
@@ -1729,6 +1729,14 @@
    "status": "waiting",
    "decided": 1798847141.2521985,
    "format": "abc"
+  },
+  "282cd14ae014316d": {
+   "name": "66_meme_body_vs_brain.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@f5929d67d6cde4de27034b0b3daa935f28720c0d/queue/66_meme_body_vs_brain.mp4",
+   "caption": "Rest day, they said \ud83d\ude34 Whose brain does this too? \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798847517.1219807,
+   "format": "meme"
   }
  },
  "secretary_day": "2027-01-01",
