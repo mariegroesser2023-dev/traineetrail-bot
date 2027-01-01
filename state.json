@@ -370,7 +370,7 @@
    "name": "05_music_stops.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@e431afa0d435053a885d5272a11a45caf6d80bfe/queue/05_music_stops.mp4",
    "caption": "The music stopped mid-song. What would you do? Comment A, B or C \ud83c\udfa4\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "skipped",
    "decided": 1798671607.223926,
    "format": "abc",
    "reviewed": true,
@@ -1409,6 +1409,14 @@
    "status": "waiting",
    "decided": 1798834978.597382,
    "format": "meme"
+  },
+  "ea979f2d1cdd5408": {
+   "name": "05_music_stops.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@d1c0de00e0c3e07f334d95ef2d2d23eb6e151f13/queue/05_music_stops.mp4",
+   "caption": "The music died mid-song \ud83d\ude31 What do you do?\nTell me A, B or C \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798835612.69505,
+   "format": "abc"
   }
  },
  "secretary_day": "2027-01-01",
