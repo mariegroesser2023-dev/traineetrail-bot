@@ -1366,7 +1366,7 @@
    "name": "77_annie_flop.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@959c03a0de5a0c162636e9cfeab26e99ab87058d/queue/77_annie_flop.mp4",
    "caption": "Annie lost a bet with her friends: she has to perform at the next school concert \ud83d\ude2c 25 days left! Day 5: her voice cracked in front of her friend. What would you do? She trains with TraineeTrail (coming soon) \ud83c\udfa4 Follow to train with Annie again tomorrow!\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "skipped",
    "decided": 1798832171.776622,
    "format": "meme"
   },
@@ -1641,6 +1641,14 @@
    "status": "waiting",
    "decided": 1798841054.4808865,
    "format": "rhyme"
+  },
+  "c034505c3f48dc5b": {
+   "name": "77_annie_flop.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@49bb2281beee39bbb056054325754f7e4e83bd20/queue/77_annie_flop.mp4",
+   "caption": "Annie is screaming at the milk \ud83e\udd5b She lost a bet: in 25 days she has to sing at the school concert. If she fails, she sings as a chicken \ud83d\udc14 Where's the weirdest place YOU sing? She trains with TraineeTrail (coming soon). Follow to train with Annie again tomorrow!\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798841662.9751394,
+   "format": "meme"
   }
  },
  "secretary_day": "2027-01-01",
