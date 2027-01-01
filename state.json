@@ -1229,7 +1229,7 @@
    "name": "53_meme_warmup.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@2a2a344a991977fd582ec712cb5deb250c7d7fd8/queue/53_meme_warmup.mp4",
    "caption": "Warm-up time before the audition: mi, mi, mi, mi. Yes, I'm that person \ud83d\ude05 Tag the friend who does this \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "skipped",
    "decided": 1798804975.530818,
    "format": "meme"
   },
@@ -1441,6 +1441,14 @@
    "status": "waiting",
    "decided": 1798836955.846673,
    "format": "challenge"
+  },
+  "be81c972ea3a5ff3": {
+   "name": "53_meme_warmup.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@5c5dbd4718bd0a89e292ac6a1de5d414075fb018/queue/53_meme_warmup.mp4",
+   "caption": "\"You sound like a goat\" \ud83d\udc10 Who in your house makes this noise? \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798837275.5110343,
+   "format": "meme"
   }
  },
  "secretary_day": "2027-01-01",
