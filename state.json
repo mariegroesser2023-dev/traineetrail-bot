@@ -1,5 +1,5 @@
 {
- "offset": 303885815,
+ "offset": 303885817,
  "videos": {
   "1bf266b43ddfdef5": {
    "name": "04_voice_crack.mp4",
@@ -1291,11 +1291,13 @@
    "name": "74_annie_day3.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@c7752d92444dd4288584f01fe61c9d3962ff84df/queue/74_annie_day3.mp4",
    "caption": "Annie lost a bet with her friends: she has to perform at the next school concert \ud83d\ude2c 27 days left! She trains with TraineeTrail (coming soon) \ud83c\udfa4 Day 3: knees up, 10 seconds. Left, right, never both! Follow to train with Annie again tomorrow!\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "posted",
+   "status": "unposted",
    "decided": 1798814332.4446535,
    "format": "challenge",
-   "posted": 1798817551.408349,
-   "extra": true
+   "extra": true,
+   "liked": false,
+   "confirmed": false,
+   "unposted_day": "2027-01-01"
   }
  },
  "secretary_day": "2027-01-01",
