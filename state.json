@@ -1159,7 +1159,7 @@
    "name": "53_meme_warmup.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@f80a21b04c258a95035393e5babf96c5154f054e/queue/53_meme_warmup.mp4",
    "caption": "Warm-up time before the audition: mi, mi, mi, mi. Yes, I'm that person \ud83d\ude05 Tag the friend who does this \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "skipped",
    "decided": 1798622506.8662038,
    "format": "meme"
   },
@@ -1291,6 +1291,14 @@
    "status": "waiting",
    "decided": 1798804503.8875268,
    "format": "abc"
+  },
+  "e611a8ad787304de": {
+   "name": "53_meme_warmup.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@2a2a344a991977fd582ec712cb5deb250c7d7fd8/queue/53_meme_warmup.mp4",
+   "caption": "Warm-up time before the audition: mi, mi, mi, mi. Yes, I'm that person \ud83d\ude05 Tag the friend who does this \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798804975.530818,
+   "format": "meme"
   }
  },
  "secretary_day": "2027-01-01",
