@@ -11,7 +11,6 @@
  "13_new_choreo",
  "26_missed_note",
  "27_skip_warmup",
- "15_slow_choreo",
  "17_hold_the_g",
  "34_genre_rnb",
  "36_genre_kpop",
@@ -65,5 +64,6 @@
  "32_app_surprise",
  "67_shoulders_only",
  "12_freeze_auditions",
- "24_louder_is_better"
+ "24_louder_is_better",
+ "15_slow_choreo"
 ]
