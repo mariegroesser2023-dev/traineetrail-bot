@@ -446,7 +446,7 @@
    "name": "24_louder_is_better.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@e431afa0d435053a885d5272a11a45caf6d80bfe/queue/24_louder_is_better.mp4",
    "caption": "Myth: louder is better. Fact: control matters more \ud83c\udfa4\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "skipped",
    "decided": 1798671607.2239316,
    "format": "myth",
    "reviewed": true,
@@ -1689,6 +1689,14 @@
    "status": "waiting",
    "decided": 1798844875.0855672,
    "format": "callout"
+  },
+  "bd389bc00aea36e3": {
+   "name": "24_louder_is_better.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@fcaac4448e1e9573c1aba0f7faa78133aa6e28e8/queue/24_louder_is_better.mp4",
+   "caption": "Myth: louder is better. Test it: sing your chorus at half volume \ud83c\udfa4\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798845442.6527002,
+   "format": "myth"
   }
  },
  "secretary_day": "2027-01-01",
