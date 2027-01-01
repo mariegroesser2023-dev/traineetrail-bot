@@ -952,7 +952,7 @@
    "status": "posted",
    "decided": 1798417698.6209075,
    "format": "challenge",
-   "posted": 1798540640.9634936,
+   "posted": 1798543000,
    "extra": true,
    "confirmed": true
   },
@@ -1206,7 +1206,7 @@
    "extra": true,
    "confirmed": true,
    "unposted_day": "2026-12-30",
-   "posted": 1798817480.6049638
+   "posted": 1798543000
   },
   "418aa620262609d8": {
    "name": "32_app_surprise.mp4",
@@ -1252,12 +1252,13 @@
    "name": "73_annie_day2.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@dabfc6836eaeeb6fced76d903330ea6ca84d6561/queue/73_annie_day2.mp4",
    "caption": "Annie lost a bet: 30 days to audition \ud83d\ude2c Day 2: shoulders only, 10 seconds. Keep your head still! She trains with TraineeTrail (coming soon) \ud83c\udfa4 Will she make it? Follow to train with Annie tomorrow!\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "skipped",
+   "status": "posted",
    "decided": 1798671607.2239394,
    "format": "challenge",
    "extra": true,
-   "confirmed": false,
-   "unposted_day": "2026-12-30"
+   "confirmed": true,
+   "unposted_day": "2026-12-30",
+   "posted": 1798640000
   },
   "3cd688a8ee1da025": {
    "name": "73_annie_day2.mp4",
@@ -1266,7 +1267,7 @@
    "status": "posted",
    "decided": 1798642994.8342175,
    "format": "challenge",
-   "posted": 1798643775.1546924,
+   "posted": 1798640000,
    "extra": true,
    "confirmed": true
   },
