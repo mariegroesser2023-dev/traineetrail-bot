@@ -1,0 +1,80 @@
+{
+ "id": "75_meme_five_stages",
+ "sting": "none",
+ "cta": "",
+ "timer_label": "",
+ "answer": null,
+ "bpm_q": 76,
+ "bpm_app": 96,
+ "melody": [
+  [
+   64,
+   0.45
+  ],
+  [
+   67,
+   0.45
+  ],
+  [
+   71,
+   0.5
+  ]
+ ],
+ "caption": "The 5 stages of learning a choreography 😅 Which stage are you at? Tell me below 👇",
+ "format": "meme",
+ "speak": "",
+ "labels": [],
+ "question": "Stage 1:",
+ "reveal": "Stage 5: just vibe.",
+ "set": "street",
+ "hook": "5 stages of learning a choreography.",
+ "options": [],
+ "style": "pop",
+ "groove": "pop",
+ "key": 62,
+ "cam": "orbit",
+ "look": {
+  "top": "#06d6a0",
+  "pants": "#22223b",
+  "hair": "#2d2d2d"
+ },
+ "explain": "This is easy. Stage 2: wait, which foot?",
+ "speak_q": "Stage one.",
+ "sm": [
+  {
+   "moves": [
+    "clap",
+    "point"
+   ],
+   "mood": "smile"
+  },
+  {
+   "moves": [
+    "stepL",
+    "stepR"
+   ],
+   "mood": "smile"
+  },
+  {
+   "moves": [
+    "shock",
+    "shrug"
+   ],
+   "mood": "shock"
+  },
+  {
+   "moves": [
+    "armsup",
+    "hips"
+   ],
+   "mood": "smile"
+  }
+ ],
+ "sfx": [
+  [
+   1,
+   0,
+   "whoosh"
+  ]
+ ]
+}

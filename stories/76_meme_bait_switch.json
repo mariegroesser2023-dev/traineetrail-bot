@@ -1,0 +1,81 @@
+{
+ "id": "76_meme_bait_switch",
+ "sting": "none",
+ "cta": "",
+ "timer_label": "",
+ "answer": null,
+ "bpm_q": 76,
+ "bpm_app": 96,
+ "melody": [
+  [
+   64,
+   0.45
+  ],
+  [
+   67,
+   0.45
+  ],
+  [
+   71,
+   0.5
+  ]
+ ],
+ "caption": "She looks like a pro... until the beat drops 😂 Tag a friend who danced like this in their first class 👇",
+ "format": "meme",
+ "speak": "",
+ "labels": [],
+ "question": "Then the beat drops.",
+ "reveal": "Every dancer, first class.",
+ "set": "street",
+ "hook": "She looks like a pro.",
+ "options": [],
+ "style": "pop",
+ "groove": "pop",
+ "key": 62,
+ "cam": "orbit",
+ "look": {
+  "top": "#06d6a0",
+  "pants": "#22223b",
+  "hair": "#2d2d2d"
+ },
+ "explain": "Left foot. Right foot. The same foot.",
+ "speak_q": "Then the beat drops.",
+ "sm": [
+  {
+   "moves": [
+    "point",
+    "armsup"
+   ],
+   "mood": "smile"
+  },
+  {
+   "moves": [
+    "hips",
+    "stepL"
+   ],
+   "mood": "smile"
+  },
+  {
+   "moves": [
+    "stepL",
+    "stepL"
+   ],
+   "mood": "shock",
+   "fast": true
+  },
+  {
+   "moves": [
+    "shrug",
+    "heart"
+   ],
+   "mood": "smile"
+  }
+ ],
+ "sfx": [
+  [
+   2,
+   0,
+   "scratch"
+  ]
+ ]
+}

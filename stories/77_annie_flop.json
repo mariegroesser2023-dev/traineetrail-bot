@@ -1,0 +1,80 @@
+{
+ "id": "77_annie_flop",
+ "sting": "none",
+ "cta": "",
+ "timer_label": "",
+ "answer": null,
+ "bpm_q": 76,
+ "bpm_app": 96,
+ "melody": [
+  [
+   64,
+   0.45
+  ],
+  [
+   67,
+   0.45
+  ],
+  [
+   71,
+   0.5
+  ]
+ ],
+ "caption": "Annie lost a bet with her friends: she has to perform at the next school concert 😬 25 days left! Her flop of the week: a voice crack. She trains with TraineeTrail (coming soon) 🎤 Follow to train with Annie again tomorrow!",
+ "format": "meme",
+ "speak": "",
+ "labels": [],
+ "question": "Day 5. She trains with TraineeTrail. Her flop of the week:",
+ "reveal": "She keeps training. Follow to train with Annie again tomorrow.",
+ "set": "bedroom",
+ "hook": "Annie lost a bet. School concert in 25 days.",
+ "options": [],
+ "style": "pop",
+ "groove": "pop",
+ "key": 62,
+ "cam": "orbit",
+ "look": {
+  "top": "#ff6b9d",
+  "pants": "#2a1b4a",
+  "hair": "#ffe14d"
+ },
+ "explain": "Her voice cracked on the high note. In front of her friends.",
+ "speak_q": "Her flop of the week.",
+ "sm": [
+  {
+   "moves": [
+    "wave",
+    "clap"
+   ],
+   "mood": "smile"
+  },
+  {
+   "moves": [
+    "point",
+    "shrug"
+   ],
+   "mood": "smile"
+  },
+  {
+   "moves": [
+    "shock",
+    "shock"
+   ],
+   "mood": "shock"
+  },
+  {
+   "moves": [
+    "shrug",
+    "heart"
+   ],
+   "mood": "smile"
+  }
+ ],
+ "sfx": [
+  [
+   2,
+   1.0,
+   "trombone"
+  ]
+ ]
+}
