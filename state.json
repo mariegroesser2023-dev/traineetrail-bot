@@ -401,7 +401,7 @@
    "name": "13_new_choreo.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@e431afa0d435053a885d5272a11a45caf6d80bfe/queue/13_new_choreo.mp4",
    "caption": "Everyone knows the choreo. You don't. What would you do? Comment A, B or C \ud83c\udfa4\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "skipped",
    "decided": 1798671607.2239296,
    "format": "abc",
    "reviewed": true,
@@ -1721,6 +1721,14 @@
    "status": "waiting",
    "decided": 1798846455.0660446,
    "format": "meme"
+  },
+  "af59628a3cdc5cad": {
+   "name": "13_new_choreo.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@d1f3ec86dcf82f3859f8244ee5248b513b208ade/queue/13_new_choreo.mp4",
+   "caption": "Everyone knows the choreo except you \ud83d\ude33 What do you do?\nTell me A, B or C \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798847141.2521985,
+   "format": "abc"
   }
  },
  "secretary_day": "2027-01-01",
