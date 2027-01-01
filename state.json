@@ -1032,7 +1032,7 @@
    "name": "55_meme_neighbours.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@8feb228ae38d7e7db037060ec7ff430226792c1e/queue/55_meme_neighbours.mp4",
    "caption": "Your neighbours when you rehearse the same line ten times \ud83d\ude02 Tag the friend who does this \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "skipped",
    "decided": 1798542999.0067098,
    "format": "meme",
    "reviewed": true,
@@ -1473,6 +1473,14 @@
    "status": "waiting",
    "decided": 1798838682.5337427,
    "format": "tip"
+  },
+  "f35f7e76edd765ed": {
+   "name": "55_meme_neighbours.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@2d0fdfcd258f3f72b21720433f5832c741a541c0/queue/55_meme_neighbours.mp4",
+   "caption": "Your neighbours on day five \ud83d\ude29 Which line do they already know by heart? \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798839065.0355668,
+   "format": "meme"
   }
  },
  "secretary_day": "2027-01-01",
