@@ -140,6 +140,37 @@ def impact(g=1.):
     n=int(.9*SR);t=np.arange(n)/SR;f=45+90*np.exp(-t*14);y=np.sin(2*np.pi*np.cumsum(f)/SR)*np.exp(-t*4.5)
     y+=signal.sosfilt(signal.butter(2,[800,6000],"bandpass",fs=SR,output="sos"),rng.standard_normal(n))*np.exp(-t*18)*.5
     return y/abs(y).max()*g
+# sound-effect library (own synthesis, nothing copied): used sparingly, each one supports a moment in the story
+def _bp(x,lo,hi): return signal.sosfilt(signal.butter(2,[lo,hi],"bandpass",fs=SR,output="sos"),x)
+def whoosh(d=.5):
+    n=int(d*SR);t=np.arange(n)/SR;nz=rng.standard_normal(n);env=np.sin(np.pi*np.clip(t/d,0,1))**2
+    y=np.zeros(n);k=40
+    for i in range(k): a=int(i*n/k);b=int((i+1)*n/k);c=500+5000*(i/k)**1.5;y[a:b]=_bp(nz,c*.7,c*1.3)[a:b]
+    y*=env;return y/abs(y).max()
+def heartbeat(d,bpm=70):
+    n=int(d*SR);y=np.zeros(n);step=60/bpm;tt=np.arange(int(.25*SR))/SR
+    thud=np.sin(2*np.pi*55*tt)*np.exp(-tt*22)
+    for k in range(int(d/step)):
+        for off,g in((0,1),(.27,.7)):
+            i=int((k*step+off)*SR);a=thud[:max(0,min(len(thud),n-i))]*g;y[i:i+len(a)]+=a
+    return y
+def trombone(d=1.6):
+    n=int(d*SR);t=np.arange(n)/SR;notes=[(233,.4),(220,.4),(208,.4),(196,.8)];f=np.zeros(n)
+    p=0
+    for hz_,dd in notes:
+        a,b=int(p*SR),min(n,int((p+dd)*SR));f[a:b]=hz_;p+=dd
+    f[int(p*SR-.0):]=f[int(p*SR-.0):]
+    f=np.where(f==0,196,f);f[int(1.2*SR):]=196*2**(-np.clip((t[int(1.2*SR):]-1.2)*.9,0,.9)/12*3)  # final note slides down
+    ph=2*np.pi*np.cumsum(f)/SR;y=sum(np.sin(h*ph)/h for h in range(1,9));y=y*np.clip(t*30,0,1)*np.clip((d-t)*8,0,1)*(1+.08*np.sin(2*np.pi*5*t))
+    return y/abs(y).max()
+def scratch():
+    n=int(.35*SR);t=np.arange(n)/SR;f=600*np.exp(-t*6)+150;ph=2*np.pi*np.cumsum(f)/SR
+    y=(np.sign(np.sin(ph))*.6+rng.standard_normal(n)*.4);y=_bp(y,700,6000)*np.clip(1-t/.35,0,1)*np.clip(t*60,0,1);return y/abs(y).max()
+def sfx_named(name):
+    return {"whoosh":lambda:whoosh(.5)*.35,"heartbeat":lambda:heartbeat(3,72)*.5,"trombone":lambda:trombone()*.3,"scratch":lambda:scratch()*.35,"boom":lambda:impact(.6),"riser":lambda:riser(1.0)*.25}[name]()
+# story-specific effects: "sfx":[[scene, seconds into the scene, "name"], ...]; abc quizzes get a heartbeat under the countdown
+for sc_,off_,nm_ in STORY.get("sfx",[]): put("fx",starts[sc_]+off_,sfx_named(nm_))
+if FMT=="abc" and "sfx" not in STORY: put("fx",starts[2]-.05,heartbeat(3.2,72)*.4)
 if FMT!="rhyme":
     if starts[3]>1.4: put("fx",starts[3]-.9,riser(.9)*.22)
     put("fx",starts[3],impact(.4))

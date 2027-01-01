@@ -71,3 +71,5 @@ Body-part challenges (user, Jan 1): patterns must not be a plain L,R,L,R loop; m
 Body-part challenges (user, Jan 1): moves FALL FROM ABOVE in lanes (L/R lanes, wide bar = jump/both) and land on a hit line, so viewers react instead of reading a list. Own design (not copied from other creators).
 
 Body-part challenges speed (user, Jan 1): 108 BPM was too fast to keep up; now 84 BPM (tempo + bpm_app).
+
+Sound effects (user, Jan 1, idea from a 'sound effects 101' video: meme / transition / suspense sounds): own synthesized effects only, used sparingly: suspense (riser, heartbeat under abc countdown, impact on reveal), transition (whoosh at a time jump), meme (sad trombone on a fail, record scratch on a caught moment). Per story: "sfx": [[scene, seconds, name]].
