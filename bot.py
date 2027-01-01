@@ -17,15 +17,17 @@ HOLIDAYS = {dt.date.fromisoformat(d) for d in (
 VACATIONS = [(dt.date(2026, 12, 21), dt.date(2027, 1, 8)), (dt.date(2027, 3, 29), dt.date(2027, 4, 9)),
              (dt.date(2027, 7, 1), dt.date(2027, 8, 31)), (dt.date(2027, 10, 18), dt.date(2027, 10, 29)), (dt.date(2027, 12, 22), dt.date(2028, 1, 7))]
 
+def is_school_day(day):
+    return day.weekday() < 5 and day not in HOLIDAYS and not any(a <= day <= b for a, b in VACATIONS)
+
 def slot_hours(day):
-    """Berlin posting hours for a date: 08:00 and 17:00 on school days, 10:00 and 18:00 on weekends, 10:00/14:00/18:00 in school vacations, 1 video at 12:00 on public holidays."""
-    if day in HOLIDAYS:
-        return (12,)                      # public holiday: just 1 video
-    if any(a <= day <= b for a, b in VACATIONS):
-        return (10, 14, 18)               # school vacation: most people are on their phones, so 3 videos
-    if day.weekday() >= 5:
-        return (10, 18)
-    return (8, 17)
+    """Berlin hour of the daily test video. The user posts 2 a day: the Annie episode (see annie_hour) and this one. 17:00 on school days, 12:00 on public holidays, else 18:00."""
+    return (17,) if is_school_day(day) else (12,) if day in HOLIDAYS else (18,)
+
+def annie_hour(day):
+    return 8 if is_school_day(day) else 9
+
+TYPE_NAMES = {"meme": "funny story", "challenge": "challenge", "rhyme": "rap challenge", "abc": "quiz A/B/C", "learn": "learn a style", "callout": "problem story", "myth": "myth", "tip": "tip"}
 
 HOLD_NAMES = ("40_rhyme_xmas",)    # seasonal videos that are out of date: never sent (unless you say "send NN")
 YT_FORMATS = ("tip", "myth", "learn", "callout")   # these go to YouTube (people search there); Instagram gets challenges, Annie, memes, ABC
@@ -426,7 +428,7 @@ def send_youtube(state):
     """Once a day, at the same time as the Instagram video: a different video (tip/myth/learn/callout) with a YouTube title and description."""
     today = str(dt.datetime.now(TZ).date())
     if state.get("yt_day") == today: return
-    pool = sorted((v for v in state["videos"].values() if v["status"] == "waiting" and v.get("format") in YT_FORMATS and not v["name"].startswith(HOLD_NAMES)), key=lambda v: (not v.get("reviewed"), v.get("decided", 0), v["name"]))
+    pool = sorted((v for v in state["videos"].values() if v["status"] == "waiting" and v.get("format") in YT_FORMATS and not v["name"].startswith(HOLD_NAMES) and v["name"] not in state.get("plan", [])), key=lambda v: (not v.get("reviewed"), v.get("decided", 0), v["name"]))
     if not pool: return
     video = pool[0]
     cap = ("▶️ YOUTUBE VIDEO " + video["name"][:2] + " (post it on YouTube Shorts at the same time)\n\nTitle:\n" + yt_title(video) + "\n\nDescription:\n" + video["caption"].split("\n")[0] + "\nTraineeTrail: a training app for singing, dancing and rapping. Coming soon.\n#Shorts #singing #rap #dance")[:1024]
@@ -442,7 +444,7 @@ def post_next(state):
     if not force and not state.get("pick") and dt.datetime.now(TZ).hour >= 17:   # safety net: by 17:00 at least one video must have reached you today
         _t0 = dt.datetime.now(TZ).replace(hour=0, minute=0, second=0, microsecond=0).timestamp()
         if not any(v.get("posted", 0) >= _t0 for v in state["videos"].values()): force = True
-    if not force and not state.get("pick") and dt.datetime.now(TZ).hour >= 9:   # Annie series: one new episode EVERY day, independent of the posting slots, from 09:00 on
+    if not force and not state.get("pick") and dt.datetime.now(TZ).hour >= annie_hour(dt.datetime.now(TZ).date()):   # Annie series: one new episode EVERY day, independent of the posting slot
         today0 = dt.datetime.now(TZ).replace(hour=0, minute=0, second=0, microsecond=0).timestamp()
         if not any("annie" in v["name"] and v.get("posted", 0) >= today0 for v in state["videos"].values()):
             annie = sorted((v["name"] for v in state["videos"].values() if "annie" in v["name"] and v["status"] in ("waiting", "approved")))
@@ -458,17 +460,17 @@ def post_next(state):
         return
     ready.sort(key=lambda v: not v.get("reviewed"))   # videos you marked ✅ Good go first
     video = choose(ready, sorted((v for v in state["videos"].values() if "posted" in v), key=lambda v: v["posted"]))
-    for nm in list(state.get("plan", [])):   # the loaded plan (same order as the Metricool reminders) comes first
-        hit = [v for v in ready if v["name"] == nm]
-        state["plan"].remove(nm)
-        if hit: video = hit[0]; break
+    if not pk:   # the loaded plan comes first, in order; a video that is not rendered yet keeps its place
+        for nm in list(state.get("plan", [])):
+            hit = [v for v in state["videos"].values() if v["name"] == nm and v["status"] in ok_status]
+            if hit: state["plan"].remove(nm); video = hit[0]; break
     pick = state.pop("pick", None)
     if pick:
         chosen = [v for v in state["videos"].values() if v["name"].startswith(pick) and v["status"] in ("waiting", "approved")]
         if chosen: video = chosen[0]
     if not os.environ.get("IG_TOKEN"):  # manual mode: send it to you to post by hand
         digest = next(d for d, v in state["videos"].items() if v is video)
-        cap = ("🎬 VIDEO " + video["name"][:2] + "  ⏰ Time to post!\n\n" + video["caption"] + "\n\n📌 Pin this as your first comment:\n" + first_comment(video))[:1024]
+        cap = ("🎬 VIDEO " + video["name"][:2] + "  ⏰ Time to post!\n🧪 Type: " + ("Annie" if "annie" in video["name"] else TYPE_NAMES.get(video.get("format"), "video")) + "\n\n" + video["caption"] + "\n\n📌 Pin this as your first comment:\n" + first_comment(video))[:1024]
         mk = json.dumps({"inline_keyboard": [[{"text": "👍 Good video", "callback_data": "ok:" + digest}, {"text": "👎 Bad video", "callback_data": "no:" + digest}],
                                            [{"text": "✅ I posted it", "callback_data": "pd:" + digest}, {"text": "❌ Didn't post it", "callback_data": "np:" + digest}],
                                            [{"text": "🔄 Didn't post, send another video", "callback_data": "nw:" + digest}]]})
@@ -564,7 +566,7 @@ def morning(state):
     n = dt.datetime.now(TZ)
     for v in state["videos"].values():   # videos you did not post yesterday come back in the queue
         if v["status"] == "unposted" and v.get("unposted_day") != str(n.date()): v["status"] = "waiting"; v["decided"] = time.time()
-    start = 7 * 60 + 30 if slot_hours(n.date())[0] == 8 else 9 * 60  # free days: later
+    start = 7 * 60 + 30 if is_school_day(n.date()) else 9 * 60  # free days: later
     if n.hour * 60 + n.minute < start or state.get("secretary_day") == str(n.date()) or os.environ.get("JARVIS_ANYTIME"):
         return
     try:

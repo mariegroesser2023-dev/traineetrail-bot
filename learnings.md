@@ -90,3 +90,10 @@ Annie (user, Jan 1): no plain flops. Story arc: she tries -> voice cracks -> pan
 Each beat: t text, v voice (""=silent), who n/me/f/j, moves, mood, cam, friend, set (stage/studio/bedroom/street/shop/bath), opts, list, app 0-2, pill, sfx [[sec or "end", name]], stop (music off). 7-10 beats, 11-21 s, no ad at the end, last beat = a question people can answer. The picture must show what the words say: always check the stills.
 Instagram, Jan 1 (real views): rap challenge 3,355; hold C 2,664; hold E 2,527; rap myth 980; Annie day 2 630; myth perfect pitch 592; Annie 3rd 526; Annie day 1 385; story quiz 267; tips 168-173; self intro 131. Hold-a-note and rap-the-word win clearly.
 Annie posted so far: Day 1, Day 2, and "26 days" (Day 4). Next: 77 = day 5 (25 left), 78 = day 6 (24), 79 = day 7 (23, viewers vote). Day 8 must follow the vote.
+
+## Opening rule (Jan 1, real retention): Annie "26 days" lost 50% after 1 s and 75% after 2 s, average watch 2 s of 26 s. Its opening: a still character and a sentence about someone the viewer does not know.
+First second = something HAPPENS (sound + movement) or a direct challenge to the viewer ("Can you hold this note longer than Annie?"). The bet and the days left come right after it (second 2-5), never as the first line. First line max ~2 s.
+
+## Type test (user, Jan 1): one video of every type, a different type each day, then look at the numbers and cut the weak ones
+User posts 2 a day: Annie + 1 test video. Order: 53 funny story, 32 improvise challenge, 83 rap challenge, 67 body challenge, 46 quiz (new style), 81 hold a note, 35 learn a style, 12 problem story, 24 myth, 15 tip. Judge by average watch time and follows.
+Annie: weirder, unexpected openings (screaming at the milk; loser sings as a chicken). Days 5-7 are her last chance: if the average watch time stays under about 6 s, suggest stopping the series.

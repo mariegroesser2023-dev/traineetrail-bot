@@ -107,6 +107,8 @@ def melody(notes,vib=.3):
     amp=np.minimum(t*14,1)*np.minimum((d-t)*10,1)*(.75+.25*np.sin(2*np.pi*.9*t));return m,amp
 m,amp=melody([tuple(x) for x in STORY.get("melody",[(64,.45),(67,.45),(71,.5)])])
 if BEATS: STORY["sting"]="none"
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));import attention
+put("fx",0,attention.for_story(STORY["id"],SR)*.55)   # every video starts with an attention sound
 if STORY["sting"]!="none": put("sing",starts[0],sing(hz(m),amp)[:int((CR+1.3 if STORY["sting"]=="music_stop" else 1.4)*SR)]*.55)
 # the crack: pitch flips up, wobbles, breaks into breath
 tc=np.arange(int(.55*SR))/SR;mc=np.where(tc<.09,83+rng.normal(0,.6,len(tc)),71-np.clip((tc-.09)*14,0,12)+rng.normal(0,.5,len(tc))*(tc>.09))
@@ -189,7 +191,6 @@ if FMT=="abc" and "sfx" not in STORY and not BEATS: put("fx",starts[2]-.05,heart
 if FMT!="rhyme" and not BEATS:
     if starts[3]>1.4: put("fx",starts[3]-.9,riser(.9)*.22)
     put("fx",starts[3],impact(.4))
-    put("fx",.02,impact(.22))
 # countdown ticks (3,2,1)
 tt=np.arange(int(.1*SR))/SR
 for j in range(3 if FMT=="abc" and not BEATS else 0): put("fx",starts[2]+j,np.sin(2*np.pi*(1500 if j<2 else 2000)*tt)*np.exp(-tt*45)*.3)

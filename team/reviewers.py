@@ -43,7 +43,7 @@ class StoryReviewer(Agent):
             if fmt == "challenge" and d.get("note") and re.search(r"\b(this|the|one) note\b", str(d.get("question", "")) + " " + hook, re.I) and not re.search(r"\b[A-G]\b|middle C", str(d.get("question", "")) + " " + hook):
                 found.append(f"{n}: note challenge must name the note to sing/hold (say which note)")
             if re.search(r"\bAnnie\b", allt):   # countdown: from day 4 on, days left = 30 - day number (what the viewers already saw: day 4 = 26 days)
-                _d = re.search(r"\bDay (\d+)", allt); _l = re.search(r"(?:in|left:?)?\s*(\d+)\s*days?(?: left)?", hook)
+                _d = re.search(r"\bDay (\d+)", allt); _l = re.search(r"(?:in|left:?)?\s*(\d+)\s*days?(?: left)?", hook + " " + str(d.get("question", "")))
                 if _d and _l and int(_d.group(1)) >= 4 and int(_l.group(1)) != 30 - int(_d.group(1)):
                     found.append(f"{n}: Annie countdown is wrong: day {_d.group(1)} must say {30 - int(_d.group(1))} days left")
             if fmt != "rhyme" and not d.get("caption"): found.append(f"{n}: no caption")

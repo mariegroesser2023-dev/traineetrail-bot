@@ -21,20 +21,26 @@
  "options": [],
  "end_after_payoff": true,
  "caption": "Annie lost a bet with her friends: she has to perform at the next school concert 😬 23 days left! What should she perform? A sing, B dance, C rap: YOU decide in the comments 👇 She trains with TraineeTrail (coming soon). Follow to train with Annie again tomorrow!",
- "hook": "Annie lost a bet. School concert in 23 days.",
- "question": "Day 7. So what are you performing?",
+ "hook": "Sing, dance or rap? YOU decide!",
+ "question": "You lost the bet! Concert in 23 days. The plan? Um... not singing as a chicken?! Annie! Day 7. What should Annie do?",
  "explain": "You decide for her!",
  "reveal": "Follow to train with Annie again tomorrow!",
  "beats": [
   {
-   "t": "Annie lost a bet. School concert in 23 days.",
+   "t": "Sing, dance or rap? YOU decide!",
    "moves": [
-    "shock",
-    "shrug"
+    "pointup",
+    "stepL",
+    "bang"
    ],
-   "mood": "shock",
    "fast": 1,
    "cam": "mid",
+   "opts": [
+    "sing",
+    "dance",
+    "rap"
+   ],
+   "all": 1,
    "sfx": [
     [
      0,
@@ -43,12 +49,12 @@
    ]
   },
   {
-   "t": "Day 7. So what are you performing?",
+   "t": "You lost the bet! Concert in 23 days. The plan?",
+   "who": "f",
    "moves": [
     "shrug",
     "heart"
    ],
-   "who": "f",
    "friend": {
     "moves": [
      "point",
@@ -58,12 +64,12 @@
    }
   },
   {
-   "t": "Performing? I thought I just... stand there?",
+   "t": "Um... not singing as a chicken?!",
+   "who": "me",
    "moves": [
     "shock",
     "crouch"
    ],
-   "who": "me",
    "mood": "shock",
    "cam": "close",
    "stop": 1,
@@ -72,7 +78,13 @@
      0,
      "scratch"
     ]
-   ]
+   ],
+   "look": {
+    "top": "#ffe14d",
+    "pants": "#ff9f1c",
+    "hair": "#ff3b4e",
+    "long": 0
+   }
   },
   {
    "t": "Annie!",
@@ -92,12 +104,12 @@
    "stop": 1
   },
   {
-   "t": "You decide for her!",
+   "t": "Day 7. What should Annie do?",
    "moves": [
     "point",
     "clap"
    ],
-   "v": "You decide for her! A: she sings. B: she dances. C: she raps.",
+   "v": "Day seven. What should Annie do? A: she sings. B: she dances. C: she raps.",
    "cam": "mid",
    "opts": [
     "she sings",

@@ -211,7 +211,7 @@ function movesAt(m,beat,fast){const k=fast?Math.floor(beat):Math.floor(beat/2),b
 function drawBeats(T){let a=0,i=0;while(i<D.length-1&&T>=a+D[i]){a+=D[i];i++}const t=T-a,B=STORY.beats[i],u=cl(t/D[i]);list=[];glows=[];
  const set0=STORY.set;if(B.set)STORY.set=B.set;room(T);const nowSet=STORY.set||'stage';STORY.set=set0;
  const beat=T*(STORY.tempo||STYLE_BPM[STORY.style||'pop'])/60,tl=t*(STORY.tempo||STYLE_BPM[STORY.style||'pop'])/60+(B.fast?.0:.9);
- const c=CAMS_[B.cam||(B.friend?'two':['mid','wide','close','low'][i%4])],punch=1+.10*Math.pow(1-cl(t/.22),3),zz=(1-.05*u)*punch,fx=B.focus=='f'?2.1:B.friend?0:0;
+ const c=CAMS_[B.cam||(B.friend?'two':['mid','wide','close','low'][i%4])],punch=i==0?1+.75*Math.pow(1-cl(t/.38),3):1+.10*Math.pow(1-cl(t/.22),3),zz=(1-.05*u)*punch,fx=B.focus=='f'?2.1:B.friend?0:0;
  let eye=[c[0][0]*zz+fx,c[0][1],c[0][2]*zz],tg=[c[1][0]+fx,c[1][1],c[1][2]];
  if(B.shake){const k=.12*(1-u);eye[0]+=Math.sin(t*50)*k;eye[1]+=Math.cos(t*43)*k}
  const x0=B.friend?-1.55:0,yaw=(B.friend?.35:Math.sin(T*.6)*.12);

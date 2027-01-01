@@ -309,7 +309,7 @@ class Boss(Agent):
         for agent, cfg in sched.items():
             wf, mx = cfg.get("how"), cfg.get("max_age_min")
             if cfg.get("special") == "secretary_day":
-                import bot as _b; n = _dt.datetime.now(_b.TZ); start = (7*60+30) if _b.slot_hours(n.date())[0] == 8 else 9*60
+                import bot as _b; n = _dt.datetime.now(_b.TZ); start = (7*60+30) if _b.is_school_day(n.date()) else 9*60
                 if n.hour*60 + n.minute > start + 45 and st.get("secretary_day") != str(n.date()): problems.append("the Secretary has not sent the morning message yet")
             elif wf and wf.startswith("task:") and mx and wf != "task:boss":
                 task = wf[5:]; ss = ROOT/"team"/"sched_state.json"; last = json.loads(ss.read_text()).get(task) if ss.exists() else None
