@@ -1,5 +1,5 @@
 {
- "offset": 303885814,
+ "offset": 303885815,
  "videos": {
   "1bf266b43ddfdef5": {
    "name": "04_voice_crack.mp4",
@@ -1204,7 +1204,7 @@
    "decided": 1798671607.2239385,
    "format": "challenge",
    "extra": true,
-   "confirmed": false,
+   "confirmed": true,
    "unposted_day": "2026-12-30",
    "posted": 1798817480.6049638
   },
