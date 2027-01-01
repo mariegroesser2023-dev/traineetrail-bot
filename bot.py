@@ -221,7 +221,7 @@ def read_taps(state):
             if text and state.get("await_reason"):   # your one-message reason for a 👎
                 v = state["videos"].get(state.pop("await_reason"))
                 if v:
-                    v["reason"] = "other"; v["reason_text"] = text[:300]; v["status"] = "rework_text" if v["status"] == "posted" else v["status"]
+                    v["reason"] = "other"; v["reason_text"] = text[:300]; v["status"] = "skipped" if v["status"] == "posted" else v["status"]
                     note_to_inbox(v, "other", text[:300]); say("Thanks, noted for video " + v["name"][:2] + ". Only this video is affected."); continue
             if text and not text.startswith("/"):
                 import chat
@@ -334,8 +334,8 @@ def read_taps(state):
                 else:
                     reason = {"q": "quality", "c": "content", "b": "boring"}[code]
                     video["reason"] = reason
-                    if reason == "quality": video["status"] = "rework"; msg = "🛠 I'll re-make video " + video["name"][:2] + " with better quality. Only this video, the type stays."
-                    elif reason == "content": video["status"] = "rework_text"; msg = "✏️ Video " + video["name"][:2] + " goes back to Claude to be rewritten (the idea stays, the wording changes)."
+                    if reason == "quality": video["status"] = "skipped"; msg = "👎 Noted. Video " + video["name"][:2] + " will not come back in the queue."
+                    elif reason == "content": video["status"] = "skipped"; msg = "👎 Noted. Video " + video["name"][:2] + " will not come back in the queue."
                     else: msg = "😴 Noted: video " + video["name"][:2] + " was boring. The type stays; the idea gets reworked."
                     note_to_inbox(video, reason)
                     say(msg)
@@ -546,8 +546,8 @@ def mark_posted(state, video, did):
         video.update(status="posted", confirmed=True); video.setdefault("posted", time.time())
         return f"✅ Video {n} counted as posted."
     if video.get("posted") and not video.get("extra"): video["slot_used"] = video["posted"]   # the slot stays used: no replacement video is sent
-    video.pop("posted", None); video.update(status="unposted", confirmed=False, unposted_day=str(dt.datetime.now(TZ).date()))
-    return f"↩️ Video {n} was not posted. No new video is sent. It comes back in the queue tomorrow."
+    video.pop("posted", None); video.update(status="skipped", confirmed=False)   # never comes back in the queue
+    return f"↩️ Video {n} was not posted. It will not come back in the queue. No new video is sent."
 
 def last_sent(state):
     sent = [v for v in state["videos"].values() if v.get("posted")]
