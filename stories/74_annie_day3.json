@@ -1,0 +1,53 @@
+{
+ "id": "74_annie_day3",
+ "sting": "none",
+ "bpm_q": 76,
+ "bpm_app": 108,
+ "melody": [
+  [
+   64,
+   0.45
+  ],
+  [
+   67,
+   0.45
+  ],
+  [
+   71,
+   0.5
+  ]
+ ],
+ "cta": "Knees up. Go!",
+ "timer_label": "Knees up",
+ "answer": null,
+ "format": "challenge",
+ "options": [],
+ "labels": [],
+ "beat": true,
+ "set": "bedroom",
+ "hook": "Annie lost a bet. School concert in 27 days.",
+ "question": "She trains with TraineeTrail. Day 3: knees up. Lift the knee you see, never both.",
+ "tag1": {
+  "text": "🦵 Knees up",
+  "color": "#ff6b9d"
+ },
+ "tag2": {
+  "text": "🦵 Left · Right",
+  "color": "#6bd5ff"
+ },
+ "reveal": "Day 3 done. Follow to train with Annie again tomorrow.",
+ "style": "dance",
+ "groove": "dance",
+ "key": 59,
+ "cam": "sway",
+ "look": {
+  "top": "#ff6b9d",
+  "pants": "#2a1b4a",
+  "hair": "#ffe14d"
+ },
+ "caption": "Annie lost a bet with her friends: she has to perform at the next school concert 😬 27 days left! She trains with TraineeTrail (coming soon) 🎤 Day 3: knees up, 10 seconds. Left, right, never both! Follow to train with Annie again tomorrow!",
+ "pattern": "LRLRLRLR",
+ "end_after_payoff": true,
+ "logo_flash": true,
+ "knees": true
+}
