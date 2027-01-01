@@ -414,7 +414,7 @@
    "name": "15_slow_choreo.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@e431afa0d435053a885d5272a11a45caf6d80bfe/queue/15_slow_choreo.mp4",
    "caption": "Don't learn choreo at full speed. Do this instead \ud83c\udfa4\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "skipped",
    "decided": 1798671607.2239306,
    "format": "tip",
    "slot_used": 1798448408.996856,
@@ -1697,6 +1697,14 @@
    "status": "waiting",
    "decided": 1798845442.6527002,
    "format": "myth"
+  },
+  "9b1d5f01be2f4206": {
+   "name": "15_slow_choreo.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@2a3ae8cdab32584998cb21524e02ff424af60846/queue/15_slow_choreo.mp4",
+   "caption": "You learned the dance in one day, and the next morning it's gone? Do this instead \ud83d\udc83\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798845886.6833634,
+   "format": "tip"
   }
  },
  "secretary_day": "2027-01-01",
