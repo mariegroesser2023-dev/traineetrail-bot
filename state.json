@@ -1312,6 +1312,14 @@
    "status": "waiting",
    "decided": 1798825603.7533739,
    "format": "challenge"
+  },
+  "4aad9386b5ae0c33": {
+   "name": "50_meme_five_minutes.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@93becc5a3196e935cdaaeba486f8080c2d5bec04/queue/50_meme_five_minutes.mp4",
+   "caption": "Five minutes of practice. Two hours later, still the same eight counts \ud83d\ude05 Tag a dancer who does this \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798826182.0877485,
+   "format": "meme"
   }
  },
  "secretary_day": "2027-01-01",
