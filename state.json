@@ -1385,6 +1385,14 @@
    "status": "waiting",
    "decided": 1798833396.842025,
    "format": "meme"
+  },
+  "f67a4c6f7a8ed0f9": {
+   "name": "81_hold_the_f.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@849e988de9aefbe18beb051b2af0a28ff5d55361/queue/81_hold_the_f.mp4",
+   "caption": "Can you hold the note F for 10 seconds? \ud83c\udfa4 Tell me how long you made it \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798834239.4151776,
+   "format": "challenge"
   }
  },
  "secretary_day": "2027-01-01",
