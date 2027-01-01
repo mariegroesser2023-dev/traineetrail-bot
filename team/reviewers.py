@@ -40,6 +40,8 @@ class StoryReviewer(Agent):
                 found.append(f"{n}: Annie video must end with: follow to train with Annie again tomorrow")
             if re.search(r"\bAnnie\b", allt) and not re.search(r"\bbet\b", hook + " " + str(d.get("question", "")), re.I):
                 found.append(f"{n}: Annie video must say in the video that she lost the bet")
+            if fmt == "challenge" and d.get("note") and re.search(r"\b(this|the|one) note\b", str(d.get("question", "")) + " " + hook, re.I) and not re.search(r"\b[A-G]\b|middle C", str(d.get("question", "")) + " " + hook):
+                found.append(f"{n}: note challenge must name the note to sing/hold (say which note)")
             if fmt != "rhyme" and not d.get("caption"): found.append(f"{n}: no caption")
         return Result(not found, found[:20], {"found": found})
 

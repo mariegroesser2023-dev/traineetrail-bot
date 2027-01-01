@@ -3,7 +3,7 @@
  "format": "challenge",
  "hook": "Today's training plan. Do it with me.",
  "sting": "none",
- "question": "Task 1: sing ahh on this note.",
+ "question": "Task 1: sing ahh on middle C.",
  "options": [],
  "labels": [],
  "speak": "Step {L}.",

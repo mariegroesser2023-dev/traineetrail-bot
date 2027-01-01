@@ -437,6 +437,11 @@ def post_next(state):
     now = time.time()
     times = [v.get("posted") or v["slot_used"] for v in state["videos"].values() if ("posted" in v or "slot_used" in v) and not v.get("extra")]   # videos you asked for yourself do not use up a slot
     force = state.pop("force_send", False)
+    if not force and not state.get("pick") and dt.datetime.now(TZ).hour >= 9:   # Annie series: one new episode EVERY day, independent of the posting slots, from 09:00 on
+        today0 = dt.datetime.now(TZ).replace(hour=0, minute=0, second=0, microsecond=0).timestamp()
+        if not any("annie" in v["name"] and v.get("posted", 0) >= today0 for v in state["videos"].values()):
+            annie = sorted((v["name"] for v in state["videos"].values() if "annie" in v["name"] and v["status"] in ("waiting", "approved")))
+            if annie: state["pick"] = annie[0][:2]; force = True
     if not force and (not slot_open(now, times) or posted_today(now, times) >= len(slot_hours(dt.datetime.fromtimestamp(now, TZ).date()))) or (os.environ.get("JARVIS_ANYTIME") and times and now - max(times) < 5 * 3600):
         return
     ok_status = ("approved", "waiting") if not os.environ.get("IG_TOKEN") else ("approved",)
@@ -451,11 +456,6 @@ def post_next(state):
         hit = [v for v in ready if v["name"] == nm]
         state["plan"].remove(nm)
         if hit: video = hit[0]; break
-    if not force and not state.get("pick"):   # the Annie series: one new episode per day, in order (her episodes go out as the first video of the day)
-        today0 = dt.datetime.now(TZ).replace(hour=0, minute=0, second=0, microsecond=0).timestamp()
-        annie_today = any("annie" in v["name"] and v.get("posted", 0) >= today0 for v in state["videos"].values())
-        annie = sorted((v for v in state["videos"].values() if "annie" in v["name"] and v["status"] in ("waiting", "approved")), key=lambda v: v["name"])
-        if annie and not annie_today: video = annie[0]
     pick = state.pop("pick", None)
     if pick:
         chosen = [v for v in state["videos"].values() if v["name"].startswith(pick) and v["status"] in ("waiting", "approved")]
