@@ -73,3 +73,5 @@ Body-part challenges (user, Jan 1): moves FALL FROM ABOVE in lanes (L/R lanes, w
 Body-part challenges speed (user, Jan 1): 108 BPM was too fast to keep up; now 84 BPM (tempo + bpm_app).
 
 Sound effects (user, Jan 1, idea from a 'sound effects 101' video: meme / transition / suspense sounds): own synthesized effects only, used sparingly: suspense (riser, heartbeat under abc countdown, impact on reveal), transition (whoosh at a time jump), meme (sad trombone on a fail, record scratch on a caught moment). Per story: "sfx": [[scene, seconds, name]].
+
+Annie (user, Jan 1): no plain flops. Story arc: she tries -> voice cracks -> panic -> remembers a TraineeTrail tip (e.g. if your voice cracks on stage, just keep going) -> the app is trustworthy and helps her. Content ideas: use all sources (comments, search, Reddit, trends).
