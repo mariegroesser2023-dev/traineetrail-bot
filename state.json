@@ -1287,9 +1287,11 @@
    "name": "69_knees_and_jump.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@c6285b5990378a11ca8c7ac1a90936fb3a45035e/queue/69_knees_and_jump.mp4",
    "caption": "Knee, knee, jump: 10 seconds on the beat. Out of breath yet? Tell me below \ud83d\udc47 TraineeTrail is coming soon.\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "posted",
    "decided": 1798820931.1514647,
-   "format": "challenge"
+   "format": "challenge",
+   "posted": 1798822537.271021,
+   "extra": true
   },
   "b0f28cfe523a3333": {
    "name": "67_shoulders_only.mp4",
@@ -1321,7 +1323,5 @@
   "d85a8e821bd3c905",
   "8e7ee33673f0d48c",
   "e1c486f27ab25c33"
- ],
- "pick": "69",
- "force_send": true
+ ]
 }
