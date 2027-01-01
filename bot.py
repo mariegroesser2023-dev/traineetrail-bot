@@ -28,6 +28,7 @@ def slot_hours(day):
     return (8, 17)
 
 HOLD_NAMES = ("40_rhyme_xmas",)    # seasonal videos that are out of date: never sent (unless you say "send NN")
+YT_FORMATS = ("tip", "myth", "learn", "callout")   # these go to YouTube (people search there); Instagram gets challenges, Annie, memes, ABC
 HOLD_FORMATS = set()             # story-quiz videos: not sent for now
 CHALLENGE = ("challenge", "rhyme")
 
@@ -66,6 +67,7 @@ def tg_upload_video(path, caption, markup):
     import uuid
     b = uuid.uuid4().hex; parts = []
     for k, v in (("chat_id", os.environ["TELEGRAM_CHAT_ID"]), ("caption", caption), ("reply_markup", markup), ("supports_streaming", "true")):
+        if v is None: continue
         parts.append(f'--{b}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode())
     parts.append(f'--{b}\r\nContent-Disposition: form-data; name="video"; filename="v.mp4"\r\nContent-Type: video/mp4\r\n\r\n'.encode())
     parts += [Path(path).read_bytes(), f"\r\n--{b}--\r\n".encode()]
@@ -413,6 +415,24 @@ def choose(ready, posted):
         pool = [v for v in pool if v.get("format") in CHALLENGE] or pool
     return pool[0]
 
+
+def yt_title(video):
+    h = re.sub(r"\s+", " ", video.get("hook", "") or video["name"][3:-4].replace("_", " ")).strip()
+    return (h[:88] + " #Shorts")[:100]
+
+def send_youtube(state):
+    """Once a day, at the same time as the Instagram video: a different video (tip/myth/learn/callout) with a YouTube title and description."""
+    today = str(dt.datetime.now(TZ).date())
+    if state.get("yt_day") == today: return
+    pool = sorted((v for v in state["videos"].values() if v["status"] == "waiting" and v.get("format") in YT_FORMATS and not v["name"].startswith(HOLD_NAMES)), key=lambda v: (not v.get("reviewed"), v.get("decided", 0), v["name"]))
+    if not pool: return
+    video = pool[0]
+    cap = ("▶️ YOUTUBE VIDEO " + video["name"][:2] + " (post it on YouTube Shorts at the same time)\n\nTitle:\n" + yt_title(video) + "\n\nDescription:\n" + video["caption"].split("\n")[0] + "\nTraineeTrail: a training app for singing, dancing and rapping. Coming soon.\n#Shorts #singing #rap #dance")[:1024]
+    try: tg("sendVideo", chat_id=os.environ["TELEGRAM_CHAT_ID"], video=video["url"], caption=cap)
+    except Exception as e:
+        print("link send failed, uploading the file:", e, flush=True); tg_upload_video(ROOT / "queue" / video["name"], cap, None)
+    video.update(status="yt_sent", yt_sent=time.time()); state["yt_day"] = today; save(state)
+
 def post_next(state):
     now = time.time()
     times = [v.get("posted") or v["slot_used"] for v in state["videos"].values() if ("posted" in v or "slot_used" in v) and not v.get("extra")]   # videos you asked for yourself do not use up a slot
@@ -422,6 +442,7 @@ def post_next(state):
     ok_status = ("approved", "waiting") if not os.environ.get("IG_TOKEN") else ("approved",)
     ready = sorted((v for v in state["videos"].values() if v["status"] in ok_status), key=lambda v: (v.get("decided", 0), v["name"]))
     pk = state.get("pick"); ready = [v for v in ready if (v.get("format", "abc") not in HOLD_FORMATS and not v["name"].startswith(HOLD_NAMES)) or (pk and v["name"].startswith(pk))]  # weaker formats stay on hold
+    ready = [v for v in ready if v.get("format") not in YT_FORMATS or (pk and v["name"].startswith(pk))] or ready   # tips/myths/learn/callouts are for YouTube
     if not ready:
         return
     ready.sort(key=lambda v: not v.get("reviewed"))   # videos you marked ✅ Good go first
@@ -448,6 +469,9 @@ def post_next(state):
         video.update(status="posted", posted=time.time())
         if force: video["extra"] = True
         save(state)
+        if not force:
+            try: send_youtube(state)
+            except Exception as e: print("youtube send failed:", e, flush=True)
         if len(ready) <= 5:
             say(f"⚠️ Only {len(ready) - 1} videos left in the queue. Message Claude: 'make a new batch'.")
         return
