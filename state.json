@@ -1334,7 +1334,7 @@
    "name": "52_meme_shop_song.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@d97262cc550ee8ea436bbd8ccbc1b7ce14b9f38f/queue/52_meme_shop_song.mp4",
    "caption": "Your favourite song plays in a shop. You pretend your hands are not dancing \ud83d\ude02 Tag a dancer who does this \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "skipped",
    "decided": 1798827279.07072,
    "format": "meme"
   },
@@ -1417,6 +1417,14 @@
    "status": "waiting",
    "decided": 1798835612.69505,
    "format": "abc"
+  },
+  "eef793a452c5f669": {
+   "name": "52_meme_shop_song.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@f432f2056df89a24018df5924906cecc2c02a8cb/queue/52_meme_shop_song.mp4",
+   "caption": "You're just buying milk. Then YOUR song plays \ud83e\udd5b\ud83d\udc83 Which song does this to you? \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798835932.4431086,
+   "format": "meme"
   }
  },
  "secretary_day": "2027-01-01",
