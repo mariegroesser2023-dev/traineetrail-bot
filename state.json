@@ -762,7 +762,7 @@
    "name": "43_story_open_audition.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@14580aea06942bcc8e4b95cf85595db456aa7ef1/queue/43_story_open_audition.mp4",
    "caption": "She found an open audition. It's in two weeks. How does she prepare? Comment A, B or C \ud83c\udfa4 (animated story)\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "skipped",
    "decided": 1798671607.2239344,
    "format": "abc",
    "slot_used": 1798479924.8876886,
@@ -1283,6 +1283,14 @@
    "status": "waiting",
    "decided": 1798717575.1921098,
    "format": "challenge"
+  },
+  "f1457592330d0358": {
+   "name": "43_story_open_audition.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@f9fdc410669c72f338a633faca9adbef11a25454/queue/43_story_open_audition.mp4",
+   "caption": "She found an open audition. It's in two weeks. How does she prepare? Comment A, B or C \ud83c\udfa4 (animated story)\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798804503.8875268,
+   "format": "abc"
   }
  },
  "secretary_day": "2027-01-01",
