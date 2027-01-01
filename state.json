@@ -1390,7 +1390,7 @@
    "name": "81_hold_the_f.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@849e988de9aefbe18beb051b2af0a28ff5d55361/queue/81_hold_the_f.mp4",
    "caption": "Can you hold the note F for 10 seconds? \ud83c\udfa4 Tell me how long you made it \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "skipped",
    "decided": 1798834239.4151776,
    "format": "challenge"
   },
@@ -1398,7 +1398,7 @@
    "name": "83_rhyme_night.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@36d9c1413d11f2def62d70c01a796af0855230ba/queue/83_rhyme_night.mp4",
    "caption": "Rap challenge: end every line with the word \ud83c\udfa4 night \u00b7 light \u00b7 fight \u00b7 right. Comment your best line \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "skipped",
    "decided": 1798834719.6385877,
    "format": "rhyme"
   },
@@ -1406,7 +1406,7 @@
    "name": "50_meme_five_minutes.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@346afe0c8a675a19645b7dde49c0f306cf3c0903/queue/50_meme_five_minutes.mp4",
    "caption": "\"Just five minutes\" \ud83d\ude05 Tag the friend who says: one more time \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "skipped",
    "decided": 1798834978.597382,
    "format": "meme"
   },
@@ -1414,7 +1414,7 @@
    "name": "05_music_stops.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@d1c0de00e0c3e07f334d95ef2d2d23eb6e151f13/queue/05_music_stops.mp4",
    "caption": "The music died mid-song \ud83d\ude31 What do you do?\nTell me A, B or C \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "skipped",
    "decided": 1798835612.69505,
    "format": "abc"
   },
@@ -1422,7 +1422,7 @@
    "name": "52_meme_shop_song.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@f432f2056df89a24018df5924906cecc2c02a8cb/queue/52_meme_shop_song.mp4",
    "caption": "You're just buying milk. Then YOUR song plays \ud83e\udd5b\ud83d\udc83 Which song does this to you? \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "skipped",
    "decided": 1798835932.4431086,
    "format": "meme"
   },
@@ -1430,7 +1430,7 @@
    "name": "75_meme_five_stages.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@4194ce21217d1b5442c21cc64d53ed8af09abf42/queue/75_meme_five_stages.mp4",
    "caption": "The 5 stages of learning a dance \ud83d\udc83 Which stage are you in right now? 1 to 5 \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "skipped",
    "decided": 1798836381.446025,
    "format": "meme"
   },
@@ -1438,7 +1438,7 @@
    "name": "82_hold_the_a.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@6e98de65de7e9c806e90536d2938e449a580884c/queue/82_hold_the_a.mp4",
    "caption": "Can you hold the low note A for 10 seconds? \ud83c\udfa4 Easy or hard? \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "skipped",
    "decided": 1798836955.846673,
    "format": "challenge"
   },
@@ -1446,7 +1446,7 @@
    "name": "53_meme_warmup.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@5c5dbd4718bd0a89e292ac6a1de5d414075fb018/queue/53_meme_warmup.mp4",
    "caption": "\"You sound like a goat\" \ud83d\udc10 Who in your house makes this noise? \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "skipped",
    "decided": 1798837275.5110343,
    "format": "meme"
   },
@@ -1454,7 +1454,7 @@
    "name": "46_story_surprise.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@b7483d72f96e8dbbf1e61f13666592665e0404bd/queue/46_story_surprise.mp4",
    "caption": "The judges say: surprise us. Right now \ud83d\ude33 What does she do?\nTell me A, B or C \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "skipped",
    "decided": 1798838039.2601576,
    "format": "abc"
   },
@@ -1462,7 +1462,7 @@
    "name": "51_meme_sing_something.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@df6e50c05154a93fbdca241d5f7ce36465b6f7f0/queue/51_meme_sing_something.mp4",
    "caption": "\"You sing? Sing something!\" My brain: \ud83d\ude36 Which song would you pick? \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "skipped",
    "decided": 1798838300.157798,
    "format": "meme"
   },
@@ -1470,7 +1470,7 @@
    "name": "23_belly_breathing.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@b7ff254d715d2b2f75ffd21c16679feecae0985b/queue/23_belly_breathing.mp4",
    "caption": "Breathing test for singers: what moves first, your belly or your shoulders? \ud83c\udfa4\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "skipped",
    "decided": 1798838682.5337427,
    "format": "tip"
   },
@@ -1478,7 +1478,7 @@
    "name": "55_meme_neighbours.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@2d0fdfcd258f3f72b21720433f5832c741a541c0/queue/55_meme_neighbours.mp4",
    "caption": "Your neighbours on day five \ud83d\ude29 Which line do they already know by heart? \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "skipped",
    "decided": 1798839065.0355668,
    "format": "meme"
   },
@@ -1486,7 +1486,7 @@
    "name": "39_rhyme_fire.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@5252a0ee341cd13c42a98905e776e58388793e8e/queue/39_rhyme_fire.mp4",
    "caption": "Rap challenge! Rap a line that ends with the written word, on the beat. Comment your best line \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "skipped",
    "decided": 1798839700.2602007,
    "format": "rhyme"
   },
@@ -1494,7 +1494,7 @@
    "name": "76_meme_bait_switch.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@ebb31e8985159521a547c03fcdf7a84bac4014ff/queue/76_meme_bait_switch.mp4",
    "caption": "She looks like a pro... until the beat drops \ud83d\ude02 Who would you take to a first class? \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "skipped",
    "decided": 1798840082.2194645,
    "format": "meme"
   },
@@ -1502,7 +1502,7 @@
    "name": "35_genre_hiphop.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@8234462b801a61b9d4db17277de69b11399751ae/queue/35_genre_hiphop.mp4",
    "caption": "Flow is not speed. Try this with one word \ud83c\udfa4\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "skipped",
    "decided": 1798840335.9178975,
    "format": "learn"
   },
@@ -1510,8 +1510,16 @@
    "name": "29_freestyle_now.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@7ca2661738b44bddaed93d77df43808b9d7c5560/queue/29_freestyle_now.mp4",
    "caption": "Your friend says: freestyle. Right now \ud83c\udfa4 What do you do?\nTell me A, B or C \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "skipped",
    "decided": 1798840716.4382615,
+   "format": "abc"
+  },
+  "85cff1ee36f59e0b": {
+   "name": "05_music_stops.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@84a1d632df20d0608d9b740ab0c300ab0d4a1d18/queue/05_music_stops.mp4",
+   "caption": "The music died mid-song \ud83d\ude31 What do you do?\nTell me A, B or C \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798841032.4442902,
    "format": "abc"
   }
  },
