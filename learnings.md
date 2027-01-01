@@ -75,3 +75,13 @@ Body-part challenges speed (user, Jan 1): 108 BPM was too fast to keep up; now 8
 Sound effects (user, Jan 1, idea from a 'sound effects 101' video: meme / transition / suspense sounds): own synthesized effects only, used sparingly: suspense (riser, heartbeat under abc countdown, impact on reveal), transition (whoosh at a time jump), meme (sad trombone on a fail, record scratch on a caught moment). Per story: "sfx": [[scene, seconds, name]].
 
 Annie (user, Jan 1): no plain flops. Story arc: she tries -> voice cracks -> panic -> remembers a TraineeTrail tip (e.g. if your voice cracks on stage, just keep going) -> the app is trustworthy and helps her. Content ideas: use all sources (comments, search, Reddit, trends).
+
+## Modern story arc (user, Jan 1, from a storytelling video) - apply to EVERY new video
+- Don't start at 0. Start at ~70/100: the first 2-5 s feel like being dropped into a story already running (the hook, 3 layers that agree: what you SEE, what is SAID, what the text says).
+- First spike (~90/100) within 5-10 s: a contrast moment, a surprise, a "wait, what?" (for us: the move/the crack/the twist). Then release, then the next peak. No single climax in the middle: stack mini peaks, re-hook every ~8-10 s (new information, a twist, a question).
+- Script skeleton: hook -> lock-in zone (2-3 short sentences right after the hook: why keep watching) -> body block 1 -> rehook -> body block 2 -> rehook -> closing + CTA. Our 15-27 s videos: one rehook around 8-10 s and one before the reveal.
+- Illusion of novelty (for tips/myths): 1 new reveal ("most people do X, but...") 2 contrast with the old belief 3 urgency (timely/"today") 4 proof (only real proof, never invented stats/studies).
+- Comprehension max: picture always matches the spoken words (visual alignment); hawk-eye: broad setup first, then narrow.
+- Story ladder: facts -> hooks (misdirection: lean one way, snap back) -> STAKES (Annie's bet) -> arcs and loops (tension up/down, small open-and-close subplots) -> clarity -> our own signature.
+- Annie countdown: from day 4 on, days left = 30 - day number (day 4 = 26 left, day 5 = 25, ...). Viewers saw Day 1 = 30, Day 2 = 28, Day 4 = 26. Checked by StoryReviewer.
+- Idea: story audit: compare winners vs losers by word patterns (verbs) in hooks using Instagram numbers (ask the user to say 'analyse').
