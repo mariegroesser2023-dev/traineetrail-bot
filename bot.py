@@ -336,7 +336,7 @@ def read_taps(state):
                     video["reason"] = reason
                     if reason == "quality": video["status"] = "skipped"; msg = "👎 Noted. Video " + video["name"][:2] + " will not come back in the queue."
                     elif reason == "content": video["status"] = "skipped"; msg = "👎 Noted. Video " + video["name"][:2] + " will not come back in the queue."
-                    else: msg = "😴 Noted: video " + video["name"][:2] + " was boring. The type stays; the idea gets reworked."
+                    else: msg = "😴 Noted: video " + video["name"][:2] + " was boring. It will not come back in the queue."
                     note_to_inbox(video, reason)
                     say(msg)
         elif data.startswith("rv:"):   # review mode
