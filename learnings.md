@@ -67,3 +67,5 @@ Annie rule (user, Dec 30): EVERY Annie video must explain in the video (hook) th
 Annie story update (user, Dec 30 15:51): Annie lost a bet with her friends: she must PERFORM AT THE NEXT SCHOOL CONCERT (30 days away; day 1 said audition). Each video: say the bet + days left, say she trains with TraineeTrail, name the exercise (e.g. shoulder isolation), ask to follow.
 
 Body-part challenges (user, Jan 1): patterns must not be a plain L,R,L,R loop; mix L, R and jumps in uneven order. Not only isolations.
+
+Body-part challenges (user, Jan 1): moves FALL FROM ABOVE in lanes (L/R lanes, wide bar = jump/both) and land on a hit line, so viewers react instead of reading a list. Own design (not copied from other creators).
