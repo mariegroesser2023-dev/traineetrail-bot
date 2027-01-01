@@ -1318,7 +1318,7 @@
    "name": "50_meme_five_minutes.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@93becc5a3196e935cdaaeba486f8080c2d5bec04/queue/50_meme_five_minutes.mp4",
    "caption": "Five minutes of practice. Two hours later, still the same eight counts \ud83d\ude05 Tag a dancer who does this \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "skipped",
    "decided": 1798826182.0877485,
    "format": "meme"
   },
@@ -1401,6 +1401,14 @@
    "status": "waiting",
    "decided": 1798834719.6385877,
    "format": "rhyme"
+  },
+  "91b5c062304f4b97": {
+   "name": "50_meme_five_minutes.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@346afe0c8a675a19645b7dde49c0f306cf3c0903/queue/50_meme_five_minutes.mp4",
+   "caption": "\"Just five minutes\" \ud83d\ude05 Tag the friend who says: one more time \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798834978.597382,
+   "format": "meme"
   }
  },
  "secretary_day": "2027-01-01",
