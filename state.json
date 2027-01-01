@@ -960,9 +960,11 @@
    "name": "61_plan_do_it_with_me.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@4356da7708b27f7c1d5082f7dca600942c3f13cb/queue/61_plan_do_it_with_me.mp4",
    "caption": "Today's plan: task 1 \u2705 Was it easy or hard? Tell me below \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "posted",
    "decided": 1798418829.283578,
-   "format": "challenge"
+   "format": "challenge",
+   "posted": 1798801307.4336004,
+   "extra": true
   },
   "c385d0ee3497190e": {
    "name": "41_story_lost_bet.mp4",
@@ -1296,6 +1298,5 @@
   "d85a8e821bd3c905",
   "8e7ee33673f0d48c",
   "e1c486f27ab25c33"
- ],
- "force_send": true
+ ]
 }
