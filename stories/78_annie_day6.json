@@ -20,9 +20,9 @@
  "timer_label": "",
  "options": [],
  "end_after_payoff": true,
- "caption": "Hold this note for 10 seconds, or you're the chicken 🐔 How long did you make it? Annie lost a bet: 24 days until she sings at the school concert. If she messes up, she wears the costume. If she nails it, her friend does! She trains with TraineeTrail (coming soon). Follow to train with Annie again tomorrow!",
- "hook": "Hold this note, or wear THIS!",
- "question": "Annie lost a bet. 24 days until the concert! This is D. Sing ahh with her. Ready? Hold it... hold it... No way. She made it!",
+ "caption": "Can you beat a chicken? 🐔 Hold this note for 10 seconds. How long did you make it? Annie lost a bet: in 24 days she has to audition at a huge music label in this costume. She trains with TraineeTrail (coming soon). Follow to train with Annie again tomorrow!",
+ "hook": "Can you beat a CHICKEN?",
+ "question": "Annie lost a bet. In 24 days she auditions like THIS. This is D. Sing ahh with her. Ready? Hold it... hold it... No way. The chicken made it! Did YOU beat the chicken?",
  "explain": "You decide for her!",
  "reveal": "Follow to train with Annie again tomorrow!",
  "fvoice": "af_jessica",
@@ -35,34 +35,18 @@
  },
  "beats": [
   {
-   "t": "Hold this note, or wear THIS!",
-   "who": "f",
+   "t": "Can you beat a CHICKEN?",
+   "look": {
+    "chicken": 1
+   },
    "moves": [
-    "shock",
-    "shrug"
+    "wide",
+    "armsup",
+    "crouch"
    ],
+   "fast": 1,
    "mood": "shock",
-   "friend": {
-    "moves": [
-     "point",
-     "armsup"
-    ],
-    "fast": 1
-   },
-   "prop": {
-    "look": {
-     "chicken": 1
-    },
-    "pos": [
-     0.05,
-     0.12,
-     -2.4
-    ],
-    "moves": [
-     "wide"
-    ]
-   },
-   "cam": "two",
+   "cam": "mid",
    "sfx": [
     [
      0,
@@ -71,27 +55,33 @@
    ]
   },
   {
-   "t": "Annie lost a bet. 24 days until the concert!",
+   "t": "Annie lost a bet. In 24 days she auditions like THIS.",
+   "look": {
+    "chicken": 1
+   },
    "moves": [
     "crouch",
     "shrug"
    ],
    "mood": "shock",
-   "cam": "close",
+   "cam": "wide",
+   "set": "stage",
+   "judges": 1,
    "pill": "Day 6 with TraineeTrail"
   },
   {
    "t": "This is D. Sing ahh with her. Ready?",
+   "look": {
+    "chicken": 1
+   },
    "moves": [
     "pointup",
     "sing"
    ],
    "mic": 1,
-   "cam": "mid",
-   "pill": "♪ Note D · ahh",
+   "cam": "close",
    "stop": 1,
-   "sfx": [],
-   "pad": 0.25
+   "pad": 0.2
   },
   {
    "t": "Hold it... hold it...",
@@ -118,26 +108,18 @@
      "crouch"
     ]
    },
-   "prop": {
-    "look": {
-     "chicken": 1
-    },
-    "pos": [
-     0.05,
-     0.12,
-     -2.4
-    ],
-    "moves": [
-     "wide",
-     "crouch"
-    ]
-   },
    "cam": "two",
-   "pill": "♪ Note D · ahh"
+   "pill": "♪ Note D · ahh",
+   "look": {
+    "chicken": 1
+   }
   },
   {
-   "t": "No way. She made it!",
+   "t": "No way. The chicken made it!",
    "who": "f",
+   "look": {
+    "chicken": 1
+   },
    "moves": [
     "armsup",
     "clap"
@@ -162,17 +144,16 @@
    ]
   },
   {
-   "t": "Did YOU make it? Or are you the chicken?",
+   "t": "Did YOU beat the chicken?",
    "look": {
     "chicken": 1
    },
-   "set": "stage",
    "moves": [
     "point",
     "wide"
    ],
    "fast": 1,
-   "cam": "mid",
+   "cam": "close",
    "sfx": [
     [
      0,
@@ -189,7 +170,10 @@
    "fast": 1,
    "cam": "mid",
    "pill": "+ follow",
-   "pillc": "#ffe14d"
+   "pillc": "#ffe14d",
+   "look": {
+    "chicken": 1
+   }
   }
  ]
 }

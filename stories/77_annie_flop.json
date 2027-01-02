@@ -20,7 +20,7 @@
  "timer_label": "",
  "options": [],
  "end_after_payoff": true,
- "caption": "Annie lost a bet: she has to sing at the school concert in 25 days 😬 New deal: if she messes up, she sings in a chicken costume. If she nails it, her friend wears it 🐔 Who ends up as the chicken: Annie or her friend? She trains with TraineeTrail (coming soon). Follow to train with Annie again tomorrow!",
+ "caption": "Annie lost a bet, and it just got worse: forget the school concert. In 25 days she has to audition at a huge music label... dressed as a chicken 🐔 And she has no idea who she just met 👀 Would you still go? She trains with TraineeTrail (coming soon). Follow to train with Annie again tomorrow!",
  "beats": [
   {
    "t": "She's screaming at the milk.",
@@ -43,6 +43,7 @@
   },
   {
    "t": "Um... are you okay?",
+   "name": "A stranger",
    "who": "f",
    "stop": 1,
    "moves": [
@@ -62,11 +63,10 @@
      0,
      "hit"
     ]
-   ],
-   "name": "A stranger"
+   ]
   },
   {
-   "t": "I lost a bet! I have to sing at the school concert!",
+   "t": "I lost a bet! I have to audition at a huge label!",
    "who": "me",
    "moves": [
     "shock",
@@ -78,127 +78,62 @@
    "cam": "close"
   },
   {
-   "t": "In 25 days. Then her friend made it worse:",
+   "t": "But... that's great?",
+   "name": "A stranger",
+   "who": "f",
    "moves": [
-    "crouch",
-    "shrug"
+    "shock",
+    "crouch"
    ],
    "mood": "shock",
-   "cam": "mid",
-   "pill": "Day 5"
+   "friend": {
+    "moves": [
+     "shrug",
+     "heart"
+    ]
+   },
+   "pad": 0.25
   },
   {
-   "t": "Mess up, and you sing in THIS!",
-   "name": "Her friend",
-   "voice": "af_jessica",
-   "who": "f",
+   "t": "Dressed as a CHICKEN!",
+   "who": "me",
    "set": "stage",
    "look": {
     "chicken": 1
    },
    "moves": [
-    "shock",
-    "shrug"
+    "wide",
+    "crouch",
+    "armsup"
    ],
    "mood": "shock",
-   "friend": {
-    "look": {
-     "top": "#8a5cf6",
-     "pants": "#22304f",
-     "hair": "#5a2d1a",
-     "skin": "#f2bd97",
-     "long": 1
-    },
-    "moves": [
-     "point",
-     "clap"
-    ],
-    "fast": 1
-   },
-   "cam": "two",
+   "fast": 1,
+   "cam": "mid",
+   "pad": 0.6,
    "sfx": [
     [
      0,
      "hit"
-    ]
-   ],
-   "pad": 0.35
-  },
-  {
-   "t": "But if I nail it, YOU wear it!",
-   "who": "me",
-   "set": "stage",
-   "moves": [
-    "point",
-    "armsup"
-   ],
-   "fast": 1,
-   "friend": {
-    "look": {
-     "top": "#8a5cf6",
-     "pants": "#22304f",
-     "hair": "#5a2d1a",
-     "skin": "#f2bd97",
-     "long": 1,
-     "chicken": 1
-    },
-    "moves": [
-     "shock",
-     "wide"
     ],
-    "mood": "shock"
-   },
-   "sfx": [
     [
-     0,
-     "scratch"
-    ]
-   ],
-   "pad": 0.3
-  },
-  {
-   "t": "...Deal.",
-   "name": "Her friend",
-   "voice": "af_jessica",
-   "who": "f",
-   "set": "stage",
-   "stop": 1,
-   "moves": [
-    "hips"
-   ],
-   "friend": {
-    "look": {
-     "top": "#8a5cf6",
-     "pants": "#22304f",
-     "hair": "#5a2d1a",
-     "skin": "#f2bd97",
-     "long": 1
-    },
-    "moves": [
-     "shrug"
-    ]
-   },
-   "pad": 0.3
-  },
-  {
-   "t": "Now she trains everywhere. With TraineeTrail.",
-   "moves": [
-    "pointup",
-    "heart"
-   ],
-   "cam": "mid",
-   "pill": "TraineeTrail · coming soon",
-   "sfx": [
-    [
-     0,
-     "ding"
+     "end",
+     "trombone"
     ]
    ]
   },
   {
-   "t": "LA LA LAAA!",
+   "t": "In 25 days. So she has to be really, REALLY good.",
+   "moves": [
+    "crouch",
+    "pointup"
+   ],
+   "cam": "mid",
+   "pill": "Day 5"
+  },
+  {
+   "t": "She trains everywhere. With TraineeTrail.",
    "v": "",
-   "d": 1.8,
+   "d": 2.0,
    "moves": [
     "belt",
     "reach"
@@ -206,19 +141,13 @@
    "mood": "sing",
    "fast": 1,
    "friend": {
-    "look": {
-     "top": "#22b8a6",
-     "pants": "#3a3f5c",
-     "hair": "#20222e",
-     "long": 0,
-     "skin": "#c98d62"
-    },
     "moves": [
      "hips",
      "clap"
     ],
     "fast": 1
    },
+   "pill": "TraineeTrail · coming soon",
    "sfx": [
     [
      0.05,
@@ -227,37 +156,66 @@
    ]
   },
   {
-   "t": "Who ends up as the chicken: Annie or her friend?",
-   "set": "stage",
-   "look": {
-    "chicken": 1
-   },
+   "t": "Good luck, chicken girl.",
+   "name": "A stranger",
+   "who": "f",
    "moves": [
-    "wide",
-    "crouch"
+    "shrug",
+    "heart"
    ],
-   "fast": 1,
    "friend": {
-    "look": {
-     "top": "#8a5cf6",
-     "pants": "#22304f",
-     "hair": "#5a2d1a",
-     "skin": "#f2bd97",
-     "long": 1,
-     "chicken": 1
-    },
     "moves": [
-     "armsup",
-     "crouch"
-    ],
-    "fast": 1
+     "wave",
+     "clap"
+    ]
    },
+   "pad": 0.25
+  },
+  {
+   "t": "What Annie doesn't know...",
+   "stop": 1,
+   "moves": [
+    "wave"
+   ],
+   "look": {
+    "top": "#22b8a6",
+    "pants": "#3a3f5c",
+    "hair": "#20222e",
+    "long": 0,
+    "skin": "#c98d62"
+   },
+   "mood": "closed",
+   "cam": "mid",
+   "sfx": [
+    [
+     0,
+     "heartbeat"
+    ]
+   ]
+  },
+  {
+   "t": "He RUNS that label.",
+   "stop": 1,
+   "moves": [
+    "hips",
+    "point"
+   ],
+   "look": {
+    "top": "#22b8a6",
+    "pants": "#3a3f5c",
+    "hair": "#20222e",
+    "long": 0,
+    "skin": "#c98d62"
+   },
+   "mood": "smile",
+   "cam": "close",
    "sfx": [
     [
      0,
      "hit"
     ]
-   ]
+   ],
+   "pad": 0.55
   },
   {
    "t": "Follow to train with Annie again tomorrow!",
@@ -272,7 +230,14 @@
   }
  ],
  "hook": "She's screaming at the milk.",
- "question": "Um... are you okay? I lost a bet! I have to sing at the school concert! In 25 days. Then her friend made it worse: Mess up, and you sing in THIS!",
+ "question": "Um... are you okay? I lost a bet! I have to audition at a huge label! But... that's great? Dressed as a CHICKEN! In 25 days. So she has to be really, REALLY good.",
  "explain": "Voice cracks? Just keep going.",
- "reveal": "Follow to train with Annie again tomorrow!"
+ "reveal": "Follow to train with Annie again tomorrow!",
+ "friend": {
+  "top": "#22b8a6",
+  "pants": "#3a3f5c",
+  "hair": "#20222e",
+  "long": 0,
+  "skin": "#c98d62"
+ }
 }
