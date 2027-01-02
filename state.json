@@ -545,7 +545,7 @@
    "name": "36_genre_kpop.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@a21e817db1aee37f9763b17e9b5c9a9c92ee9024/queue/36_genre_kpop.mp4",
    "caption": "Genre of the week: K-pop. Sing and dance at the same time \ud83d\udc83\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "skipped",
    "decided": 1798242755.9433007,
    "format": "learn",
    "reviewed": true,
@@ -1888,6 +1888,14 @@
    "caption": "The R&B trick: glide between the notes and hold back \ud83c\udfb6\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
    "status": "waiting",
    "decided": 1798859191.034653,
+   "format": "learn"
+  },
+  "8bc6cf9400ae9660": {
+   "name": "36_genre_kpop.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@a82e3606a56d74f1fb406c2f0031fece2d9b9ba4/queue/36_genre_kpop.mp4",
+   "caption": "Singing and dancing like K-pop? Learn it in layers \ud83d\udc83\ud83c\udfa4\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798859705.028585,
    "format": "learn"
   }
  },
