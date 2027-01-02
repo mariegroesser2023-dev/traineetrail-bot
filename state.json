@@ -566,7 +566,7 @@
    "name": "38_judges_five_seconds.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@d059d6a1739a854b1140fca9950dc5e61576c844/queue/38_judges_five_seconds.mp4",
    "caption": "What judges notice in 5 seconds. Try the sound-off test \ud83d\udc40\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "skipped",
    "decided": 1798671607.223933,
    "format": "learn",
    "reviewed": true,
@@ -1904,6 +1904,14 @@
    "caption": "Gold or silver? Do the window test before you film \ud83d\udc57\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
    "status": "waiting",
    "decided": 1798860294.5075006,
+   "format": "learn"
+  },
+  "c2764f01377ea596": {
+   "name": "38_judges_five_seconds.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@e92158bed83b7556ffab7b0f043c82f0ea0d8103/queue/38_judges_five_seconds.mp4",
+   "caption": "They notice this before you sing one note \ud83d\udc40\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798860879.955376,
    "format": "learn"
   }
  },
