@@ -784,7 +784,7 @@
    "name": "45_story_cant_dance.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@098ae72afafc72cfd924bd48fd32473084b6c51b/queue/45_story_cant_dance.mp4",
    "caption": "She can sing, but can't dance. Audition in a month. What's her plan? Comment A, B or C \ud83c\udfa4 (animated story)\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "skipped",
    "decided": 1798366419.0067632,
    "format": "abc",
    "reviewed": true,
@@ -1761,6 +1761,14 @@
    "status": "waiting",
    "decided": 1798849276.4245324,
    "format": "rhyme"
+  },
+  "c11c0d665abebfcc": {
+   "name": "45_story_cant_dance.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@df31c52ff91cbf9f4091c1bf5971883995880a23/queue/45_story_cant_dance.mp4",
+   "caption": "She can sing but she can't dance \ud83d\ude05 Audition in a month. What's her plan?\nTell me A, B or C \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798850031.1510363,
+   "format": "abc"
   }
  },
  "secretary_day": "2027-01-01",
