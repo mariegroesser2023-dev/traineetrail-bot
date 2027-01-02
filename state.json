@@ -774,7 +774,7 @@
    "name": "44_story_shaky.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@66f5d572dfeb9fa8333db38b52385fb5efee3684/queue/44_story_shaky.mp4",
    "caption": "Her hands shake before every audition. What helps? Comment A, B or C \ud83c\udfa4 (animated story)\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "skipped",
    "decided": 1798365719.1126273,
    "format": "abc",
    "reviewed": true,
@@ -1809,6 +1809,14 @@
    "status": "waiting",
    "decided": 1798853545.6382167,
    "format": "challenge"
+  },
+  "16eaccba0456ca05": {
+   "name": "44_story_shaky.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@ee522b0a13dffc4558e47d2470eef16428182cad/queue/44_story_shaky.mp4",
+   "caption": "Her hands shake before every audition \ud83d\ude30 What helps?\nTell me A, B or C \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798854365.1498892,
+   "format": "abc"
   }
  },
  "secretary_day": "2027-01-01",
