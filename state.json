@@ -1542,7 +1542,7 @@
    "name": "35_genre_hiphop.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@84a1d632df20d0608d9b740ab0c300ab0d4a1d18/queue/35_genre_hiphop.mp4",
    "caption": "Flow is not speed. Try this with one word \ud83c\udfa4\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "skipped",
    "decided": 1798841037.1236308,
    "format": "learn"
   },
@@ -2039,6 +2039,14 @@
    "status": "waiting",
    "decided": 1798899595.6738431,
    "format": "abc"
+  },
+  "9f1fe4b95fc2be93": {
+   "name": "35_genre_hiphop.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@7af9c66a501973db894275a9a8f18a9067703c34/queue/35_genre_hiphop.mp4",
+   "caption": "Flow is not speed. Try this with one word \ud83c\udfa4\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798899790.5577004,
+   "format": "learn"
   }
  },
  "secretary_day": "2027-01-02",
