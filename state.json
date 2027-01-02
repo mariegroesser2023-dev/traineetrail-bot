@@ -1,5 +1,5 @@
 {
- "offset": 303885829,
+ "offset": 303885830,
  "videos": {
   "1bf266b43ddfdef5": {
    "name": "04_voice_crack.mp4",
@@ -2082,7 +2082,8 @@
    "decided": 1798908026.1745055,
    "format": "meme",
    "posted": 1798908095.6168716,
-   "extra": true
+   "extra": true,
+   "confirmed": true
   }
  },
  "secretary_day": "2027-01-02",
