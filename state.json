@@ -535,7 +535,7 @@
    "name": "34_genre_rnb.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@7fb076be3df9882a7bc657eea8bb6d9370add218/queue/34_genre_rnb.mp4",
    "caption": "Genre of the week: R&B. Try the tip and tell me how it felt \ud83c\udfa4\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "skipped",
    "decided": 1798241898.5163252,
    "format": "learn",
    "reviewed": true,
@@ -1881,6 +1881,14 @@
    "status": "waiting",
    "decided": 1798858795.0443804,
    "format": "callout"
+  },
+  "6656d69867211ea7": {
+   "name": "34_genre_rnb.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@d81fcda8c8b96fa7b36cd4a98d8b2b15bb9befa6/queue/34_genre_rnb.mp4",
+   "caption": "The R&B trick: glide between the notes and hold back \ud83c\udfb6\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798859191.034653,
+   "format": "learn"
   }
  },
  "secretary_day": "2027-01-01",
