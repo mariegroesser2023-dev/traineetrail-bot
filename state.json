@@ -804,7 +804,7 @@
    "name": "47_story_forgot.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@a8a62784a8e6bb2b5b7e84683ea4396f245d7554/queue/47_story_forgot.mp4",
    "caption": "She forgot her words in the middle of the song. What now? Comment A, B or C \ud83c\udfa4 (animated story)\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "skipped",
    "decided": 1798367777.7800283,
    "format": "abc",
    "reviewed": true,
@@ -1785,6 +1785,14 @@
    "status": "waiting",
    "decided": 1798851543.436856,
    "format": "challenge"
+  },
+  "30b9841ca6b0f370": {
+   "name": "47_story_forgot.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@dd15a15ae9c471f93254e5660243511db4c98520/queue/47_story_forgot.mp4",
+   "caption": "She forgot her words on stage \ud83d\ude31 What now?\nTell me A, B or C \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798852389.8651893,
+   "format": "abc"
   }
  },
  "secretary_day": "2027-01-01",
