@@ -1840,7 +1840,7 @@
    "name": "70_head_only.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@60da4cc31dc948887dad00d96528087c8c4f085d/queue/70_head_only.mp4",
    "caption": "Head only, 10 seconds: tilt left, tilt right, shoulders still. Did you make it? Tell me below \ud83d\udc47 TraineeTrail is coming soon.\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "skipped",
    "decided": 1798856294.8053706,
    "format": "challenge"
   },
@@ -1954,6 +1954,14 @@
    "caption": "Knee, knee, jump: 10 seconds on the beat. Out of breath yet? Tell me below \ud83d\udc47 TraineeTrail is coming soon.\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
    "status": "waiting",
    "decided": 1798877082.2734058,
+   "format": "challenge"
+  },
+  "2a52af3fac494b2d": {
+   "name": "70_head_only.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@fc09b9f2d844d955d698f631115b2158d6b8270a/queue/70_head_only.mp4",
+   "caption": "Head only, 10 seconds: tilt left, tilt right, shoulders still. Did you make it? Tell me below \ud83d\udc47 TraineeTrail is coming soon.\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798877946.6857347,
    "format": "challenge"
   }
  },
