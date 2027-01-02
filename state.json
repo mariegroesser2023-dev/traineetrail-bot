@@ -1928,7 +1928,7 @@
    "name": "78_annie_day6.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@dc3d08ced9177363d54e583436b159ca6ca260f7/queue/78_annie_day6.mp4",
    "caption": "Can you hold this note longer than Annie? \ud83c\udfa4 She lost a bet: 24 days until the school concert, and if she fails she sings as a chicken \ud83d\udc14 Day 6: hold the note D for 10 seconds. How long did you make it? She trains with TraineeTrail (coming soon). Follow to train with Annie again tomorrow!\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "skipped",
    "decided": 1798875041.922977,
    "format": "challenge"
   },
@@ -2014,6 +2014,14 @@
    "caption": "\"You sound like a goat\" \ud83d\udc10 Who in your house makes this noise? \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
    "status": "waiting",
    "decided": 1798898183.843055,
+   "format": "meme"
+  },
+  "8568c1df29c23508": {
+   "name": "78_annie_day6.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@b03529533251348c427d08d0f6a3ed0371bd43c8/queue/78_annie_day6.mp4",
+   "caption": "Can you beat a chicken? \ud83d\udc14 Hold this note for 10 seconds. How long did you make it? Annie lost a bet: in 24 days she has to sing at the school concert in this costume. She trains with TraineeTrail (coming soon). Follow to train with Annie again tomorrow!\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798898696.6011865,
    "format": "meme"
   }
  },
