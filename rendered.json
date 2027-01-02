@@ -8,7 +8,6 @@
  "16_big_stage",
  "28_perfect_pitch",
  "10_mirror_only",
- "26_missed_note",
  "17_hold_the_g",
  "34_genre_rnb",
  "36_genre_kpop",
@@ -68,5 +67,6 @@
  "45_story_cant_dance",
  "42_story_dare",
  "31_app_mistake",
- "47_story_forgot"
+ "47_story_forgot",
+ "26_missed_note"
 ]
