@@ -931,7 +931,7 @@
    "name": "64_do_you_have_a_plan.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@af397c941601465c8b692dd9577e2e33f9cefc60/queue/64_do_you_have_a_plan.mp4",
    "caption": "\"I'll do it later\" ... and the week is over \ud83d\ude05 A plan with reminders: that's TraineeTrail, coming soon. Comment the day you'll start \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "skipped",
    "decided": 1798416945.431968,
    "format": "learn"
   },
@@ -1912,6 +1912,14 @@
    "caption": "They notice this before you sing one note \ud83d\udc40\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
    "status": "waiting",
    "decided": 1798860879.955376,
+   "format": "learn"
+  },
+  "19219b9e279cc6f6": {
+   "name": "64_do_you_have_a_plan.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@6376218896b70130eaa424569244a68e8a5944a1/queue/64_do_you_have_a_plan.mp4",
+   "caption": "Monday: tomorrow. Wednesday: tomorrow. Sunday: oh no \ud83d\ude05 Which day do you choose?\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798861332.8177533,
    "format": "learn"
   }
  },
