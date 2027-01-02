@@ -20,7 +20,7 @@
  "timer_label": "",
  "options": [],
  "end_after_payoff": true,
- "caption": "Annie is screaming at the milk 🥛 She lost a bet: in 25 days she has to sing at the school concert. If she fails, she sings as a chicken 🐔 Where's the weirdest place YOU sing? She trains with TraineeTrail (coming soon). Follow to train with Annie again tomorrow!",
+ "caption": "Annie lost a bet: she has to sing at the school concert in 25 days 😬 New deal: if she messes up, she sings in a chicken costume. If she nails it, her friend wears it 🐔 Who ends up as the chicken: Annie or her friend? She trains with TraineeTrail (coming soon). Follow to train with Annie again tomorrow!",
  "beats": [
   {
    "t": "She's screaming at the milk.",
@@ -62,10 +62,11 @@
      0,
      "hit"
     ]
-   ]
+   ],
+   "name": "A stranger"
   },
   {
-   "t": "I lost a bet! I have to sing at school!",
+   "t": "I lost a bet! I have to sing at the school concert!",
    "who": "me",
    "moves": [
     "shock",
@@ -77,7 +78,7 @@
    "cam": "close"
   },
   {
-   "t": "In 25 days. And if she fails...",
+   "t": "In 25 days. Then her friend made it worse:",
    "moves": [
     "crouch",
     "shrug"
@@ -87,32 +88,100 @@
    "pill": "Day 5"
   },
   {
-   "t": "...she sings it as a CHICKEN.",
+   "t": "Mess up, and you sing in THIS!",
+   "name": "Her friend",
+   "voice": "af_jessica",
+   "who": "f",
+   "set": "stage",
    "look": {
-    "top": "#ffe14d",
-    "pants": "#ff9f1c",
-    "hair": "#ff3b4e",
-    "long": 0
+    "chicken": 1
    },
    "moves": [
-    "wide",
-    "crouch",
-    "armsup"
+    "shock",
+    "shrug"
    ],
    "mood": "shock",
-   "fast": 1,
-   "cam": "low",
-   "set": "stage",
-   "pad": 0.55,
+   "friend": {
+    "look": {
+     "top": "#8a5cf6",
+     "pants": "#22304f",
+     "hair": "#5a2d1a",
+     "skin": "#f2bd97",
+     "long": 1
+    },
+    "moves": [
+     "point",
+     "clap"
+    ],
+    "fast": 1
+   },
+   "cam": "two",
    "sfx": [
     [
-     "end",
-     "trombone"
+     0,
+     "hit"
     ]
-   ]
+   ],
+   "pad": 0.35
   },
   {
-   "t": "So she trains everywhere. With TraineeTrail.",
+   "t": "But if I nail it, YOU wear it!",
+   "who": "me",
+   "set": "stage",
+   "moves": [
+    "point",
+    "armsup"
+   ],
+   "fast": 1,
+   "friend": {
+    "look": {
+     "top": "#8a5cf6",
+     "pants": "#22304f",
+     "hair": "#5a2d1a",
+     "skin": "#f2bd97",
+     "long": 1,
+     "chicken": 1
+    },
+    "moves": [
+     "shock",
+     "wide"
+    ],
+    "mood": "shock"
+   },
+   "sfx": [
+    [
+     0,
+     "scratch"
+    ]
+   ],
+   "pad": 0.3
+  },
+  {
+   "t": "...Deal.",
+   "name": "Her friend",
+   "voice": "af_jessica",
+   "who": "f",
+   "set": "stage",
+   "stop": 1,
+   "moves": [
+    "hips"
+   ],
+   "friend": {
+    "look": {
+     "top": "#8a5cf6",
+     "pants": "#22304f",
+     "hair": "#5a2d1a",
+     "skin": "#f2bd97",
+     "long": 1
+    },
+    "moves": [
+     "shrug"
+    ]
+   },
+   "pad": 0.3
+  },
+  {
+   "t": "Now she trains everywhere. With TraineeTrail.",
    "moves": [
     "pointup",
     "heart"
@@ -127,15 +196,6 @@
    ]
   },
   {
-   "t": "Voice cracks? Just keep going.",
-   "moves": [
-    "pointup",
-    "armsup"
-   ],
-   "fast": 1,
-   "cam": "close"
-  },
-  {
    "t": "LA LA LAAA!",
    "v": "",
    "d": 1.8,
@@ -146,6 +206,13 @@
    "mood": "sing",
    "fast": 1,
    "friend": {
+    "look": {
+     "top": "#22b8a6",
+     "pants": "#3a3f5c",
+     "hair": "#20222e",
+     "long": 0,
+     "skin": "#c98d62"
+    },
     "moves": [
      "hips",
      "clap"
@@ -160,31 +227,40 @@
    ]
   },
   {
-   "t": "Wait... I know this song!",
-   "who": "f",
+   "t": "Who ends up as the chicken: Annie or her friend?",
+   "set": "stage",
+   "look": {
+    "chicken": 1
+   },
    "moves": [
-    "clap",
-    "armsup"
+    "wide",
+    "crouch"
    ],
-   "mood": "smile",
    "fast": 1,
    "friend": {
+    "look": {
+     "top": "#8a5cf6",
+     "pants": "#22304f",
+     "hair": "#5a2d1a",
+     "skin": "#f2bd97",
+     "long": 1,
+     "chicken": 1
+    },
     "moves": [
-     "belt",
-     "armsup"
+     "armsup",
+     "crouch"
     ],
-    "mood": "sing",
     "fast": 1
    },
    "sfx": [
     [
      0,
-     "clap"
+     "hit"
     ]
    ]
   },
   {
-   "t": "Will she be a chicken? Follow to train with Annie again tomorrow!",
+   "t": "Follow to train with Annie again tomorrow!",
    "moves": [
     "wave",
     "heart"
@@ -196,7 +272,7 @@
   }
  ],
  "hook": "She's screaming at the milk.",
- "question": "Um... are you okay? I lost a bet! I have to sing at school! In 25 days. And if she fails... ...she sings it as a CHICKEN.",
+ "question": "Um... are you okay? I lost a bet! I have to sing at the school concert! In 25 days. Then her friend made it worse: Mess up, and you sing in THIS!",
  "explain": "Voice cracks? Just keep going.",
- "reveal": "Will she be a chicken? Follow to train with Annie again tomorrow!"
+ "reveal": "Follow to train with Annie again tomorrow!"
 }

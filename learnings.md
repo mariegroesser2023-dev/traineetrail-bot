@@ -97,3 +97,5 @@ First second = something HAPPENS (sound + movement) or a direct challenge to the
 ## Type test (user, Jan 1): one video of every type, a different type each day, then look at the numbers and cut the weak ones
 User posts 2 a day: Annie + 1 test video. Order: 53 funny story, 32 improvise challenge, 83 rap challenge, 67 body challenge, 46 quiz (new style), 81 hold a note, 35 learn a style, 12 problem story, 24 myth, 15 tip. Judge by average watch time and follows.
 Annie: weirder, unexpected openings (screaming at the milk; loser sings as a chicken). Days 5-7 are her last chance: if the average watch time stays under about 6 s, suggest stopping the series.
+
+Annie story canon (Jan 2): she lost a bet -> must sing at the school concert. Double or nothing with her best friend (purple top, brown hair): Annie messes up -> SHE sings in the chicken costume; Annie nails it -> THE FRIEND wears it. Question of the series: who ends up as the chicken? Every story rule needs a reason the viewer understands in one sentence. Costume = look {"chicken":1}. Day 5 first version was only on YouTube.

@@ -63,6 +63,7 @@ if BEATS:
     for s_,b_ in enumerate(BEATS):
         v_=b_.get('v',b_['t']);vn,sp_=VOICES[b_.get('who','n')]
         if b_.get('who')=='f' and STORY.get('fvoice'): vn=STORY['fvoice']
+        vn=b_.get('voice',vn)
         V[s_]=[trim_(say(v_,b_.get('sp',sp_),vn))] if v_ else [];place[s_]=[.06]
         D.append(max(b_.get('d',0),(L(V[s_][0])+.06+b_.get('pad',.2)) if v_ else 0))
     D[-1]+=.35
@@ -210,8 +211,11 @@ if BEATS:
         for o_,n_ in b_.get("sfx",[]):
             if o_=="end": o_=(L(V[s_][0]) if V[s_] else 0)+.1   # right after the spoken line
             put("sing" if n_ in("crack","sing","mimi") else "fx",starts[s_]+o_,XTRA[n_]() if n_ in XTRA else sfx_named(n_))
+        if b_.get("hold"):   # a long reference note to sing along with: [midi, seconds]
+            put("sing",starts[s_]+.05,sung([tuple(b_["hold"])],.6))
         if b_.get("timer"):
-            for q_ in range(3): put("fx",starts[s_]+q_*D[s_]/3,tick())
+            n_=3 if b_["timer"] in(1,True) else int(b_["timer"])
+            for q_ in range(n_): put("fx",starts[s_]+q_*D[s_]/n_,tick()*(1 if n_==3 or q_>=n_-3 else .45))
     seg=None   # music runs through the whole video, except in beats with "stop" (silence makes the moment bigger)
     for s_,b_ in enumerate(BEATS+[{"stop":True}]):
         if b_.get("stop"):

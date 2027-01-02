@@ -22,7 +22,7 @@
  "end_after_payoff": true,
  "caption": "Annie lost a bet with her friends: she has to perform at the next school concert 😬 23 days left! What should she perform? A sing, B dance, C rap: YOU decide in the comments 👇 She trains with TraineeTrail (coming soon). Follow to train with Annie again tomorrow!",
  "hook": "Sing, dance or rap? YOU decide!",
- "question": "You lost the bet! Concert in 23 days. The plan? Um... not singing as a chicken?! Annie! Day 7. What should Annie do?",
+ "question": "You lost the bet! Concert in 23 days. The plan? Um... not ending up in THIS?! Annie! Day 7. What should Annie do?",
  "explain": "You decide for her!",
  "reveal": "Follow to train with Annie again tomorrow!",
  "beats": [
@@ -64,7 +64,7 @@
    }
   },
   {
-   "t": "Um... not singing as a chicken?!",
+   "t": "Um... not ending up in THIS?!",
    "who": "me",
    "moves": [
     "shock",
@@ -80,10 +80,7 @@
     ]
    ],
    "look": {
-    "top": "#ffe14d",
-    "pants": "#ff9f1c",
-    "hair": "#ff3b4e",
-    "long": 0
+    "chicken": 1
    }
   },
   {
@@ -159,5 +156,13 @@
    "pill": "+ follow",
    "pillc": "#ffe14d"
   }
- ]
+ ],
+ "fvoice": "af_jessica",
+ "friend": {
+  "top": "#8a5cf6",
+  "pants": "#22304f",
+  "hair": "#5a2d1a",
+  "skin": "#f2bd97",
+  "long": 1
+ }
 }

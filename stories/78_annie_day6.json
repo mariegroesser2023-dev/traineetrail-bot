@@ -1,47 +1,195 @@
 {
  "id": "78_annie_day6",
- "format": "challenge",
+ "format": "meme",
+ "fiction": true,
  "sting": "none",
- "options": [],
- "labels": [],
- "answer": null,
- "bpm_q": 76,
+ "style": "pop",
+ "groove": "pop",
+ "key": 57,
+ "bpm_q": 84,
  "bpm_app": 96,
- "melody": [
-  [
-   60,
-   0.6
-  ],
-  [
-   64,
-   0.6
-  ],
-  [
-   67,
-   0.8
-  ]
- ],
- "tag1": {
-  "text": "♪ Note D · ahh",
-  "color": "#4fc3ff"
- },
- "cta": "Sing ahh. Go!",
- "timer_label": "Hold D with Annie",
- "reveal": "Did you beat Annie? Follow to train with her again tomorrow!",
  "set": "bedroom",
- "hook": "Can you hold this note longer than Annie?",
- "question": "She lost a bet: concert in 24 days. Day 6, hold D!",
- "note": 62,
- "cam": "high",
- "groove": "dance",
- "key": 59,
  "look": {
   "top": "#ff6b9d",
   "pants": "#2a1b4a",
   "hair": "#ffe14d"
  },
- "caption": "Can you hold this note longer than Annie? 🎤 She lost a bet: 24 days until the school concert, and if she fails she sings as a chicken 🐔 Day 6: hold the note D for 10 seconds. How long did you make it? She trains with TraineeTrail (coming soon). Follow to train with Annie again tomorrow!",
+ "me": "Annie",
+ "fname": "Her friend",
+ "cta": "",
+ "timer_label": "",
+ "options": [],
  "end_after_payoff": true,
- "logo_flash": true,
- "style": "pop"
+ "caption": "Hold this note for 10 seconds, or you're the chicken 🐔 How long did you make it? Annie lost a bet: 24 days until she sings at the school concert. If she messes up, she wears the costume. If she nails it, her friend does! She trains with TraineeTrail (coming soon). Follow to train with Annie again tomorrow!",
+ "hook": "Hold this note, or wear THIS!",
+ "question": "Annie lost a bet. 24 days until the concert! This is D. Sing ahh with her. Ready? Hold it... hold it... No way. She made it!",
+ "explain": "You decide for her!",
+ "reveal": "Follow to train with Annie again tomorrow!",
+ "fvoice": "af_jessica",
+ "friend": {
+  "top": "#8a5cf6",
+  "pants": "#22304f",
+  "hair": "#5a2d1a",
+  "skin": "#f2bd97",
+  "long": 1
+ },
+ "beats": [
+  {
+   "t": "Hold this note, or wear THIS!",
+   "who": "f",
+   "moves": [
+    "shock",
+    "shrug"
+   ],
+   "mood": "shock",
+   "friend": {
+    "moves": [
+     "point",
+     "armsup"
+    ],
+    "fast": 1
+   },
+   "prop": {
+    "look": {
+     "chicken": 1
+    },
+    "pos": [
+     0.05,
+     0.12,
+     -2.4
+    ],
+    "moves": [
+     "wide"
+    ]
+   },
+   "cam": "two",
+   "sfx": [
+    [
+     0,
+     "hit"
+    ]
+   ]
+  },
+  {
+   "t": "Annie lost a bet. 24 days until the concert!",
+   "moves": [
+    "crouch",
+    "shrug"
+   ],
+   "mood": "shock",
+   "cam": "close",
+   "pill": "Day 6 with TraineeTrail"
+  },
+  {
+   "t": "This is D. Sing ahh with her. Ready?",
+   "moves": [
+    "pointup",
+    "sing"
+   ],
+   "mic": 1,
+   "cam": "mid",
+   "pill": "♪ Note D · ahh",
+   "stop": 1,
+   "sfx": [],
+   "pad": 0.25
+  },
+  {
+   "t": "Hold it... hold it...",
+   "v": "",
+   "d": 10.3,
+   "hold": [
+    62,
+    10.0
+   ],
+   "timer": 10,
+   "moves": [
+    "sing",
+    "reach",
+    "belt"
+   ],
+   "mood": "sing",
+   "mic": 1,
+   "stop": 1,
+   "friend": {
+    "moves": [
+     "shrug",
+     "point",
+     "shock",
+     "crouch"
+    ]
+   },
+   "prop": {
+    "look": {
+     "chicken": 1
+    },
+    "pos": [
+     0.05,
+     0.12,
+     -2.4
+    ],
+    "moves": [
+     "wide",
+     "crouch"
+    ]
+   },
+   "cam": "two",
+   "pill": "♪ Note D · ahh"
+  },
+  {
+   "t": "No way. She made it!",
+   "who": "f",
+   "moves": [
+    "armsup",
+    "clap"
+   ],
+   "fast": 1,
+   "friend": {
+    "moves": [
+     "shock",
+     "crouch"
+    ],
+    "mood": "shock"
+   },
+   "sfx": [
+    [
+     0,
+     "clap"
+    ],
+    [
+     0,
+     "hit"
+    ]
+   ]
+  },
+  {
+   "t": "Did YOU make it? Or are you the chicken?",
+   "look": {
+    "chicken": 1
+   },
+   "set": "stage",
+   "moves": [
+    "point",
+    "wide"
+   ],
+   "fast": 1,
+   "cam": "mid",
+   "sfx": [
+    [
+     0,
+     "ding"
+    ]
+   ]
+  },
+  {
+   "t": "Follow to train with Annie again tomorrow!",
+   "moves": [
+    "wave",
+    "heart"
+   ],
+   "fast": 1,
+   "cam": "mid",
+   "pill": "+ follow",
+   "pillc": "#ffe14d"
+  }
+ ]
 }
