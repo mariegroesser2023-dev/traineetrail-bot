@@ -1310,7 +1310,7 @@
    "name": "72_toes_only.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@a76d46f6df716d6d193747446e840f0c7d423ac0/queue/72_toes_only.mp4",
    "caption": "Toes only, 10 seconds: left heel, right heel, both. Did you stay up? Tell me below \ud83d\udc47 TraineeTrail is coming soon.\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "skipped",
    "decided": 1798825603.7533739,
    "format": "challenge"
   },
@@ -1848,6 +1848,14 @@
    "caption": "Hips only, 10 seconds: left, right, upper body still. Did you make it? Tell me below \ud83d\udc47 TraineeTrail is coming soon.\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
    "status": "waiting",
    "decided": 1798856693.793946,
+   "format": "challenge"
+  },
+  "d460a26b40e238b4": {
+   "name": "72_toes_only.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@844fac278671581cdbc056741945381cab76732f/queue/72_toes_only.mp4",
+   "caption": "Toes only, 10 seconds: left heel, right heel, both. Did you stay up? Tell me below \ud83d\udc47 TraineeTrail is coming soon.\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798857266.1601853,
    "format": "challenge"
   }
  },
