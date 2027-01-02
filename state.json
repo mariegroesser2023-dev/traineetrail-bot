@@ -1150,7 +1150,7 @@
    "name": "33_app_lyrics.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@293b7af31da98c5f68a309ec2df5c4161b67d612/queue/33_app_lyrics.mp4",
    "caption": "A real exercise from the app: write one lyric line about your day in 10 seconds \u270d\ufe0f Drop it in the comments \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "skipped",
    "decided": 1798626146.9595075,
    "format": "challenge"
   },
@@ -1801,6 +1801,14 @@
    "status": "waiting",
    "decided": 1798853106.61508,
    "format": "abc"
+  },
+  "a58b610a0c338ff8": {
+   "name": "33_app_lyrics.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@c6a8c5028e89a22878992b29dbbc26aae1e962b9/queue/33_app_lyrics.mp4",
+   "caption": "Write a song line about your day in 10 seconds \u270d\ufe0f Comment your line \ud83d\udc47 Writing sessions are in TraineeTrail, coming soon.\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798853545.6382167,
+   "format": "challenge"
   }
  },
  "secretary_day": "2027-01-01",
