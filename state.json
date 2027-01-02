@@ -1074,7 +1074,7 @@
    "name": "09_lost_the_words.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@45d6040e8acebe656df074adccc52dd69e87cf39/queue/09_lost_the_words.mp4",
    "caption": "Your song ran out of words mid-show. What would you do? Comment A, B or C \ud83c\udfa4\nTrain for moments like this with TraineeTrail. Coming soon, follow!\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "skipped",
    "decided": 1798620935.4679368,
    "format": "abc"
   },
@@ -1816,6 +1816,14 @@
    "caption": "Her hands shake before every audition \ud83d\ude30 What helps?\nTell me A, B or C \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
    "status": "waiting",
    "decided": 1798854365.1498892,
+   "format": "abc"
+  },
+  "408b5f045e80e8fb": {
+   "name": "09_lost_the_words.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@09d654f2f6ca81751540290880ed0756b620b436/queue/09_lost_the_words.mp4",
+   "caption": "Your mind goes blank mid-rap \ud83d\ude2c What do you do?\nTell me A, B or C \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798854847.0600333,
    "format": "abc"
   }
  },
