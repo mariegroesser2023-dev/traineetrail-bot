@@ -224,7 +224,7 @@ function movesAt(m,beat,fast){const k=fast?Math.floor(beat):Math.floor(beat/2),b
 function drawBeats(T){let a=0,i=0;while(i<D.length-1&&T>=a+D[i]){a+=D[i];i++}const t=T-a,B=STORY.beats[i],u=cl(t/D[i]);list=[];glows=[];
  const set0=STORY.set;if(B.set)STORY.set=B.set;room(T);const nowSet=STORY.set||'stage';STORY.set=set0;
  const beat=T*(STORY.tempo||STYLE_BPM[STORY.style||'pop'])/60,tl=t*(STORY.tempo||STYLE_BPM[STORY.style||'pop'])/60+(B.fast?.0:.9);
- const c=CAMS_[B.cam||(B.friend?'two':['mid','wide','close','low'][i%4])],punch=i==0?1+.75*Math.pow(1-cl(t/.38),3):1+.10*Math.pow(1-cl(t/.22),3),zz=(1-.05*u)*punch,fx=B.focus=='f'?2.1:B.friend?0:0;
+ const c=CAMS_[B.cam||(B.friend?'two':['mid','wide','close','low'][i%4])],punch=i==0?1+.28*Math.pow(1-cl(t/.38),3):1+.10*Math.pow(1-cl(t/.22),3),zz=(1-.05*u)*punch,fx=B.focus=='f'?2.1:B.friend?0:0;
  let eye=[c[0][0]*zz+fx,c[0][1],c[0][2]*zz],tg=[c[1][0]+fx,c[1][1],c[1][2]];
  if(B.shake){const k=.12*(1-u);eye[0]+=Math.sin(t*50)*k;eye[1]+=Math.cos(t*43)*k}
  const x0=B.friend?-1.55:0,yaw=(B.friend?.35:Math.sin(T*.6)*.12);
@@ -242,8 +242,8 @@ function drawBeats(T){let a=0,i=0;while(i<D.length-1&&T>=a+D[i]){a+=D[i];i++}con
  if(B.pill){const pop=1+.12*Math.pow(1-cl(t/.22),2);g.save();g.translate(540,1440);g.scale(pop,pop);g.translate(-540,-1440);pill(B.pill,1440,B.pillc||'#F9B8D6');g.restore()}
  if(B.who&&B.who!='n'&&!B.think){const nm=B.name||{me:STORY.me||'You',f:STORY.fname||'Your friend',j:'Judge'}[B.who];g.font='40px PB';const w=g.measureText(nm).width+50;R(540-w/2,86,w,62,B.who=='me'?'#ff6b9d':B.who=='f'?'#22b8a6':'#ffd166',31);T2(nm,540,119,38,'#111')}
  if(B.think){const k=.94+.06*Math.sin(T*3),pop=ease(t/.25);g.save();g.fillStyle='rgba(120,84,214,.88)';g.strokeStyle='#fff';g.lineWidth=7;
-  const C=[[170,300,105],[330,225,110],[540,205,125],[750,225,110],[910,300,105],[750,385,105],[540,400,115],[330,385,105]];g.beginPath();C.forEach(([x,y,r])=>{g.moveTo(x+r*pop,y);g.arc(x,y,r*pop,0,TAU)});g.stroke();g.beginPath();C.forEach(([x,y,r])=>{g.moveTo(x+r*pop,y);g.arc(x,y,r*pop-2,0,TAU)});g.fill();g.fillRect(170,225,740,175);
-  [[690,545,34],[650,612,22],[622,662,14]].forEach(([x,y,r])=>{g.beginPath();g.arc(x,y,r*k*pop,0,TAU);g.fill();g.lineWidth=5;g.stroke()});g.restore()}
+  const C=[[170,300,105],[330,225,110],[540,205,125],[750,225,110],[910,300,105],[750,385,105],[540,400,115],[330,385,105]];g.beginPath();C.forEach(([x,y,r])=>{g.moveTo(x+r*pop,y);g.arc(x,y,Math.max(0,r*pop),0,TAU)});g.stroke();g.beginPath();C.forEach(([x,y,r])=>{g.moveTo(x+r*pop,y);g.arc(x,y,Math.max(0,r*pop-2),0,TAU)});g.fill();if(pop>.7)g.fillRect(170,225,740,175);
+  [[690,545,34],[650,612,22],[622,662,14]].forEach(([x,y,r])=>{g.beginPath();g.arc(x,y,Math.max(0,r*k*pop),0,TAU);g.fill();g.lineWidth=5;g.stroke()});g.restore()}
  subt(B.t,t);if((STORY.format||'abc')=='abc'||STORY.fiction)T2('animated story',40,60,28,'rgba(255,255,255,.7)','left')}
 function draw(T){if(STORY.beats)return drawBeats(T);let a=0,i=0;while(i<D.length-1&&T>=a+D[i]){a+=D[i];i++}const t=T-a;list=[];glows=[];
  {const _s=STORY.set;if(STORY.lie&&i>=2)STORY.set='stage';room(T);STORY.set=_s;if(STORY.lie&&i<2)bigBed()}
