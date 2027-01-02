@@ -39,7 +39,7 @@ if STORY.get("end_after_payoff"):  # test: the video ends right after the payoff
 if FMT=="rhyme":  # each word is its own clip, placed on the beat
     CLIPS[1]=[x for r in STORY["rows"] for x in (r["line"],r["w"])];CLIPS[2]=[]
 BEATS=STORY.get("beats")   # story mode: a list of short beats, each with its own text, voice, moves, camera and sounds
-VOICES={"n":("af_heart",1.08),"me":("af_bella",1.1),"f":("am_puck",1.12),"j":("bm_george",1.05)}   # narrator, main character, friend, judge
+VOICES={"n":("af_heart",.98),"me":("af_bella",1.0),"f":("am_puck",1.0),"j":("bm_george",.97)}   # narrator, main character, friend, judge
 if BEATS: CAPS=[b["t"] for b in BEATS];CLIPS={}
 V={s:[say(t,1.15 if (s==1 and FMT=="rhyme") else (1.12 if (s==1 and j) else .93)) for j,t in enumerate(ts)] for s,ts in CLIPS.items()}
 if FMT=="rhyme":
@@ -65,7 +65,7 @@ if BEATS:
         if b_.get('who')=='f' and STORY.get('fvoice'): vn=STORY['fvoice']
         vn=b_.get('voice',vn)
         V[s_]=[trim_(say(v_,b_.get('sp',sp_),vn))] if v_ else [];place[s_]=[.06]
-        D.append(max(b_.get('d',0),(L(V[s_][0])+.06+b_.get('pad',.2)) if v_ else 0))
+        D.append(max(b_.get('d',0),(L(V[s_][0])+.06+max(b_.get('pad',.3),.3 if s_ else .15)) if v_ else 0))
     D[-1]+=.35
 else:
     D.append(max(2.4 if FMT!="abc" else 3.4,L(V[0][0])+.6,STORY.get("sting_at",1.4)+1.6 if FMT=="abc" else 0));place[0]=[.25]

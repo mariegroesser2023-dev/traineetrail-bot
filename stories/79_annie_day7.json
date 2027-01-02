@@ -22,7 +22,7 @@
  "end_after_payoff": true,
  "caption": "Sing, dance or rap? YOU decide 👇 Annie lost a bet: in 23 days she has to audition at a huge music label... dressed as a chicken 🐔 Comment A, B or C. Most votes win! She trains with TraineeTrail (coming soon). Follow to train with Annie again tomorrow!",
  "hook": "Sing, dance or rap? YOU decide!",
- "question": "You lost the bet! Audition in 23 days. What will you do? In THIS? I can't even see my feet! Annie! Day 7. What should Annie do? TraineeTrail can train all three.",
+ "question": "Annie lost a bet. She has to audition as a chicken. Your audition is in 23 days. What will you do there? In this costume? I can't even see my feet! Day 7. What should Annie do? TraineeTrail can train all three. Comment A, B or C. Most votes win! Follow to train with Annie again tomorrow!",
  "explain": "You decide for her!",
  "reveal": "Follow to train with Annie again tomorrow!",
  "beats": [
@@ -49,7 +49,21 @@
    ]
   },
   {
-   "t": "You lost the bet! Audition in 23 days. What will you do?",
+   "t": "Annie lost a bet. She has to audition as a chicken.",
+   "set": "stage",
+   "look": {
+    "chicken": 1
+   },
+   "moves": [
+    "wide",
+    "crouch"
+   ],
+   "mood": "shock",
+   "cam": "mid",
+   "pill": "Day 7"
+  },
+  {
+   "t": "Your audition is in 23 days. What will you do there?",
    "who": "f",
    "moves": [
     "shrug",
@@ -64,7 +78,7 @@
    }
   },
   {
-   "t": "In THIS? I can't even see my feet!",
+   "t": "In this costume? I can't even see my feet!",
    "who": "me",
    "moves": [
     "shock",
@@ -82,23 +96,6 @@
    "look": {
     "chicken": 1
    }
-  },
-  {
-   "t": "Annie!",
-   "moves": [
-    "shock"
-   ],
-   "who": "f",
-   "mood": "shock",
-   "friend": {
-    "moves": [
-     "shock",
-     "point"
-    ],
-    "mood": "shock",
-    "fast": 1
-   },
-   "stop": 1
   },
   {
    "t": "Day 7. What should Annie do?",

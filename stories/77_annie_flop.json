@@ -8,56 +8,35 @@
  "key": 57,
  "bpm_q": 84,
  "bpm_app": 96,
- "set": "shop",
+ "set": "bedroom",
  "look": {
   "top": "#ff6b9d",
   "pants": "#2a1b4a",
   "hair": "#ffe14d"
  },
  "me": "Annie",
- "fname": "A stranger",
+ "fname": "Her best friend",
  "cta": "",
  "timer_label": "",
  "options": [],
  "end_after_payoff": true,
- "caption": "Annie lost a bet, and it just got worse: forget the school concert. In 25 days she has to audition at a huge music label... dressed as a chicken 🐔 And she has no idea who she just met 👀 Would you still go? She trains with TraineeTrail (coming soon). Follow to train with Annie again tomorrow!",
+ "caption": "Why is this girl auditioning as a chicken? 🐔 Her best friend bet that she can't stop singing for one hour. She lasted ten seconds. Now she has to audition at a huge music label in this costume, and she only has 25 days left. Would you still go? She trains with TraineeTrail (coming soon). Follow to train with Annie again tomorrow!",
  "beats": [
   {
-   "t": "She's screaming at the milk.",
-   "v": "",
-   "d": 1.5,
+   "t": "Why is this girl auditioning as a CHICKEN?",
+   "set": "stage",
+   "look": {
+    "chicken": 1
+   },
    "moves": [
-    "belt",
-    "armsup"
-   ],
-   "mood": "sing",
-   "fast": 1,
-   "cam": "wide",
-   "stop": 1,
-   "sfx": [
-    [
-     0,
-     "crack"
-    ]
-   ]
-  },
-  {
-   "t": "Um... are you okay?",
-   "name": "A stranger",
-   "who": "f",
-   "stop": 1,
-   "moves": [
-    "shock",
-    "shrug"
+    "wide",
+    "armsup",
+    "crouch"
    ],
    "mood": "shock",
-   "friend": {
-    "moves": [
-     "shrug",
-     "point"
-    ],
-    "mood": "shock"
-   },
+   "fast": 1,
+   "cam": "wide",
+   "judges": 1,
    "sfx": [
     [
      0,
@@ -66,20 +45,78 @@
    ]
   },
   {
-   "t": "I lost a bet! I have to audition at a huge label!",
-   "who": "me",
+   "t": "Because of a bet with her best friend.",
    "moves": [
-    "shock",
-    "crouch",
-    "shrug"
+    "shrug",
+    "heart"
    ],
-   "mood": "shock",
-   "fast": 1,
-   "cam": "close"
+   "friend": {
+    "moves": [
+     "hips",
+     "shrug"
+    ]
+   }
   },
   {
-   "t": "But... that's great?",
-   "name": "A stranger",
+   "t": "I bet you can't stop singing for one hour.",
+   "who": "f",
+   "moves": [
+    "hips",
+    "shrug"
+   ],
+   "friend": {
+    "moves": [
+     "point",
+     "shrug"
+    ]
+   }
+  },
+  {
+   "t": "Ha! Easy.",
+   "who": "me",
+   "moves": [
+    "hips",
+    "point"
+   ],
+   "cam": "mid",
+   "pad": 0.3
+  },
+  {
+   "t": "Ten seconds later...",
+   "moves": [
+    "hips",
+    "crouch"
+   ],
+   "mood": "closed",
+   "cam": "close",
+   "pad": 0.2
+  },
+  {
+   "t": "LA LA LAAA!",
+   "v": "",
+   "d": 1.7,
+   "moves": [
+    "belt",
+    "armsup"
+   ],
+   "mood": "sing",
+   "fast": 1,
+   "friend": {
+    "moves": [
+     "clap",
+     "point"
+    ],
+    "fast": 1
+   },
+   "sfx": [
+    [
+     0,
+     "sing"
+    ]
+   ]
+  },
+  {
+   "t": "You lost! Now you audition at a huge label. In THIS.",
    "who": "f",
    "moves": [
     "shock",
@@ -88,156 +125,96 @@
    "mood": "shock",
    "friend": {
     "moves": [
-     "shrug",
-     "heart"
+     "point",
+     "armsup"
     ]
    },
-   "pad": 0.25
+   "prop": {
+    "look": {
+     "chicken": 1
+    },
+    "pos": [
+     0.05,
+     0.12,
+     -2.4
+    ],
+    "moves": [
+     "wide"
+    ]
+   },
+   "sfx": [
+    [
+     0,
+     "hit"
+    ]
+   ]
   },
   {
-   "t": "Dressed as a CHICKEN!",
+   "t": "As a chicken?! They will laugh at me!",
    "who": "me",
+   "moves": [
+    "shock",
+    "crouch"
+   ],
+   "mood": "shock",
+   "cam": "close"
+  },
+  {
+   "t": "But singing there is her biggest dream. So she says yes.",
    "set": "stage",
    "look": {
     "chicken": 1
    },
    "moves": [
-    "wide",
-    "crouch",
-    "armsup"
+    "pointup",
+    "belt"
    ],
-   "mood": "shock",
-   "fast": 1,
+   "mood": "smile",
    "cam": "mid",
-   "pad": 0.6,
    "sfx": [
     [
      0,
-     "hit"
-    ],
-    [
-     "end",
-     "trombone"
+     "ding"
     ]
    ]
   },
   {
-   "t": "In 25 days. So she has to be really, REALLY good.",
+   "t": "25 days left. So she trains every day with TraineeTrail: singing, dancing, rapping.",
    "moves": [
-    "crouch",
-    "pointup"
-   ],
-   "cam": "mid",
-   "pill": "Day 5"
-  },
-  {
-   "t": "She trains everywhere. With TraineeTrail.",
-   "v": "",
-   "d": 2.0,
-   "moves": [
-    "belt",
-    "reach"
+    "sing",
+    "stepL",
+    "bang"
    ],
    "mood": "sing",
-   "fast": 1,
-   "friend": {
-    "moves": [
-     "hips",
-     "clap"
-    ],
-    "fast": 1
-   },
-   "pill": "TraineeTrail · coming soon",
-   "sfx": [
-    [
-     0.05,
-     "sing"
-    ]
-   ]
-  },
-  {
-   "t": "Good luck, chicken girl.",
-   "name": "A stranger",
-   "who": "f",
-   "moves": [
-    "shrug",
-    "heart"
-   ],
-   "friend": {
-    "moves": [
-     "wave",
-     "clap"
-    ]
-   },
-   "pad": 0.25
-  },
-  {
-   "t": "What Annie doesn't know...",
-   "stop": 1,
-   "moves": [
-    "wave"
-   ],
-   "look": {
-    "top": "#22b8a6",
-    "pants": "#3a3f5c",
-    "hair": "#20222e",
-    "long": 0,
-    "skin": "#c98d62"
-   },
-   "mood": "closed",
+   "mic": 1,
    "cam": "mid",
-   "sfx": [
-    [
-     0,
-     "heartbeat"
-    ]
-   ]
+   "pill": "Day 5 · TraineeTrail, coming soon"
   },
   {
-   "t": "He RUNS that label.",
-   "stop": 1,
-   "moves": [
-    "hips",
-    "point"
-   ],
+   "t": "Can a chicken get in? Follow to train with Annie again tomorrow!",
+   "set": "stage",
    "look": {
-    "top": "#22b8a6",
-    "pants": "#3a3f5c",
-    "hair": "#20222e",
-    "long": 0,
-    "skin": "#c98d62"
+    "chicken": 1
    },
-   "mood": "smile",
-   "cam": "close",
-   "sfx": [
-    [
-     0,
-     "hit"
-    ]
-   ],
-   "pad": 0.55
-  },
-  {
-   "t": "Follow to train with Annie again tomorrow!",
    "moves": [
     "wave",
     "heart"
    ],
-   "fast": 1,
    "cam": "mid",
    "pill": "+ follow",
    "pillc": "#ffe14d"
   }
  ],
- "hook": "She's screaming at the milk.",
- "question": "Um... are you okay? I lost a bet! I have to audition at a huge label! But... that's great? Dressed as a CHICKEN! In 25 days. So she has to be really, REALLY good.",
+ "hook": "Why is this girl auditioning as a CHICKEN?",
+ "question": "Because of a bet with her best friend. I bet you can't stop singing for one hour. Ha! Easy. Ten seconds later... You lost! Now you audition at a huge label. In THIS. As a chicken?! They will laugh at me! But singing there is her biggest dream. So she says yes.",
  "explain": "Voice cracks? Just keep going.",
- "reveal": "Follow to train with Annie again tomorrow!",
+ "reveal": "Can a chicken get in? Follow to train with Annie again tomorrow!",
  "friend": {
-  "top": "#22b8a6",
-  "pants": "#3a3f5c",
-  "hair": "#20222e",
-  "long": 0,
-  "skin": "#c98d62"
- }
+  "top": "#8a5cf6",
+  "pants": "#22304f",
+  "hair": "#5a2d1a",
+  "skin": "#f2bd97",
+  "long": 1
+ },
+ "fvoice": "af_jessica"
 }
