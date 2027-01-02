@@ -1992,9 +1992,11 @@
    "name": "77_annie_flop.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@f7ee85e74bbdb3667228dabbc3d361321fc3d789/queue/77_annie_flop.mp4",
    "caption": "Annie lost a bet, and it just got worse: forget the school concert. In 25 days she has to audition at a huge music label... dressed as a chicken \ud83d\udc14 And she has no idea who she just met \ud83d\udc40 Would you still go? She trains with TraineeTrail (coming soon). Follow to train with Annie again tomorrow!\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "posted",
    "decided": 1798896657.500889,
-   "format": "meme"
+   "format": "meme",
+   "posted": 1798896725.9475183,
+   "extra": true
   }
  },
  "secretary_day": "2027-01-02",
@@ -2021,7 +2023,5 @@
   "d85a8e821bd3c905",
   "8e7ee33673f0d48c",
   "e1c486f27ab25c33"
- ],
- "pick": "77",
- "force_send": true
+ ]
 }
