@@ -20,9 +20,9 @@
  "timer_label": "",
  "options": [],
  "end_after_payoff": true,
- "caption": "Can you beat a chicken? 🐔 Hold this note for 10 seconds. How long did you make it? Annie lost a bet: in 24 days she has to audition at a huge music label in this costume. She trains with TraineeTrail (coming soon). Follow to train with Annie again tomorrow!",
+ "caption": "Can you beat a chicken? 🐔 Hold this note for 10 seconds. How long did you make it? Annie lost a bet: in 24 days she has to sing at the school concert in this costume. She trains with TraineeTrail (coming soon). Follow to train with Annie again tomorrow!",
  "hook": "Can you beat a CHICKEN?",
- "question": "Annie lost a bet. In 24 days she has to audition like THIS. This is D. Sing ahh with her. Ready? Hold it... hold it... No way. The chicken made it! Did YOU beat the chicken? Follow to train with Annie again tomorrow!",
+ "question": "Annie lost a bet. In 24 days she sings at the school concert like THIS. This is D. Sing ahh with her. Ready? Hold it... hold it... No way. The chicken made it! Did YOU beat the chicken? Follow to train with Annie again tomorrow!",
  "explain": "You decide for her!",
  "reveal": "Follow to train with Annie again tomorrow!",
  "fvoice": "af_jessica",
@@ -55,7 +55,7 @@
    ]
   },
   {
-   "t": "Annie lost a bet. In 24 days she has to audition like THIS.",
+   "t": "Annie lost a bet. In 24 days she sings at the school concert like THIS.",
    "look": {
     "chicken": 1
    },
@@ -66,7 +66,6 @@
    "mood": "shock",
    "cam": "wide",
    "set": "stage",
-   "judges": 1,
    "pill": "Day 6 with TraineeTrail"
   },
   {

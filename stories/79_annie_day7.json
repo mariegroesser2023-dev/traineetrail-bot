@@ -20,9 +20,9 @@
  "timer_label": "",
  "options": [],
  "end_after_payoff": true,
- "caption": "Sing, dance or rap? YOU decide 👇 Annie lost a bet: in 23 days she has to audition at a huge music label... dressed as a chicken 🐔 Comment A, B or C. Most votes win! She trains with TraineeTrail (coming soon). Follow to train with Annie again tomorrow!",
+ "caption": "Sing, dance or rap? YOU decide 👇 Annie lost a bet: in 23 days she has to perform at the school concert... dressed as a chicken 🐔 Comment A, B or C. Most votes win! She trains with TraineeTrail (coming soon). Follow to train with Annie again tomorrow!",
  "hook": "Sing, dance or rap? YOU decide!",
- "question": "Annie lost a bet. She has to audition as a chicken. Your audition is in 23 days. What will you do there? In this costume? I can't even see my feet! Day 7. What should Annie do? TraineeTrail can train all three. Comment A, B or C. Most votes win! Follow to train with Annie again tomorrow!",
+ "question": "Annie lost a bet. She has to perform at school as a chicken. The concert is in 23 days. What will you do there? In this costume? I can't even see my feet! Day 7. What should Annie do? TraineeTrail can train all three. Comment A, B or C. Most votes win! Follow to train with Annie again tomorrow!",
  "explain": "You decide for her!",
  "reveal": "Follow to train with Annie again tomorrow!",
  "beats": [
@@ -49,7 +49,7 @@
    ]
   },
   {
-   "t": "Annie lost a bet. She has to audition as a chicken.",
+   "t": "Annie lost a bet. She has to perform at school as a chicken.",
    "set": "stage",
    "look": {
     "chicken": 1
@@ -63,7 +63,7 @@
    "pill": "Day 7"
   },
   {
-   "t": "Your audition is in 23 days. What will you do there?",
+   "t": "The concert is in 23 days. What will you do there?",
    "who": "f",
    "moves": [
     "shrug",

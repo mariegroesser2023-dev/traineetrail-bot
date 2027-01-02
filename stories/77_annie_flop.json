@@ -20,10 +20,10 @@
  "timer_label": "",
  "options": [],
  "end_after_payoff": true,
- "caption": "Why is this girl auditioning as a chicken? 🐔 Her best friend bet that she can't stop singing for one hour. She lasted ten seconds. Now she has to audition at a huge music label in this costume, and she only has 25 days left. Would you still go? She trains with TraineeTrail (coming soon). Follow to train with Annie again tomorrow!",
+ "caption": "Why is Annie a chicken now? 🐔 She lost a bet, so she has to sing at the school concert in 25 days. Then she took a NEW bet: stay quiet for one hour. She lasted ten seconds 😅 Would you have made it? She trains with TraineeTrail (coming soon). Follow to train with Annie again tomorrow!",
  "beats": [
   {
-   "t": "Why is this girl auditioning as a CHICKEN?",
+   "t": "Why is Annie a CHICKEN now?",
    "set": "stage",
    "look": {
     "chicken": 1
@@ -36,7 +36,6 @@
    "mood": "shock",
    "fast": 1,
    "cam": "wide",
-   "judges": 1,
    "sfx": [
     [
      0,
@@ -45,20 +44,21 @@
    ]
   },
   {
-   "t": "Because of a bet with her best friend.",
+   "t": "She lost a bet. So she has to sing at the school concert in 25 days.",
    "moves": [
     "shrug",
-    "heart"
+    "crouch"
    ],
    "friend": {
     "moves": [
      "hips",
      "shrug"
     ]
-   }
+   },
+   "mood": "shock"
   },
   {
-   "t": "I bet you can't stop singing for one hour.",
+   "t": "New bet! Stay quiet for one hour, and you don't have to sing.",
    "who": "f",
    "moves": [
     "hips",
@@ -116,7 +116,7 @@
    ]
   },
   {
-   "t": "You lost! Now you audition at a huge label. In THIS.",
+   "t": "You lost again! Now you have to sing in THIS.",
    "who": "f",
    "moves": [
     "shock",
@@ -150,7 +150,7 @@
    ]
   },
   {
-   "t": "As a chicken?! They will laugh at me!",
+   "t": "In front of the whole school?! They will laugh at me!",
    "who": "me",
    "moves": [
     "shock",
@@ -160,7 +160,7 @@
    "cam": "close"
   },
   {
-   "t": "But singing there is her biggest dream. So she says yes.",
+   "t": "Only one way out: be so good that nobody laughs.",
    "set": "stage",
    "look": {
     "chicken": 1
@@ -179,7 +179,7 @@
    ]
   },
   {
-   "t": "25 days left. So she trains every day with TraineeTrail: singing, dancing, rapping.",
+   "t": "So she trains every day with TraineeTrail: singing, dancing, rapping.",
    "moves": [
     "sing",
     "stepL",
@@ -191,7 +191,7 @@
    "pill": "Day 5 · TraineeTrail, coming soon"
   },
   {
-   "t": "Can a chicken get in? Follow to train with Annie again tomorrow!",
+   "t": "Will they laugh or clap? Follow to train with Annie again tomorrow!",
    "set": "stage",
    "look": {
     "chicken": 1
@@ -205,10 +205,10 @@
    "pillc": "#ffe14d"
   }
  ],
- "hook": "Why is this girl auditioning as a CHICKEN?",
- "question": "Because of a bet with her best friend. I bet you can't stop singing for one hour. Ha! Easy. Ten seconds later... You lost! Now you audition at a huge label. In THIS. As a chicken?! They will laugh at me! But singing there is her biggest dream. So she says yes.",
+ "hook": "Why is Annie a CHICKEN now?",
+ "question": "She lost a bet. So she has to sing at the school concert in 25 days. New bet! Stay quiet for one hour, and you don't have to sing. Ha! Easy. Ten seconds later... LA LA LAAA! You lost again! Now you have to sing in THIS. In front of the whole school?! They will laugh at me! Only one way out: be so good that nobody laughs.",
  "explain": "Voice cracks? Just keep going.",
- "reveal": "Can a chicken get in? Follow to train with Annie again tomorrow!",
+ "reveal": "Will they laugh or clap? Follow to train with Annie again tomorrow!",
  "friend": {
   "top": "#8a5cf6",
   "pants": "#22304f",
