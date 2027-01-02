@@ -425,7 +425,7 @@
    "name": "16_big_stage.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@e431afa0d435053a885d5272a11a45caf6d80bfe/queue/16_big_stage.mp4",
    "caption": "Myth: you need a big stage. Fact: your room is enough \ud83c\udfa4\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "skipped",
    "decided": 1798671607.223931,
    "format": "myth",
    "slot_used": 1798479938.405564,
@@ -1865,6 +1865,14 @@
    "status": "waiting",
    "decided": 1798857711.2595534,
    "format": "callout"
+  },
+  "ef0f54cc1aad24a1": {
+   "name": "16_big_stage.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@3085e915b01a28d18166384538d730d710b5f6f1/queue/16_big_stage.mp4",
+   "caption": "Myth: you need a big stage to get good. Where do you practise? \ud83c\udfa4\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798858157.3009114,
+   "format": "myth"
   }
  },
  "secretary_day": "2027-01-01",
