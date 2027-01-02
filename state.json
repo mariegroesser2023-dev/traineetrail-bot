@@ -1055,7 +1055,7 @@
    "name": "42_story_dare.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@8cba518fa90c975e12e325a42695c529a6710e8d/queue/42_story_dare.mp4",
    "caption": "Her friend dared her to sing in front of everyone. What does she do? Comment A, B or C \ud83c\udfa4 (animated story)\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "skipped",
    "decided": 1798671607.2239373,
    "format": "abc",
    "extra": true,
@@ -1768,6 +1768,14 @@
    "caption": "She can sing but she can't dance \ud83d\ude05 Audition in a month. What's her plan?\nTell me A, B or C \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
    "status": "waiting",
    "decided": 1798850031.1510363,
+   "format": "abc"
+  },
+  "eacca975d24eaf3e": {
+   "name": "42_story_dare.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@ce72f663c6e526f34e89120aa84002c039c9714c/queue/42_story_dare.mp4",
+   "caption": "Her friend dared her to sing in front of everyone \ud83d\ude33\nTell me A, B or C \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798850664.234898,
    "format": "abc"
   }
  },
