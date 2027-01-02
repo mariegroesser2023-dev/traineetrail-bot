@@ -102,3 +102,7 @@ Annie story canon (Jan 2, chosen by the user): lost a bet -> school concert. Day
 Before rendering a new Annie story: give the user ideas, let them pick.
 CLARITY RULES (user: "really short, really fast, you don't get the message"): one message per video; SHOW the cause, don't mention it; cause -> reaction -> goal; max 2 places; one thought per beat, normal speaking speed, at least 0.4 s pause after each line; no extra twists or characters that need explaining. Somebody who never saw Annie must understand it.
 No silent gaps (music keeps running; 'stop' only for the long note), and the narrator SAYS that she trains with TraineeTrail and what for.
+
+## The 4 walls (user, Jan 2, rule of thumb from a creator video)
+<100 views: app can't tell who it is for -> name the viewer in line 1. <1,000: people swipe before it gets good -> best part first. <10,000: they start but don't finish -> cut everything that drags. <100,000: nobody sends it -> make one they text to a friend.
+Ours: tips (~170), quiz (267), Annie (385-630) = wall 2. Hold-a-note and rap (2,500-3,400, avg 12 s watched) = wall 3: shorten the lead-in before "Go", finish right after the challenge.
