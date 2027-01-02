@@ -1,0 +1,183 @@
+{
+ "id": "84_annie_day5",
+ "format": "meme",
+ "fiction": true,
+ "sting": "none",
+ "style": "pop",
+ "groove": "pop",
+ "key": 57,
+ "bpm_q": 84,
+ "bpm_app": 96,
+ "set": "bedroom",
+ "look": {
+  "top": "#ff6b9d",
+  "pants": "#2a1b4a",
+  "hair": "#ffe14d"
+ },
+ "me": "Annie",
+ "fname": "Mia",
+ "cta": "",
+ "timer_label": "",
+ "options": [],
+ "end_after_payoff": true,
+ "caption": "Annie has to sing right after the best singer in the school 😬 She lost a bet, and the school concert is in 25 days. She can still cancel, but only until midnight. Should she do it? Comment YES or NO 👇 You decide! She trains with TraineeTrail (coming soon). Follow to train with Annie again tomorrow!",
+ "hook": "Annie has to sing right after HER.",
+ "question": "Annie lost a bet. In 25 days she sings at the school concert. And right before her: Mia, the best singer in the school. Everyone will compare me to her. But if I cancel, I'll never know if I can do it. She can still say no. But only until midnight. Should Annie do it? Comment YES or NO! Until then she keeps training with TraineeTrail.",
+ "explain": "Voice cracks? Just keep going.",
+ "reveal": "You decide! Follow to train with Annie again tomorrow.",
+ "friend": {
+  "top": "#e63946",
+  "pants": "#1d1d2b",
+  "hair": "#15131c",
+  "skin": "#e0a87e",
+  "long": 1
+ },
+ "fvoice": "af_jessica",
+ "beats": [
+  {
+   "t": "Annie has to sing right after HER.",
+   "set": "stage",
+   "moves": [
+    "shock",
+    "crouch"
+   ],
+   "mood": "shock",
+   "friend": {
+    "moves": [
+     "belt",
+     "reach"
+    ],
+    "mood": "sing",
+    "fast": 1,
+    "look": {
+     "mic": 1
+    }
+   },
+   "cam": "two",
+   "sfx": [
+    [
+     0,
+     "sing"
+    ]
+   ]
+  },
+  {
+   "t": "Annie lost a bet. In 25 days she sings at the school concert.",
+   "moves": [
+    "shrug",
+    "crouch"
+   ],
+   "mood": "shock",
+   "cam": "mid",
+   "pill": "Day 5"
+  },
+  {
+   "t": "And right before her: Mia, the best singer in the school.",
+   "set": "stage",
+   "look": {
+    "top": "#e63946",
+    "pants": "#1d1d2b",
+    "hair": "#15131c",
+    "skin": "#e0a87e",
+    "long": 1,
+    "mic": 1
+   },
+   "moves": [
+    "belt",
+    "heart",
+    "reach"
+   ],
+   "mood": "sing",
+   "cam": "mid",
+   "list": [
+    "Mia",
+    "Annie"
+   ],
+   "sfx": [
+    [
+     "end",
+     "clap"
+    ]
+   ],
+   "pad": 0.6
+  },
+  {
+   "t": "Everyone will compare me to her.",
+   "who": "me",
+   "think": 1,
+   "moves": [
+    "shrug",
+    "crouch"
+   ],
+   "mood": "shock",
+   "cam": "close"
+  },
+  {
+   "t": "But if I cancel, I'll never know if I can do it.",
+   "who": "me",
+   "think": 1,
+   "moves": [
+    "shrug",
+    "heart"
+   ],
+   "cam": "close"
+  },
+  {
+   "t": "She can still say no. But only until midnight.",
+   "moves": [
+    "shrug",
+    "shock"
+   ],
+   "mood": "shock",
+   "cam": "mid",
+   "sfx": [
+    [
+     0,
+     "heartbeat"
+    ]
+   ]
+  },
+  {
+   "t": "Should Annie do it? Comment YES or NO!",
+   "moves": [
+    "pointup",
+    "shrug"
+   ],
+   "cam": "mid",
+   "plain": 1,
+   "all": 1,
+   "opts": [
+    "YES, she sings",
+    "NO, she cancels"
+   ],
+   "sfx": [
+    [
+     0,
+     "ding"
+    ]
+   ],
+   "pad": 0.6
+  },
+  {
+   "t": "Until then she keeps training with TraineeTrail.",
+   "moves": [
+    "sing",
+    "reach"
+   ],
+   "mood": "sing",
+   "mic": 1,
+   "cam": "mid",
+   "pill": "TraineeTrail · coming soon"
+  },
+  {
+   "t": "You decide! Follow to train with Annie again tomorrow.",
+   "moves": [
+    "wave",
+    "heart"
+   ],
+   "cam": "mid",
+   "pill": "+ follow",
+   "pillc": "#ffe14d"
+  }
+ ]
+}
