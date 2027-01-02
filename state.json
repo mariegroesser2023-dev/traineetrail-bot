@@ -1590,7 +1590,7 @@
    "name": "53_meme_warmup.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@84a1d632df20d0608d9b740ab0c300ab0d4a1d18/queue/53_meme_warmup.mp4",
    "caption": "\"You sound like a goat\" \ud83d\udc10 Who in your house makes this noise? \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "skipped",
    "decided": 1798841045.9464507,
    "format": "meme"
   },
@@ -2007,6 +2007,14 @@
    "format": "meme",
    "posted": 1798897998.0972564,
    "extra": true
+  },
+  "97b04a03f8155624": {
+   "name": "53_meme_warmup.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@fdd415a46350c5d750fcfc6c7046968783aae9ba/queue/53_meme_warmup.mp4",
+   "caption": "\"You sound like a goat\" \ud83d\udc10 Who in your house makes this noise? \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798898183.843055,
+   "format": "meme"
   }
  },
  "secretary_day": "2027-01-02",
