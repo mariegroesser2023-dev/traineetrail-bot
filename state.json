@@ -1,5 +1,5 @@
 {
- "offset": 303885833,
+ "offset": 303885834,
  "videos": {
   "1bf266b43ddfdef5": {
    "name": "04_voice_crack.mp4",
@@ -2015,10 +2015,11 @@
    "name": "53_meme_warmup.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@fdd415a46350c5d750fcfc6c7046968783aae9ba/queue/53_meme_warmup.mp4",
    "caption": "\"You sound like a goat\" \ud83d\udc10 Who in your house makes this noise? \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "posted",
+   "status": "skipped",
    "decided": 1798898183.843055,
    "format": "meme",
-   "posted": 1798909208.2208173
+   "slot_used": 1798909208.2208173,
+   "confirmed": false
   },
   "8568c1df29c23508": {
    "name": "78_annie_day6.mp4",
