@@ -1678,7 +1678,7 @@
    "name": "67_shoulders_only.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@f8df5700a4319435dec9faadd4397072b1b1878e/queue/67_shoulders_only.mp4",
    "caption": "Shoulders only, 10 seconds. Keep your head still! Did you make it? Tell me below \ud83d\udc47 TraineeTrail is coming soon.\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "skipped",
    "decided": 1798844182.5728285,
    "format": "challenge"
   },
@@ -1928,6 +1928,14 @@
    "caption": "Can you hold this note longer than Annie? \ud83c\udfa4 She lost a bet: 24 days until the school concert, and if she fails she sings as a chicken \ud83d\udc14 Day 6: hold the note D for 10 seconds. How long did you make it? She trains with TraineeTrail (coming soon). Follow to train with Annie again tomorrow!\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
    "status": "waiting",
    "decided": 1798875041.922977,
+   "format": "challenge"
+  },
+  "99bbee17bc04bfae": {
+   "name": "67_shoulders_only.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@290e0c894c85614e206a32287980cd9f40dae175/queue/67_shoulders_only.mp4",
+   "caption": "Shoulders only, 10 seconds. Keep your head still! Did you make it? Tell me below \ud83d\udc47 TraineeTrail is coming soon.\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798875783.2285404,
    "format": "challenge"
   }
  },
