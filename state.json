@@ -1664,7 +1664,7 @@
    "name": "79_annie_day7.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@8f00e497c11cca342acf8ec5c28e9d01e564dfcb/queue/79_annie_day7.mp4",
    "caption": "Annie lost a bet with her friends: she has to perform at the next school concert \ud83d\ude2c 23 days left! What should she perform? A sing, B dance, C rap: YOU decide in the comments \ud83d\udc47 She trains with TraineeTrail (coming soon). Follow to train with Annie again tomorrow!\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "skipped",
    "decided": 1798842923.767581,
    "format": "meme"
   },
@@ -2022,6 +2022,14 @@
    "caption": "Can you beat a chicken? \ud83d\udc14 Hold this note for 10 seconds. How long did you make it? Annie lost a bet: in 24 days she has to sing at the school concert in this costume. She trains with TraineeTrail (coming soon). Follow to train with Annie again tomorrow!\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
    "status": "waiting",
    "decided": 1798898696.6011865,
+   "format": "meme"
+  },
+  "f37ec69de8aabc8b": {
+   "name": "79_annie_day7.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@bcf9e541a3a1e8edfd02cd660ffa2240d82d5690/queue/79_annie_day7.mp4",
+   "caption": "Sing, dance or rap? YOU decide \ud83d\udc47 Annie lost a bet: in 23 days she has to perform at the school concert... dressed as a chicken \ud83d\udc14 Comment A, B or C. Most votes win! She trains with TraineeTrail (coming soon). Follow to train with Annie again tomorrow!\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798899146.6757932,
    "format": "meme"
   }
  },
