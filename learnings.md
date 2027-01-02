@@ -106,3 +106,7 @@ No silent gaps (music keeps running; 'stop' only for the long note), and the nar
 ## The 4 walls (user, Jan 2, rule of thumb from a creator video)
 <100 views: app can't tell who it is for -> name the viewer in line 1. <1,000: people swipe before it gets good -> best part first. <10,000: they start but don't finish -> cut everything that drags. <100,000: nobody sends it -> make one they text to a friend.
 Ours: tips (~170), quiz (267), Annie (385-630) = wall 2. Hold-a-note and rap (2,500-3,400, avg 12 s watched) = wall 3: shorten the lead-in before "Go", finish right after the challenge.
+
+## Annie now has TWO storylines (user, Jan 2) - always make one episode for each
+INSTAGRAM + FACEBOOK: Day 5 = story 84 (sings right after Mia, can cancel until midnight, YES/NO vote). Day 6 = the wrong send, starts with the vote result.
+YOUTUBE: Day 5 = the old one (screams at the milk in the shop; "if she fails, she sings it as a chicken"; 664 views on Jan 2). YouTube viewers do NOT know Mia, the vote or the quiet bet. Day 6 there must continue the chicken line: she only wears the costume if she fails. Costume: look {"chicken":1}. Old scripts: drafts/78, drafts/79.
