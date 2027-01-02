@@ -555,7 +555,7 @@
    "name": "37_your_colours.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@f2832ed07a22662d61e3c2b74f5db30c372f5701/queue/37_your_colours.mp4",
    "caption": "Colours matter on camera. Try the gold and silver test \ud83d\udc57\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "skipped",
    "decided": 1798243307.2049532,
    "format": "learn",
    "liked": false,
@@ -1896,6 +1896,14 @@
    "caption": "Singing and dancing like K-pop? Learn it in layers \ud83d\udc83\ud83c\udfa4\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
    "status": "waiting",
    "decided": 1798859705.028585,
+   "format": "learn"
+  },
+  "580b84cff1bd72b2": {
+   "name": "37_your_colours.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@d36d87152c60a8099b851743d3473da52d95bcd3/queue/37_your_colours.mp4",
+   "caption": "Gold or silver? Do the window test before you film \ud83d\udc57\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798860294.5075006,
    "format": "learn"
   }
  },
