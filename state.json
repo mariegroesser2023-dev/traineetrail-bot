@@ -1558,7 +1558,7 @@
    "name": "46_story_surprise.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@84a1d632df20d0608d9b740ab0c300ab0d4a1d18/queue/46_story_surprise.mp4",
    "caption": "The judges say: surprise us. Right now \ud83d\ude33 What does she do?\nTell me A, B or C \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "skipped",
    "decided": 1798841040.084103,
    "format": "abc"
   },
@@ -2031,6 +2031,14 @@
    "status": "waiting",
    "decided": 1798899146.6757932,
    "format": "meme"
+  },
+  "7175ccc697048706": {
+   "name": "46_story_surprise.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@ff8226102f677737e4c0ac208bc655d3f4725c81/queue/46_story_surprise.mp4",
+   "caption": "The judges say: surprise us. Right now \ud83d\ude33 What does she do?\nTell me A, B or C \ud83d\udc47\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798899595.6738431,
+   "format": "abc"
   }
  },
  "secretary_day": "2027-01-02",
