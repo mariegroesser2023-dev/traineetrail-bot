@@ -1646,9 +1646,11 @@
    "name": "77_annie_flop.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@49bb2281beee39bbb056054325754f7e4e83bd20/queue/77_annie_flop.mp4",
    "caption": "Annie is screaming at the milk \ud83e\udd5b She lost a bet: in 25 days she has to sing at the school concert. If she fails, she sings as a chicken \ud83d\udc14 Where's the weirdest place YOU sing? She trains with TraineeTrail (coming soon). Follow to train with Annie again tomorrow!\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "posted",
    "decided": 1798841662.9751394,
-   "format": "meme"
+   "format": "meme",
+   "posted": 1798876806.5638738,
+   "extra": true
   },
   "2bd4db8b2ad83429": {
    "name": "78_annie_day6.mp4",
