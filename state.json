@@ -469,7 +469,7 @@
    "name": "27_skip_warmup.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@e431afa0d435053a885d5272a11a45caf6d80bfe/queue/27_skip_warmup.mp4",
    "caption": "Don't skip your warm-up. Do this instead \ud83c\udfa4\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "skipped",
    "decided": 1798758003.2542496,
    "format": "tip",
    "reviewed": true,
@@ -1737,6 +1737,14 @@
    "status": "waiting",
    "decided": 1798847517.1219807,
    "format": "meme"
+  },
+  "19aa87b568be06be": {
+   "name": "27_skip_warmup.mp4",
+   "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@f519955f5f289151472f4a36f729fcd5f5018800/queue/27_skip_warmup.mp4",
+   "caption": "Skip the warm-up and this can happen \ud83d\ude2c Three small things to do first \ud83c\udfa4\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
+   "status": "waiting",
+   "decided": 1798848084.293613,
+   "format": "tip"
   }
  },
  "secretary_day": "2027-01-01",
