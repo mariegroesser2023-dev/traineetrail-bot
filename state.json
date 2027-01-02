@@ -1526,9 +1526,10 @@
    "name": "23_belly_breathing.mp4",
    "url": "https://cdn.jsdelivr.net/gh/mariegroesser2023-dev/traineetrail-bot@84a1d632df20d0608d9b740ab0c300ab0d4a1d18/queue/23_belly_breathing.mp4",
    "caption": "Breathing test for singers: what moves first, your belly or your shoulders? \ud83c\udfa4\nTraineeTrail is a new training app for singing, dancing and rapping, coming soon.\n#singing #audition #dance #rap",
-   "status": "waiting",
+   "status": "yt_sent",
    "decided": 1798841034.1114564,
-   "format": "tip"
+   "format": "tip",
+   "yt_sent": 1798909212.018737
   },
   "4566d35a705ea181": {
    "name": "29_freestyle_now.mp4",
@@ -2110,5 +2111,6 @@
   "d85a8e821bd3c905",
   "8e7ee33673f0d48c",
   "e1c486f27ab25c33"
- ]
+ ],
+ "yt_day": "2027-01-02"
 }
